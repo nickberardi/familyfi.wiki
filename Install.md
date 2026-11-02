@@ -10,17 +10,20 @@ FamilyFi runs as a few Docker containers on a computer in your home: the app, it
 
 ## Install with Docker Compose
 
-On that computer, make a folder for FamilyFi and run these three commands in it:
+On that computer, run:
 
 ```bash
+# Get FamilyFi
+mkdir familyfi && cd familyfi
 curl -fsSLO https://raw.githubusercontent.com/nickberardi/familyfi/main/docker/docker-compose.yml
 echo "POSTGRES_PASSWORD=$(openssl rand -hex 24)" > .env
 docker compose up -d
+# Open http://<your-host>:7001
 ```
 
-The second line makes a random password for FamilyFi's database and saves it in `.env`. You never need to type it, but keep the `.env` file.
+The `echo` line makes a random password for FamilyFi's database and saves it in `.env`. You never need to type it, but keep the `.env` file.
 
-Then open **http://&lt;that computer's address&gt;:7001** in a browser, for example `http://192.168.1.20:7001`. FamilyFi opens [first-time setup](First-time-setup).
+Then open **http://&lt;your-host&gt;:7001** in a browser, using that computer's address, for example `http://192.168.1.20:7001`. FamilyFi opens [first-time setup](First-time-setup).
 
 ## Ports
 
