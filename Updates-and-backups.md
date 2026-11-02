@@ -2,34 +2,54 @@
 
 ## Updates
 
-When a new version is out, **Update available** appears at the bottom of the menu. It opens the **Update** page, with what's new and an **Install** button.
+Updates live on **Settings → Maintenance**. The **Updates** card shows the version you're **Running** and the **Newest release**, with its release notes. When a newer one is out, [Checkup](Checkup) shows *FamilyFi … is ready* too. **Check now** asks for the newest release straight away.
 
-**Install** backs up the database, then replaces FamilyFi with the new version; the page reports how it went. If the backup fails, the update is skipped and FamilyFi keeps running the version it has.
+**Install** backs up the database, then replaces FamilyFi with the new version. FamilyFi is away for a minute or two, and the page reloads by itself when it's back. If the backup fails, the update is skipped and FamilyFi keeps running the version it has. Your gateway keeps enforcing your rules the whole time.
 
-**Automatic updates** installs new versions on a schedule, Sunday at midnight unless you change the days and time. Your gateway keeps enforcing your rules while FamilyFi restarts.
+**Automatic updates** installs new versions on its own, on the days and at the time you pick, in the household's time zone. It's on for a new install, Sunday at 12:00 AM.
 
 You can skip versions: any version updates straight to the newest.
 
 ### Updating by hand
 
-The Install button uses the small `watchtower` container that the Compose file starts alongside FamilyFi. To update without it, run this in the FamilyFi folder:
+**Install** and automatic updates use the small `watchtower` container that the Compose file starts alongside FamilyFi. Without it, the card says **needs the updater**. To update by hand, run this in the FamilyFi folder:
 
 ```bash
 docker compose pull app
 docker compose up -d
 ```
 
+FamilyFi updates its database on start, and your gateway keeps its policies in the meantime.
+
+### Choosing which releases you get
+
+FamilyFi follows **latest** unless you say otherwise: releases that are ready for everyone. To choose, add `FAMILYFI_UPDATE_TAG` to the `.env` file next to `docker-compose.yml`, then run `docker compose up -d`:
+
+| `FAMILYFI_UPDATE_TAG` | You get |
+| --- | --- |
+| `latest` (or no line at all) | Releases once they're ready for everyone. The right choice for most households. |
+| `next` | Every release as soon as it's built, a little before everyone else. |
+| A version line, such as `1.0` | Only fixes to that line (1.0.1, 1.0.2 and so on), never 1.1. |
+
+If FamilyFi doesn't recognise the value, Checkup says *FamilyFi can't follow your update setting* until you fix it.
+
 ## Backups
 
-FamilyFi keeps everything in Docker volumes on the FamilyFi computer: the database, and a file holding the key that encrypts your UniFi API key. Two kinds of backup cover you.
+FamilyFi keeps everything in Docker volumes on the FamilyFi computer: the database, and a file holding the keys that encrypt your UniFi API key. Two kinds of backup cover you.
 
 ### Export your household
 
-**Settings → Backup** downloads a single file with your groups, rules, schedules, device assignments, accounts and settings. To restore, use **Import** there, or **Restore from an export** during [first-time setup](First-time-setup) on a new install.
+The **Backup** card on **Settings → Maintenance** has **Export household**, which downloads one `.tar.gz` file with your groups, rules, devices, administrator logins and settings, and a copy of the database. It holds password hashes but no UniFi key or Cloudflare token, so keep it somewhere safe, and not only on the FamilyFi computer.
 
-An export never contains your UniFi API key, tunnel credentials, or paired phones. After restoring on a new install, paste your UniFi key again if asked, turn remote access back on, and pair your phones again.
+To restore, select **Choose a file** under the export, check what FamilyFi says it will do, and select **Replace the household**. On a new install, use **Restore from an export** on the gateway step of [first-time setup](First-time-setup).
 
-Keep a recent export somewhere other than the FamilyFi computer.
+After restoring on a new install:
+
+- Paste your UniFi API key again if FamilyFi asks for it.
+- Turn remote access back on. Quick tunnel and Cloudflare (Automatic) are never in an export, and a Cloudflare (Advanced) route with Access stays off until you paste its token again.
+- Pair your phones, watches and agents again. An export carries no pairings.
+
+An export from a newer FamilyFi can't be imported into an older one. Update first.
 
 ### Automatic backups before updates
 

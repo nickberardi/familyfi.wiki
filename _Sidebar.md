@@ -4,7 +4,9 @@
 - [Install](Install)
 - [First-time setup](First-time-setup)
 - [Family, Things and devices](Family-Things-and-devices)
-- [Rules, schedules, pause and allow](Rules-schedules-pause-and-allow)
+- [Rules, schedules, block and unblock](Rules-schedules-pause-and-allow)
+- [Checkup](Checkup)
+- [Category reports](Category-reports)
 
 **Phone and Watch**
 - [Phone and Watch app](Phone-and-Watch-app)

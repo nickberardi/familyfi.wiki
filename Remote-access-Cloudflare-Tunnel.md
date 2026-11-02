@@ -4,7 +4,7 @@ With **Cloudflare → Advanced**, you run a Cloudflare Tunnel yourself, in a sma
 
 **Pick this if** you already manage tunnels in your Cloudflare account, or you want Cloudflare Access as an extra lock.
 
-**Not for you if** you just want a permanent address with no containers to look after. Use **Cloudflare → Automatic** instead: FamilyFi creates and runs the tunnel for you (see [Phone and Watch app](Remote-access-Cloudflare-Automatic)). To try the app today, **Quick tunnel** needs nothing at all.
+**Not for you if** you just want a permanent address with no containers to look after. Use **Cloudflare → Automatic** instead: FamilyFi creates and runs the tunnel for you (see [Cloudflare (Automatic)](Remote-access-Cloudflare-Automatic)). To try the app today, **Quick tunnel** needs nothing at all.
 
 ## What you need
 
@@ -36,7 +36,7 @@ In the folder where you installed FamilyFi (the one with `docker-compose.yml` an
    ```yaml
    services:
      cloudflared:
-       image: cloudflare/cloudflared:2026.9.1
+       image: cloudflare/cloudflared:2026.10.7
        restart: unless-stopped
        command: tunnel --no-autoupdate run
        environment:
@@ -167,7 +167,7 @@ The other way round, Cloudflare turns every phone away until it reaches FamilyFi
 
 **"Endpoint must be an absolute HTTPS origin."** The address must start with `https://` and have nothing after the name, not even a `/path`.
 
-**"A route with this address already exists."** You set up the same name with **Cloudflare → Automatic** before. Choose **Cloudflare → Automatic**, select **Forget domain**, and remove its tunnel and DNS record in Cloudflare. Then add the Advanced address again. Also, Cloudflare won't add a route for a name that already has a DNS record; delete the old record first.
+**"A route with this address already exists."** You set up the same name with **Cloudflare → Automatic** before. Choose **Cloudflare → Automatic** and select **Forget domain**, which also deletes its tunnel and DNS record in Cloudflare after one more sign-in. Then add the Advanced address again. Also, Cloudflare won't add a route for a name that already has a DNS record; delete the old record first.
 
 **Use this address is greyed out.** **Protect with Cloudflare Access** is ticked, but only one of Client ID and Client Secret is filled in. Paste both, or (when editing) leave both blank to keep the current token.
 

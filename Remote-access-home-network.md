@@ -196,7 +196,7 @@ Use your own certificate like this, not Caddy's built-in `tls internal` certific
 2. Under **Remote access**, choose **My domain**.
 3. In **Address**, type your HTTPS address, for example `https://familyfi.example.com` or `https://192.168.1.10:8443`. Use only the address: `https://`, the name or IP, and a port if it isn't 443. No path, and no slash or anything after it.
 4. Under **Certificate**, choose how phones trust it:
-   - **Trusted by iPhone** for a certificate from a public authority, such as the one Caddy or Let's Encrypt gets for your domain (Options 1 and 2). This choice applies to Android phones too.
+   - **Trusted by phones** for a certificate from a public authority, such as the one Caddy or Let's Encrypt gets for your domain (Options 1 and 2).
    - **Pin this certificate** for a self-signed certificate (Option 3). Then select **Read certificate from this address**. FamilyFi connects to the address, reads its certificate and fills in **SPKI SHA-256 pin**. Check that the name and expiry date it shows are the ones you expect. If FamilyFi can't reach the address, select **Paste certificate instead**, paste the contents of `cert.pem`, and select **Use this certificate**.
 5. Select **Use this address**.
 
@@ -248,8 +248,8 @@ At home, your domain resolves to your own public IP, and the request has to loop
 **"Read certificate from this address" fails: "FamilyFi could not resolve …", "No answer from … within 5 seconds." or "FamilyFi could not complete a TLS handshake with …".**
 FamilyFi reads the certificate from inside its own container, so it must be able to reach the address from your home network. Check the address and port, and that the proxy is running. Or select **Paste certificate instead** and paste your `cert.pem`.
 
-**"This certificate is already trusted by devices. Choose Trusted by iPhone instead, so renewals don't break the pin."**
-The address has a certificate from a public authority. Choose **Trusted by iPhone**. Pinning it would stop phones each time it renews.
+**"This certificate is already trusted by devices. Choose Trusted by phones instead, so renewals don't break the pin."**
+The address has a certificate from a public authority. Choose **Trusted by phones**. Pinning it would stop phones each time it renews.
 
 **"This pin differs from the certificate FamilyFi just read. Phones will refuse the route unless the pin matches."**
 You changed the pin by hand after reading the certificate. Select **Read certificate from this address** again to put back the correct one.

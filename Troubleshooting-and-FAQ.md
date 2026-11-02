@@ -1,31 +1,49 @@
 # Troubleshooting and FAQ
 
+## Where to look first
+
+- **The sync card**, at the bottom of the menu, says whether your gateway has your latest changes: **Gateway in sync**, **Waiting to sync**, **Partial apply** or **Sync needs attention**. Open **Sync** for the details. When something failed, the card has a **Sync now** button.
+- **[Checkup](Checkup)** lists anything on your network that could get in the way of your rules.
+- **Diagnostics** shows how hard your gateway and FamilyFi are working, which helps when the internet feels slow.
+
 ## Troubleshooting
 
 ### "Sync needs attention"
 
-FamilyFi couldn't finish applying your rules to the gateway. Open **Sync** to see what failed. The usual causes:
+FamilyFi couldn't finish applying your rules to the gateway. The card shows the reason, and **Sync** shows what failed. The usual causes:
 
 - **The gateway can't be reached.** Check the FamilyFi computer can reach the console's address, and that the console is up.
-- **The API key stopped working**, for example it was deleted in UniFi. Create a new one and paste it in **Settings**.
+- **The API key stopped working**, for example because it was deleted in UniFi. Create a new one and paste it on **Settings → Gateway**.
 
-FamilyFi tries again on its own. Your gateway keeps the last rules it was given in the meantime.
+FamilyFi tries again on its own about every 30 seconds, and **Sync now** tries straight away. Your gateway keeps the last rules it was given in the meantime.
+
+### "Partial apply"
+
+Some changes reached your gateway and some didn't. **Sync** shows which. This usually clears on the next sync; if it doesn't, the reason on **Sync** says what to fix.
 
 ### A schedule starts at the wrong time
 
-Make sure the household time zone in **Settings** matches your UniFi console's time zone. The gateway runs the schedules on its own clock.
+Make sure **Timezone** on **Settings → Gateway** matches your UniFi console's time zone. The gateway runs the schedules on its own clock.
 
 ### A website rule doesn't block a site
 
-Website rules work by watching DNS lookups, so a device using encrypted DNS gets around them: iCloud Private Relay, a browser's "secure DNS" setting, or a VPN app. Turn those off on the device, or use a category or app rule instead.
+Website rules work by watching the names devices look up (DNS), so a device using its own DNS gets around them: iCloud Private Relay, a browser's "secure DNS" setting, a phone's private DNS setting, or a VPN app. Turn on [Lock DNS](Rules-schedules-pause-and-allow#lock-dns) for that person, or use a category or app rule instead. Checkup also tells you if one of your networks hands out its own DNS server.
+
+### A phone lost internet after Lock DNS was turned on
+
+The phone is probably set to its own private DNS name. On Android, set **Private DNS** back to **Automatic**. Lock DNS blocks other DNS servers on purpose, so the phone can't look anything up until it uses your network's DNS again.
+
+### A smart TV or streaming stick stopped working
+
+If it's covered by Lock DNS, it may insist on Google's DNS. Take it out of **Applies to** on Lock DNS. If it's covered by Block countries, a server it needs may be in a blocked country; take that country off the list.
 
 ### A new device had internet before it was quarantined
 
-FamilyFi checks for new devices every few minutes, so a brand-new device can be online briefly before it's blocked. Once it's found, it stays blocked until you assign it.
+FamilyFi looks for new devices about every 30 seconds, so a brand-new device can be online briefly before it's blocked. Once it's found, it stays blocked until you assign it.
 
 ### A device keeps showing up as new
 
-It's probably using a *rotating* private Wi-Fi address. On the device, set the private address for your home network to **Fixed** (iPhone and iPad) or the equivalent, then assign it once more.
+It's probably using a private Wi-Fi address that changes. Turn it off for your home Wi-Fi on that device, then assign it once more. See [private Wi-Fi addresses](Family-Things-and-devices#private-wi-fi-addresses).
 
 ### I forgot the admin password
 
@@ -35,13 +53,17 @@ It's printed in the log every time FamilyFi starts. In the FamilyFi folder, run:
 docker compose logs app | grep -A1 "username: admin"
 ```
 
+### An update didn't install
+
+Open **Settings → Maintenance**. If the card says **needs the updater**, the `watchtower` container isn't running next to FamilyFi; run `docker compose up -d` in the FamilyFi folder, or [update by hand](Updates-and-backups#updating-by-hand). If FamilyFi doesn't start after an update, follow [when an update fails](https://github.com/nickberardi/familyfi/blob/main/docs/operations.md#when-an-update-fails); your gateway keeps your rules meanwhile.
+
 ### "Pair a phone" is greyed out
 
-Remote access is **Off**. Choose one of the options under **Pair Device → Remote access** first; see [Phone and Watch app](Phone-and-Watch-app).
+Remote access is **Off**, or still starting. Choose one of the options under **Pair Device → Remote access** first, and wait for it to say **On**; see [Phone and Watch app](Phone-and-Watch-app).
 
 ### The app can't reach home
 
-Check that **Pair Device → Remote access** shows the address you expect and says **On**. Each option's page has its own troubleshooting section.
+Check that **Pair Device → Remote access** says **On** and shows the address you expect. Each option's page has its own troubleshooting section.
 
 If you use a **Quick tunnel**, its address changes whenever FamilyFi restarts or updates, and a phone that only knew the old address can't find the new one. **Revoke** the phone under **Paired devices**, then **Re-pair** it with a new code. For an address that doesn't change, use Cloudflare, Tailscale or My domain. See [Quick tunnel](Remote-access-Quick-tunnel).
 
@@ -49,15 +71,15 @@ If you use a **Quick tunnel**, its address changes whenever FamilyFi restarts or
 
 ### Will FamilyFi change my own firewall rules?
 
-No. FamilyFi only adds, changes and removes the policies it created itself, and it tracks them by ID, never by name. Your own policies are never modified, disabled, deleted or reordered.
+No. FamilyFi only adds, changes and removes the policies it created itself, and it tracks them by ID, never by name. Your own policies are never modified, disabled, deleted or reordered. The one exception is a leftover FamilyFi policy that Checkup finds, and only when you tick it and confirm.
 
 ### What happens if FamilyFi is off?
 
-Your gateway keeps enforcing the last rules it was given, and schedules keep starting and ending on time because they're stored on the gateway. What waits for FamilyFi to come back: a timed pause ending, an allowance ending, and quarantining newly arrived devices.
+Your gateway keeps enforcing the last rules it was given, and schedules keep starting and ending on time because they're stored on the gateway. What waits for FamilyFi to come back: a timed block, unblock or pause ending, and quarantining newly arrived devices.
 
 ### Does my data leave the house?
 
-No. FamilyFi talks to your UniFi console on your network, and checks GitHub for new versions. Nothing about your household is sent anywhere else. If you turn on remote access, your phone connects to your own FamilyFi through the route you chose.
+No. FamilyFi talks to your UniFi console on your network, and checks GitHub for new versions. If you use [category reports](Category-reports), it looks up test websites through the DNS you chose. Nothing about your household is sent anywhere else. If you turn on remote access, your phone connects to your own FamilyFi through the route you chose.
 
 ### Can I manage more than one household or site?
 
@@ -66,6 +88,10 @@ Each FamilyFi install serves one household and one UniFi site. For another house
 ### Can my kids sign in?
 
 No. Only administrators use FamilyFi. Teens and children, and adults without administrator access, have no sign-in.
+
+### Does blocking someone stop their mobile data?
+
+No. FamilyFi controls your home network. A phone on mobile data, or on someone else's Wi-Fi, isn't affected.
 
 ### Is it open source?
 

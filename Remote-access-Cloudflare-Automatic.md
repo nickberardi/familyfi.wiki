@@ -41,7 +41,7 @@ Now [pair your phones](Phone-and-Watch-app#pair-your-phone): select **Pair a pho
 - Created a tunnel named `familyfi-` followed by your install's ID.
 - Created a DNS record for your hostname that points at that tunnel.
 - Saved that one tunnel's key in its database, encrypted.
-- Deleted the Cloudflare sign-in straight away. That sign-in could manage tunnels and DNS for your whole domain, so FamilyFi doesn't keep it.
+- Deleted the Cloudflare sign-in straight away. That sign-in could manage tunnels and DNS for your whole domain, so FamilyFi doesn't keep it. This is why changing the hostname or forgetting the domain asks you to sign in again.
 
 Cloudflare provides the HTTPS certificate for your address, so phones trust it with no extra steps.
 
@@ -80,8 +80,8 @@ The tunnel lost its connection, often because the internet at home dropped. Fami
 **"Another FamilyFi process using this database is running remote access. Only one may; this one will take over if that one stops."**
 Two copies of FamilyFi share one database, for example an old container still running next to a new one. Stop the extra copy. The remaining one takes over within about a minute.
 
-**"No domain is set up. Connect your domain again."**
-FamilyFi has lost the tunnel's key, for example after restoring onto a new install. Enter the hostname and select **Connect with Cloudflare** again. Restores from **Settings → Backup** never include the tunnel key, so this is expected after one.
+**"Cloudflare Automatic isn't set up. Sign in to Cloudflare again."**
+FamilyFi doesn't have the tunnel's key, for example after restoring onto a new install. Enter the hostname and select **Connect with Cloudflare** again. A household export never includes the tunnel key, so this is expected after a restore.
 
 **Phones show an error after I deleted the tunnel or DNS record in Cloudflare.**
 FamilyFi still thinks the tunnel exists. Select **Forget domain**, then set up Automatic again. Phones pick up the address the next time they reach FamilyFi.
@@ -97,11 +97,11 @@ Only one Remote access choice is on at a time. Choosing another one turns Automa
 
 **Off** stops the tunnel. Phones can't reach home and new phones can't pair until you turn a choice on again.
 
-**Changing the hostname:** type the new name and select **Connect with Cloudflare**. This needs a new Cloudflare sign-in. Phones can't reach home until the new address is **On**, then they pick it up the next time they connect. FamilyFi replaces its old tunnel, but the DNS record for the old name stays in Cloudflare. Delete it there (**DNS → Records**) when you're done.
+**Changing the hostname:** type the new name and select **Connect with Cloudflare**. This needs a new Cloudflare sign-in. Phones can't reach home until the new address is **On**, then they pick it up the next time they connect. FamilyFi deletes its old tunnel and the old name's DNS record in Cloudflare. If it can't, it tells you what's left to delete there.
 
-**Forget domain** deletes FamilyFi's copy of the tunnel key and turns remote access off. It doesn't touch your Cloudflare account. To clean up there:
+**Forget domain** deletes FamilyFi's copy of the tunnel key and turns remote access off. It then asks you to sign in to Cloudflare once more, so it can delete its tunnel and DNS record there; the card shows *Deleting FamilyFi's tunnel and DNS record in Cloudflare…* while it works. If you skip that sign-in, or something can't be removed, FamilyFi says what stays in your Cloudflare account. To clean up by hand:
 
-1. In the [Cloudflare dashboard](https://dash.cloudflare.com), open **Zero Trust → Networks → Tunnels** and delete the tunnel named `familyfi-…`.
+1. In the [Cloudflare dashboard](https://dash.cloudflare.com), open **Networking → Tunnels** and delete the tunnel named `familyfi-…`.
 2. Open your domain's **DNS → Records** and delete the record for your FamilyFi hostname. It points at an address ending in `cfargotunnel.com`.
 
 ## How it's protected

@@ -1,11 +1,11 @@
 # Install
 
-FamilyFi runs as a few Docker containers on a computer in your home: the app, its database, and a small updater that installs new versions when you ask.
+FamilyFi runs as a few Docker containers on a computer in your home: the app, its database, and a small updater that installs new versions when you ask, or on the schedule you choose.
 
 ## What you need
 
 - **A UniFi console** running UniFi Network, such as a Cloud Gateway, Dream Machine or Dream Router.
-- **A computer on your home network that runs Docker**, and stays on: a mini PC, a NAS with Docker, a Raspberry Pi 4 or 5, or a home server. Intel/AMD and ARM both work. Don't install FamilyFi on the UniFi gateway itself.
+- **A computer on your home network that runs Docker**, and stays on: a mini PC, a NAS with Docker, a Raspberry Pi 4 or 5, or a home server. Intel/AMD and 64-bit ARM both work. Don't install FamilyFi on the UniFi gateway itself.
 - **About 10 minutes.**
 
 ## Install with Docker Compose
@@ -31,6 +31,8 @@ Then open **http://&lt;that computer's address&gt;:7001** in a browser, for exam
 
 If 7001 is already taken, add `FAMILYFI_PORT=8080` (or any free port) to `.env` and run `docker compose up -d` again.
 
+The Compose file also makes FamilyFi's database reachable from the FamilyFi computer itself, on port 5432. It is not reachable from the rest of your network. If that computer already runs PostgreSQL on 5432, add `POSTGRES_PORT=5433` (or any free port) to `.env`.
+
 ## Your admin password
 
 FamilyFi makes a password for the built-in **admin** account the first time it starts, and setup shows it to you to copy. Save it in your password manager: it is the recovery account, and it always works even after you add personal accounts.
@@ -49,6 +51,10 @@ docker compose up -d     # start it again
 ```
 
 Your household is kept in Docker volumes, so stopping, restarting or rebooting the computer loses nothing. While FamilyFi is stopped, your gateway keeps enforcing the last rules it was given, schedules included.
+
+## Which releases you get
+
+Out of the box FamilyFi follows **latest**, the releases that are ready for everyone. To try new releases as soon as they're built, or to stay on one version line, see [Updates and backups](Updates-and-backups#choosing-which-releases-you-get).
 
 ## Advanced
 

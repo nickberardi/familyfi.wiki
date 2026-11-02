@@ -1,19 +1,20 @@
 # FamilyFi
 
-FamilyFi gives your household simple internet controls on top of your UniFi gateway. Put each person's devices in a group, set rules such as **Bedtime** or **No social media during homework**, and pause the internet for anyone with one tap, from the web or the FamilyFi app on your phone and Apple Watch.
+FamilyFi gives your household simple internet controls on top of your UniFi gateway. Put each person's devices in a group, set rules such as **Bedtime** or **No social media during homework**, and block or unblock the internet for anyone with one tap, from the web or the FamilyFi app on your phone and watch.
 
 It runs on a small computer in your home (anything that runs Docker), talks to your UniFi console, and adds its own firewall policies. **The policies you made yourself are never changed, disabled, deleted or reordered.**
 
 ![FamilyFi on the web, iPhone and Apple Watch](images/familyfi-apps.png)
 
-**Try it first:** the [live demo](https://demo.getfamilyfi.com) runs a pretend household, so you can click around before installing anything.
+**Try it first:** the [live demo](https://demo.getfamilyfi.com) runs a pretend household, so you can click around before installing anything. It resets every night.
 
 ## Get started
 
-1. [Install](Install): download one file, set one password, and start it with Docker.
+1. [Install](Install): download one file, make one password, and start it with Docker.
 2. [First-time setup](First-time-setup): connect your UniFi gateway, pick your networks, add your household.
 3. [Family, Things and devices](Family-Things-and-devices): put each device in the right group.
-4. [Rules, schedules, pause and allow](Rules-schedules-pause-and-allow): decide what's blocked, and when.
+4. [Rules, schedules, block and unblock](Rules-schedules-pause-and-allow): decide what's blocked, and when.
+5. [Checkup](Checkup): turn on the recommended protection, and see anything on your network worth fixing.
 
 ## More
 
@@ -23,6 +24,7 @@ It runs on a small computer in your home (anything that runs Docker), talks to y
   - [Your own Cloudflare Tunnel (Advanced)](Remote-access-Cloudflare-Tunnel)
   - [Tailscale](Remote-access-Tailscale)
   - [My domain: your own reverse proxy or VPN](Remote-access-home-network)
+- [Category reports](Category-reports): see what your DNS filter already blocks.
 - [Updates and backups](Updates-and-backups)
 - [Troubleshooting and FAQ](Troubleshooting-and-FAQ)
 
@@ -32,7 +34,7 @@ FamilyFi is free for your own household. It is **source-available** under the Bu
 
 ## Getting help
 
-Found a bug or stuck? Open a [GitHub issue](https://github.com/nickberardi/familyfi/issues). Please remove passwords, API keys and IP addresses from anything you paste. Security problems go to the [security policy](https://github.com/nickberardi/familyfi/blob/main/SECURITY.md) instead.
+Found a bug or stuck? Open a [GitHub issue](https://github.com/nickberardi/familyfi/issues), or use **Report issue** at the bottom of FamilyFi's menu. Please remove passwords, API keys and IP addresses from anything you paste. Security problems go to the [security policy](https://github.com/nickberardi/familyfi/blob/main/SECURITY.md) instead.
 
 ---
 
