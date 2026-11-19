@@ -111,7 +111,7 @@ A machine named **familyfi** appears on the **Machines** page of the Tailscale a
 3. In **Address**, enter your address exactly, for example `https://familyfi.tail1234.ts.net`. It must start with `https://` and have nothing after the name: no path, no port, no trailing words.
 4. Select **Use this address**.
 
-The card now says **Phones reach home at https://familyfi.tail1234.ts.net · Tailscale**, and the status reads **On**. Then [pair your phones](Phone-and-Watch-app#pair-your-phone): select **Pair a phone**, name the phone and scan the code. The code works once and expires after five minutes. Pair while the phone's Tailscale app is connected.
+The card now says **Phones reach home at https://familyfi.tail1234.ts.net · Tailscale**, and the status reads **On**. Then [pair your phones](Phone-and-Watch-app#pair-your-phone-tablet-or-mac): select **Pair a device**, name the phone and scan the code. The code works once and expires after five minutes. Pair while the phone's Tailscale app is connected.
 
 ## Check it works
 
@@ -153,7 +153,7 @@ The phone's Tailscale app was probably off. FamilyFi's address only works while 
 **Apple Watch can't reach home on its own.**
 Tailscale has no Apple Watch app, so a Watch away from its iPhone may not reach a `.ts.net` address. If your Watch needs to reach home by itself, consider **Cloudflare** instead.
 
-**"Pair a phone" is greyed out.**
+**"Pair a device" is greyed out.**
 No route is published. Finish [Turn it on in FamilyFi](#turn-it-on-in-familyfi) first.
 
 ## Switching away or turning it off

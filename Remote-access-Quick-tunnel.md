@@ -20,7 +20,7 @@ There is nothing else to set up: no extra container, no `docker-compose.override
 2. In the **Remote access** card, choose **Quick tunnel**.
 3. Wait a few seconds. The status in the card's corner shows **Starting…**, then **On**.
 4. When it's on, the card shows **Phones reach home at** `https://….trycloudflare.com` **· Quick tunnel**.
-5. Select **Pair a phone**, give the phone a name, and scan the QR code with the FamilyFi app. If you're pairing the phone you're reading this on, copy the pairing code and paste it into the app instead. The code works once and expires after five minutes.
+5. Select **Pair a device**, give the phone a name, and scan the QR code with the FamilyFi app. If you're pairing the phone you're reading this on, copy the pairing code and paste it into the app instead. The code works once and expires after five minutes.
 
 The pairing code already contains the tunnel address, so you never type it.
 
@@ -44,7 +44,7 @@ Two copies of FamilyFi are using the same database, for example an old container
 **The status stays on Starting… and no address appears.**
 Cloudflare hasn't given the tunnel an address yet. Quick tunnels have no uptime promise and are sometimes slow or unavailable. Wait a minute. If it doesn't come up, choose **Off** and then **Quick tunnel** again, or switch to a permanent option.
 
-**Pair a phone isn't offered, and the page says "Turn on remote access, then pair a phone."**
+**Pair a device isn't offered, and the page says "Turn on remote access, then pair a device."**
 The tunnel isn't on yet. FamilyFi only hands out a pairing code once the address actually works. Wait for **On**.
 
 **After a restart or an update, the app says "Can't reach FamilyFi".**

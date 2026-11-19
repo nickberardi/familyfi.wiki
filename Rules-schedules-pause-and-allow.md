@@ -43,7 +43,9 @@ You can also add a schedule from a person's page: **Add a schedule** under **Tod
 
 ![Block all internet](images/block-sheet.png)
 
-Category, app and website rules stay as they are, and mobile data on a phone isn't affected. Blocking works whether or not the person has an internet rule.
+Category, app and website rules stay as they are, and mobile data on a phone isn't affected, except on a child's iPhone or iPad with [FamilyFi Me](FamilyFi-Me) and Screen Time on, whose apps are blocked wherever it is. Blocking works whether or not the person has an internet rule.
+
+If you picked a rule as the person's **Block button default** (in **Edit**), **Unblock** on their card lifts that rule, with the same timers, and **Block** puts it back. When that rule isn't blocking, **Block** still blocks all internet. See [Family, Things and devices](Family-Things-and-devices#family).
 
 The card then says **Blocked**, who blocked them and until when. **Unblock** ends it early, and **More time** makes it longer.
 
@@ -55,6 +57,10 @@ When a rule is blocking someone right now, for example during homework time, the
 - **For…** and **Until…** lift every rule that person has, for the time you choose.
 
 When only your own block is stopping them, **Unblock** ends it straight away.
+
+### When a child asks
+
+A child with [FamilyFi Me](FamilyFi-Me) can ask for more time during a rule, or to be unpaused. Their card shows the ask, and you answer it there: the time they asked for, **For…** or **Until…** a time of your own, or **Not now**. Saying yes is the same as **Unblock** or ending the pause, just for what they asked.
 
 ![Unblock](images/unblock-sheet.png)
 

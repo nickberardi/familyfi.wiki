@@ -1,6 +1,6 @@
 # FamilyFi
 
-FamilyFi gives your household simple internet controls on top of your UniFi gateway. Put each person's devices in a group, set rules such as **Bedtime** or **No social media during homework**, and block or unblock the internet for anyone with one tap, from the web or the FamilyFi app on your phone and watch.
+FamilyFi gives your household simple internet controls on top of your UniFi gateway. Put each person's devices in a group, set rules such as **Bedtime** or **No social media during homework**, and block or unblock the internet for anyone with one tap, from the web or the FamilyFi app on your phone, tablet, Mac and watch. Your children can ask you for more time from their own phone with FamilyFi Me.
 
 It runs on a small computer in your home (anything that runs Docker), talks to your UniFi console, and adds its own firewall policies. **The policies you made yourself are never changed, disabled, deleted or reordered.**
 
@@ -18,12 +18,13 @@ It runs on a small computer in your home (anything that runs Docker), talks to y
 
 ## More
 
-- [Phone and Watch app](Phone-and-Watch-app): pair your phone and choose how it reaches home when you're out.
+- [Phone and Watch app](Phone-and-Watch-app): pair your phone, tablet or Mac, choose how it reaches home when you're out, and turn on alerts and Siri.
   - [Quick tunnel](Remote-access-Quick-tunnel)
   - [Cloudflare (Automatic)](Remote-access-Cloudflare-Automatic)
   - [Your own Cloudflare Tunnel (Advanced)](Remote-access-Cloudflare-Tunnel)
   - [Tailscale](Remote-access-Tailscale)
   - [My domain: your own reverse proxy or VPN](Remote-access-home-network)
+- [FamilyFi Me](FamilyFi-Me): the app for your child's iPhone or iPad, asking for more time, and Screen Time away from home.
 - [Category reports](Category-reports): see what your DNS filter already blocks.
 - [Updates and backups](Updates-and-backups)
 - [Troubleshooting and FAQ](Troubleshooting-and-FAQ)

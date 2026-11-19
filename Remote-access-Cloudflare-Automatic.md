@@ -34,7 +34,7 @@ Do this from a browser on your home network. It's easiest on a computer, since y
 
 You have five minutes to finish step 5. If you change your mind while FamilyFi is waiting, select **Cancel**.
 
-Now [pair your phones](Phone-and-Watch-app#pair-your-phone): select **Pair a phone** and scan the code in the app. The code expires after five minutes.
+Now [pair your phones](Phone-and-Watch-app#pair-your-phone-tablet-or-mac): select **Pair a device** and scan the code in the app. The code expires after five minutes.
 
 ### What FamilyFi did in Cloudflare
 

@@ -204,7 +204,7 @@ FamilyFi saves the address and publishes it straight away. The saved route shows
 
 If phones were paired through a different route, FamilyFi asks first. They pick up the new address the next time they reach FamilyFi, and can't use the old one after you switch.
 
-Then [pair your phones](Phone-and-Watch-app#pair-your-phone).
+Then [pair your phones](Phone-and-Watch-app#pair-your-phone-tablet-or-mac).
 
 ## Check it works
 
@@ -215,7 +215,7 @@ Then [pair your phones](Phone-and-Watch-app#pair-your-phone).
 
    That page comes from FamilyFi's remote access port, so the whole path works.
 3. For a pinned certificate, select **Check** next to the saved route on **Pair Device**. It should say **Matches the certificate this address serves now.**
-4. Pair a phone and open the app away from home.
+4. Pair a device and open the app away from home.
 
 The status next to **Remote access** says **On** as soon as you publish your address. That means FamilyFi has published it, not that it can be reached from outside. FamilyFi can't see your router or proxy, so always test from outside.
 
@@ -261,9 +261,9 @@ The certificate was replaced with a new key. Phones refuse the route until you u
 FamilyFi couldn't reach the address to look. That doesn't mean the pin is wrong or right. See the read errors above.
 
 **Paired phones stopped connecting after I switched routes.**
-Phones learn the new address the next time they reach FamilyFi. A phone that can't reach the old address any more can't learn the new one. Open the app on your home Wi-Fi, or [re-pair it](Phone-and-Watch-app#pair-your-phone).
+Phones learn the new address the next time they reach FamilyFi. A phone that can't reach the old address any more can't learn the new one. Open the app on your home Wi-Fi, or [re-pair it](Phone-and-Watch-app#pair-your-phone-tablet-or-mac).
 
-**"Pair a phone" is greyed out.**
+**"Pair a device" is greyed out.**
 Remote access is **Off**. Publish an address first.
 
 ## Switching away or turning it off

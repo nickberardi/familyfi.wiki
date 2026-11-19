@@ -16,11 +16,17 @@ Select a card to open it. An open card shows today's schedule as a timeline, the
 
 **New person** adds someone. On a person's page, **Edit** changes their name and whether they're an adult, teen or child.
 
+**Edit** also has **Block button default**: the rule that **Unblock** on the card lifts, and **Block** puts back, for that person. Leave it on **All internet** for the usual block. Pick a rule, such as *Gaming*, when that's what you usually switch on and off for them; when that rule isn't blocking, **Block** still blocks all internet. Things have the same setting.
+
+A family member's page also has a **FamilyFi Me** card: their phones with [FamilyFi Me](FamilyFi-Me), when each last checked in and whether Screen Time is on, and **Pair FamilyFi Me** to add one.
+
 Adults who should manage FamilyFi can get their own login on **Settings → Household** and be made administrators. Teens and children never sign in, and neither do adults without administrator access.
 
 ## Things
 
 **Things** are groups of devices that aren't a person: the living-room TV, the family computers, the game consoles, smart-home gear. They take the same rules as people, so the TV can have a "no video after 9 PM" rule and nothing else. **New group** on the Things page adds one.
+
+Turn on **Kids can ask** in a Thing's **Edit** sheet to share it with your children: everyone with [FamilyFi Me](FamilyFi-Me) can see whether it's blocked and ask you for more time on it, or to unblock it.
 
 ![The Things page](images/things.png)
 

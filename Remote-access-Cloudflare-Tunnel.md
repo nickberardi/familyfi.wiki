@@ -80,7 +80,7 @@ Cloudflare provides the HTTPS certificate, so there's nothing else to set up. Fa
 4. Leave **Protect with Cloudflare Access** unticked for now.
 5. Select **Use this address**.
 
-The card now shows your address with "No Cloudflare Access: the tunnel alone guards this address", and the status at the top says **On**. Then [pair your phones](Phone-and-Watch-app#pair-your-phone).
+The card now shows your address with "No Cloudflare Access: the tunnel alone guards this address", and the status at the top says **On**. Then [pair your phones](Phone-and-Watch-app#pair-your-phone-tablet-or-mac).
 
 Only one route is published at a time. Choosing Advanced turns off whatever was on before, such as a quick tunnel. Phones already paired learn the new address the next time they reach FamilyFi.
 
@@ -88,7 +88,7 @@ Only one route is published at a time. Choosing Advanced turns off whatever was 
 
 1. On a phone with Wi-Fi turned off, open `https://familyfi.example.com` in the browser. You should see a short note: "This is a FamilyFi remote-access address." That means the tunnel reaches FamilyFi. You should **not** see the FamilyFi sign-in page.
 2. On **Pair Device**, the line under the picker says "Phones reach home at https://familyfi.example.com · Cloudflare Tunnel".
-3. Pair a phone, turn off its Wi-Fi, and open the FamilyFi app. Your household should load.
+3. Pair a device, turn off its Wi-Fi, and open the FamilyFi app. Your household should load.
 
 FamilyFi can't see inside your Cloudflare account, so **On** only means the route is published. Cloudflare's **Healthy** status tells you the tunnel itself is up.
 

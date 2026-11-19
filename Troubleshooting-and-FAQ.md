@@ -2,7 +2,7 @@
 
 ## Where to look first
 
-- **The sync card**, at the bottom of the menu, says whether your gateway has your latest changes: **Gateway in sync**, **Waiting to sync**, **Partial apply** or **Sync needs attention**. Open **Sync** for the details. When something failed, the card has a **Sync now** button.
+- **The sync card**, at the bottom of the menu, says whether your gateway has your latest changes: **Gateway in sync**, **Waiting to sync**, **Partial apply** or **Sync needs attention**. Open **Sync** for the details, including who made each change. When something failed, the card has a **Sync now** button.
 - **[Checkup](Checkup)** lists anything on your network that could get in the way of your rules.
 - **Diagnostics** shows how hard your gateway and FamilyFi are working, which helps when the internet feels slow.
 
@@ -57,7 +57,7 @@ docker compose logs app | grep -A1 "username: admin"
 
 Open **Settings → Maintenance**. If the card says **needs the updater**, the `watchtower` container isn't running next to FamilyFi; run `docker compose up -d` in the FamilyFi folder, or [update by hand](Updates-and-backups#updating-by-hand). If FamilyFi doesn't start after an update, follow [when an update fails](https://github.com/nickberardi/familyfi/blob/main/docs/operations.md#when-an-update-fails); your gateway keeps your rules meanwhile.
 
-### "Pair a phone" is greyed out
+### "Pair a device" or "Pair FamilyFi Me" is greyed out
 
 Remote access is **Off**, or still starting. Choose one of the options under **Pair Device → Remote access** first, and wait for it to say **On**; see [Phone and Watch app](Phone-and-Watch-app).
 
@@ -87,11 +87,11 @@ Each FamilyFi install serves one household and one UniFi site. For another house
 
 ### Can my kids sign in?
 
-No. Only administrators use FamilyFi. Teens and children, and adults without administrator access, have no sign-in.
+No. Only administrators use FamilyFi. Teens and children, and adults without administrator access, have no sign-in. Children can have [FamilyFi Me](FamilyFi-Me) on their iPhone or iPad instead: it shows them their own rules and lets them ask you for more time, but it changes nothing.
 
 ### Does blocking someone stop their mobile data?
 
-No. FamilyFi controls your home network. A phone on mobile data, or on someone else's Wi-Fi, isn't affected.
+Not by itself. FamilyFi controls your home network, so a phone on mobile data or someone else's Wi-Fi isn't affected. The exception is a child's iPhone or iPad with [FamilyFi Me](FamilyFi-Me) and Screen Time on: during a pause or an internet rule's times, its apps are blocked wherever it is.
 
 ### Is it open source?
 

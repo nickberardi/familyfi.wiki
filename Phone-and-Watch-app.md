@@ -1,14 +1,16 @@
 # Phone and Watch app
 
-The FamilyFi app lets you see the household and block or unblock internet from your iPhone, iPad, Apple Watch, Android phone or Wear OS watch. It talks to your own FamilyFi at home; there is no FamilyFi cloud account.
+The FamilyFi app lets you see the household and block or unblock internet from your iPhone, iPad, Mac, Apple Watch, Android phone or Wear OS watch. It talks to your own FamilyFi at home; there is no FamilyFi cloud account.
+
+For your child's phone there is a separate app, [FamilyFi Me](FamilyFi-Me).
 
 ![Pair Device](images/pair-device.png)
 
 ## Before you start
 
-- **Get the app.** **Get the FamilyFi app** at the top of **Pair Device** links to it for iPhone and Android.
+- **Get the app.** **Get the FamilyFi app** at the top of **Pair Device** links to it: the App Store for iPhone, iPad, Mac (Apple silicon) and Apple Watch, and the Google Play beta for Android and Wear OS.
 - **Make your own login.** A phone signs in as one of the household's administrators, never as the built-in **admin** account. If you haven't yet, add a login for yourself on **Settings → Household** and make it **Admin**.
-- **Turn on remote access** (below). Phones pair over the same address they use away from home, so **Pair a phone** waits until one is on.
+- **Turn on remote access** (below). Phones pair over the same address they use away from home, so **Pair a device** waits until one is on.
 
 ## Choose how your phone reaches home
 
@@ -27,14 +29,16 @@ Each option has its own page with setup steps, checks and troubleshooting.
 
 Remote access only ever exposes what the app needs. The FamilyFi website and its sign-in page are never reachable through it, and nobody can sign in with a password from outside: only a phone you paired can get in.
 
-## Pair your phone
+## Pair your phone, tablet or Mac
 
-1. On **Pair Device**, select **Pair a phone**.
-2. Give the phone a name, such as *Nick's iPhone*, and choose which administrator it signs in as.
+1. On **Pair Device**, select **Pair a device**.
+2. Give the device a name, such as *Nick's iPhone*, and choose which administrator it signs in as.
 3. In the app, scan the QR code. If you're pairing the phone you're reading this on, copy the pairing code instead and paste it into the app.
 4. The app shows the household's name and address. Check it's yours, and confirm.
 
 The code works once and expires after five minutes.
+
+**On a Mac**, open **Pair Device** in your Mac's browser and choose **Open in the FamilyFi app**, or copy the code and paste it into the app. On an iPad or a Mac, the app has a sidebar with the same sections as FamilyFi on the web.
 
 ## Add your watch
 
@@ -45,11 +49,29 @@ Your watch pairs through your phone, with nothing to scan. In the app on your ph
 
 The watch shows each person's status and lets you block, unblock and pause from your wrist.
 
+## Alerts
+
+The FamilyFi app can tell you when something needs you: a new device waiting in **Unassigned**, FamilyFi losing touch with your gateway (and finding it again), a child asking for more time in [FamilyFi Me](FamilyFi-Me), and a child's phone with Screen Time turned off or not checking in.
+
+1. In FamilyFi, open **Settings → Household** and turn on **Send alerts to the FamilyFi app**. It's off until you turn it on.
+2. In the app on each phone, open **More → Alerts**, turn on **Alerts on this device**, and choose what to hear about under **Send alerts about**.
+
+Tapping an alert opens the right place: Unassigned for a new device, the page of the group a child asked about for an ask. Alerts go from your FamilyFi through FamilyFi's push relay to Apple or Google. Each is locked with a key only that phone and your FamilyFi hold, so the relay, Apple and Google can't read it, and the relay keeps nothing. **What leaves your home** on the Alerts card says the same. The demo doesn't send alerts.
+
+## Siri, Shortcuts and quick controls
+
+- **iPhone and iPad:** say “Block internet for the kids in FamilyFi” or “Pause the kids in FamilyFi”, or add **Block**, **Unblock**, **Pause**, **Resume**, **Add more time** and **Get status** to a shortcut or automation. They work without opening the app.
+- **Control Center** (iPhone) and **Quick Settings** (Android) can block a group with one tap.
+- **Android:** press and hold the FamilyFi icon to block a group, or add a group to your Home screen.
+- **Timed blocks** count down in the Dynamic Island and on the lock screen on iPhone, with **More time** and **Unblock**, and as a live update on Android 16 and later.
+
+Siri and the controls sign in on their own, separately from the app, with only what they need. They show up under **Paired devices** beside the device that set them up.
+
 ## Paired devices
 
-**Paired devices** on Pair Device lists every phone, watch and agent, when each was last seen, and how it reaches home.
+**Paired devices** on Pair Device lists every phone, tablet, Mac, watch, agent and [FamilyFi Me](FamilyFi-Me) phone, when each was last seen, and how it reaches home. A device's Siri and Shortcuts sign-in is listed under the device that set it up.
 
-- **Revoke** signs a device out at once, for example a lost phone. Revoking a phone also signs out the watches it set up.
+- **Revoke** signs a device out at once, for example a lost phone. Revoking a phone also signs out the watches and the Siri and Shortcuts sign-in it set up.
 - **Show revoked** lists revoked devices. **Re-pair** gives a fresh code with the name filled in, and **Remove** takes one off the list for good.
 - A phone that isn't used for 90 days is signed out and needs pairing again.
 
