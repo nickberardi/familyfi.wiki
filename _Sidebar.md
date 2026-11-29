@@ -14,6 +14,7 @@
 - [Quick tunnel](Remote-access-Quick-tunnel)
 - [Cloudflare (Automatic)](Remote-access-Cloudflare-Automatic)
 - [Cloudflare (Advanced)](Remote-access-Cloudflare-Tunnel)
+  - [Claude and ChatGPT through Access](Assistants-through-Cloudflare-Access)
 - [Tailscale](Remote-access-Tailscale)
 - [My domain](Remote-access-home-network)
 

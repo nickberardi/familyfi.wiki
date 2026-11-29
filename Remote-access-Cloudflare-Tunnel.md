@@ -129,6 +129,10 @@ Paired phones and Watches pick up the token the next time they reach FamilyFi. O
 
 Access is now on. Check it: open `https://familyfi.example.com` in a phone browser. You should now get an error (401) instead of the FamilyFi note, while the app keeps working.
 
+### Let Claude and ChatGPT in
+
+With Access on, Cloudflare turns away Claude and ChatGPT too: they connect from their own cloud and never hold the phones' service token. To let them in without opening a gap in Access, give them a second name on this tunnel with its own Access application and **Managed OAuth**, then tick **Let assistants in** under **Edit**. See [Claude and ChatGPT through Cloudflare Access](Assistants-through-Cloudflare-Access).
+
 ### Replace the token
 
 Replace the token if it may have leaked, for example after a photo of a pairing code was shared. Phones don't lose access while you do it.
@@ -147,8 +151,8 @@ A phone that wasn't used during the whole grace period still has the old secret,
 
 Do it in this order:
 
-1. On **Pair Device**, select **Turn off Access** on your address and confirm. Phones stop sending the token.
-2. Then, in Cloudflare, delete the Access application.
+1. On **Pair Device**, select **Turn off Access** on your address and confirm. Phones stop sending the token, and if you [let assistants in](Assistants-through-Cloudflare-Access), that turns off too.
+2. Then, in Cloudflare, delete the Access application (and the assistants' one, if you made it).
 
 The other way round, Cloudflare turns every phone away until it reaches FamilyFi another way. (Unticking **Protect with Cloudflare Access** under **Edit** and saving does the same as **Turn off Access**.)
 
