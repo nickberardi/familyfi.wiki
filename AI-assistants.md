@@ -1,12 +1,12 @@
-# Cloud assistants
+# AI assistants
 
-A **cloud assistant** is an AI assistant that runs on its maker's servers rather than on your computer. It reaches FamilyFi over the internet through a **custom connector**: a remote MCP server you add by its address. FamilyFi's screens say "cloud assistant" instead of naming each product, and this page keeps the list.
+An **AI assistant**, such as Claude or ChatGPT, runs on its maker's servers rather than on your computer. It reaches FamilyFi over the internet through a **custom connector**: a remote MCP server you add by its address. FamilyFi's screens say "AI assistant" instead of naming each product, and this page keeps the list.
 
-Any cloud assistant that can add a remote MCP server by URL and sign in to it in your browser (OAuth) can connect. FamilyFi gives every one the same tools and limits. A new assistant that works this way needs nothing from FamilyFi.
+Any AI assistant that can add a remote MCP server by URL and sign in to it in your browser (OAuth) can connect. FamilyFi gives every one the same tools and limits. A new assistant that works this way needs nothing from FamilyFi.
 
-**Not a cloud assistant:** apps that run FamilyFi's MCP server on a computer at home, such as Claude Desktop with the FamilyFi extension, Claude Code, Codex or Grok Build. They connect on your home network with the **Prompt** from **Connect an agent**, and can use **Full access**.
+**Not covered here:** AI agents that run FamilyFi's MCP server on a computer at home, such as Claude Desktop with the FamilyFi extension, Claude Code, Codex or Grok Build. They connect on your home network with the **Prompt** from **Connect an agent**, and can use **Full access**.
 
-## Supported cloud assistants
+## Supported AI assistants
 
 | Assistant | Where you add FamilyFi |
 | --- | --- |
@@ -23,7 +23,7 @@ Using one that isn't listed? If it can add a remote MCP server by address, try i
 
 ## Connect one
 
-1. Turn on [Remote access](Phone-and-Watch-app). Cloud assistants connect from the internet, so FamilyFi needs an address they can reach: a Quick tunnel, Cloudflare (Automatic or Advanced) or My domain. Tailscale can't be reached from their cloud. If your Advanced address is protected with Cloudflare Access, first set up [Cloud assistants through Cloudflare Access](Assistants-through-Cloudflare-Access).
+1. Turn on [Remote access](Phone-and-Watch-app). AI assistants connect from the internet, so FamilyFi needs an address they can reach: a Quick tunnel, Cloudflare (Automatic or Advanced) or My domain. Tailscale can't be reached from their cloud. If your Advanced address is protected with Cloudflare Access, first set up [AI assistants through Cloudflare Access](Assistants-through-Cloudflare-Access).
 2. On **Pair Device**, select **Connect an agent**, choose **Rules only** or **Read only**, and continue. **Full access** works on your home network only.
 3. Copy the **MCP address** the sheet shows, such as `https://familyfi.example.com/api/v1/mcp`.
 4. Add it as a custom connector named `FamilyFi`, where the table above says. Details for each assistant follow below.
@@ -50,7 +50,7 @@ In the Grok Bot desktop app, select **Connect apps**, then **Add a custom connec
 
 Grok and Grok Bot are separate. A connector added on grok.com doesn't appear in Grok Bot, or the other way round.
 
-## What a cloud assistant can do
+## What an AI assistant can do
 
 It acts as the adult who connected it, within the scope you chose:
 
@@ -61,4 +61,4 @@ It never sees your password, can't use **Full access**, and can never change acc
 
 ---
 
-**See also:** [Cloud assistants through Cloudflare Access](Assistants-through-Cloudflare-Access) · [Phone and Watch app: AI agents](Phone-and-Watch-app#ai-agents)
+**See also:** [AI assistants through Cloudflare Access](Assistants-through-Cloudflare-Access) · [Phone and Watch app: AI agents](Phone-and-Watch-app#ai-agents)

@@ -83,6 +83,6 @@ Siri and the controls sign in on their own, separately from the app, with only w
 
 **Connect an agent** on Pair Device gives you a prompt to paste into an AI agent on your home network, such as Claude Code or Codex, so it can read the household and, if you allow it, make changes through FamilyFi's API. Choose what the agent may do before you copy the prompt. The code in it works once.
 
-[Cloud assistants](Cloud-assistants), such as Claude and ChatGPT, connect from the internet, through **Remote access**, with **Rules only** or **Read only**: **Connect an agent** shows the **MCP address** to add as a custom connector. If your own Cloudflare Tunnel is protected with Cloudflare Access, set up [Cloud assistants through Cloudflare Access](Assistants-through-Cloudflare-Access) first.
+[AI assistants](AI-assistants), such as Claude and ChatGPT, connect from the internet, through **Remote access**, with **Rules only** or **Read only**: **Connect an agent** shows the **MCP address** to add as a custom connector. If your own Cloudflare Tunnel is protected with Cloudflare Access, set up [AI assistants through Cloudflare Access](Assistants-through-Cloudflare-Access) first.
 
 An agent gets its own access, which you can revoke on Pair Device, and never sees your password. **Full access** works on your home network only. No agent can change accounts, gateway settings, remote access or paired devices. Like phones, an agent acts as you, so sign in with your own login, not **admin**, to connect one.

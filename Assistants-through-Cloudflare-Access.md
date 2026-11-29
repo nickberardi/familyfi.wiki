@@ -1,6 +1,6 @@
-# Cloud assistants through Cloudflare Access
+# AI assistants through Cloudflare Access
 
-If your [own Cloudflare Tunnel](Remote-access-Cloudflare-Tunnel) is protected with Cloudflare Access, Cloudflare lets in only your paired phones. They carry the service token, and [cloud assistants](Cloud-assistants) never do. Those are AI assistants such as Claude or ChatGPT, which run on their maker's servers and connect from the internet. **Let assistants in** gives them their own way in, without opening a gap in Access:
+If your [own Cloudflare Tunnel](Remote-access-Cloudflare-Tunnel) is protected with Cloudflare Access, Cloudflare lets in only your paired phones. They carry the service token, and [AI assistants](AI-assistants) such as Claude or ChatGPT never do: they run on their maker's servers and connect from the internet. **Let assistants in** gives them their own way in, without opening a gap in Access:
 
 - They get a second address on the same tunnel, such as `https://mcp.example.com`.
 - That address has its own Cloudflare Access application with **Managed OAuth** turned on. Cloudflare signs the assistant in with your own Cloudflare login, such as your email and a one-time code.
@@ -10,7 +10,7 @@ Your phones, their address and their service token don't change.
 
 This needs FamilyFi 2.2 or later.
 
-**Pick this if** you protect your Advanced Cloudflare address with Cloudflare Access, and want a cloud assistant to see the household or block and unblock from anywhere.
+**Pick this if** you protect your Advanced Cloudflare address with Cloudflare Access, and want an AI assistant to see the household or block and unblock from anywhere.
 
 **Not for you if** your address isn't protected with Cloudflare Access. Then these assistants reach FamilyFi without any of this: open **Connect an agent** on **Pair Device** and follow what it says. If you only use an assistant on a computer at home, Claude Desktop with the FamilyFi extension needs none of this either.
 
@@ -18,7 +18,7 @@ This needs FamilyFi 2.2 or later.
 
 - [Your own Cloudflare Tunnel](Remote-access-Cloudflare-Tunnel), published on **Pair Device**, with [Cloudflare Access](Remote-access-Cloudflare-Tunnel#optional-add-cloudflare-access) already on and your phones working.
 - A second spare name on the same domain, such as `mcp.example.com`. It must not already have a DNS record.
-- A [cloud assistant](Cloud-assistants) whose plan lets you add a custom connector (a remote MCP server).
+- An [AI assistant](AI-assistants) whose plan lets you add a custom connector (a remote MCP server).
 - About 15 minutes.
 
 ## How it works
@@ -100,7 +100,7 @@ Each adult does this once for each assistant.
 1. On **Pair Device**, select **Connect an agent**.
 2. Choose **Rules only** or **Read only**, then continue. **Full access** works on your home network only, so it can't be used here.
 3. The sheet shows a **Prompt** and an **MCP address**, such as `https://mcp.example.com/api/v1/mcp`. Copy the **MCP address**.
-4. Add it to your assistant as a custom connector named `FamilyFi`. [Cloud assistants](Cloud-assistants) lists where each one keeps them, with step-by-step details. Leave any header or client ID fields empty.
+4. Add it to your assistant as a custom connector named `FamilyFi`. [AI assistants](AI-assistants) lists where each one keeps them, with step-by-step details. Leave any header or client ID fields empty.
 5. Select **Connect** (or **Authorize**, depending on the assistant). A Cloudflare sign-in page opens in your browser. Sign in as one of the emails in your policy, for example with the one-time code Cloudflare emails you.
 6. Start a new chat with the FamilyFi connector turned on, copy the **Prompt** from FamilyFi, and paste it in. The assistant connects with the code in it, and FamilyFi's sheet changes to **Agent connected**.
 
@@ -122,7 +122,7 @@ It acts as the adult who connected it, within the scope you chose:
 
 It never sees your password or the phones' service token, and it can never change accounts, gateway settings, remote access or paired devices. Before it connects, it can see FamilyFi's list of tools, but every one of them answers "not connected" until it connects with your code.
 
-**One sign-in, one agent.** FamilyFi links each Cloudflare sign-in (each email) to one agent. If the same person adds FamilyFi to more than one cloud assistant, they all use the agent that connected first. Its name, scope and **Revoke** cover both. To give the second assistant its own agent, sign in to it as a different email allowed by your policy.
+**One sign-in, one agent.** FamilyFi links each Cloudflare sign-in (each email) to one agent. If the same person adds FamilyFi to more than one AI assistant, they all use the agent that connected first. Its name, scope and **Revoke** cover both. To give the second assistant its own agent, sign in to it as a different email allowed by your policy.
 
 ## Disconnect or revoke
 
@@ -143,7 +143,7 @@ Removing the connector in your assistant stops the assistant from calling Family
 
 ## Troubleshooting
 
-**Connect an agent says "Cloud assistants can't get through Cloudflare Access".** **Let assistants in** isn't set on the published address. Follow step 4.
+**Connect an agent says "AI assistants can't get through Cloudflare Access".** **Let assistants in** isn't set on the published address. Follow step 4.
 
 **Let assistants in isn't shown.** It appears only on an Advanced Cloudflare address with **Protect with Cloudflare Access** ticked.
 

@@ -11,11 +11,11 @@
 **Phone and Watch**
 - [Phone and Watch app](Phone-and-Watch-app)
 - [FamilyFi Me](FamilyFi-Me)
-- [Cloud assistants](Cloud-assistants)
+- [AI assistants](AI-assistants)
 - [Quick tunnel](Remote-access-Quick-tunnel)
 - [Cloudflare (Automatic)](Remote-access-Cloudflare-Automatic)
 - [Cloudflare (Advanced)](Remote-access-Cloudflare-Tunnel)
-  - [Cloud assistants through Access](Assistants-through-Cloudflare-Access)
+  - [AI assistants through Access](Assistants-through-Cloudflare-Access)
 - [Tailscale](Remote-access-Tailscale)
 - [My domain](Remote-access-home-network)
 
