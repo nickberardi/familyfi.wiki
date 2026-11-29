@@ -135,11 +135,10 @@ Removing the connector in your assistant stops the assistant from calling Family
 
 ## Turn it off
 
-1. On **Pair Device**, select **Edit** on your address, untick **Let assistants in**, and select **Use this address**. FamilyFi stops answering the assistant address at once.
-2. Revoke the assistants' agents on **Paired devices**.
-3. In Cloudflare, delete the assistant's Access application and its tunnel route.
+1. On **Pair Device**, select **Edit** on your address, untick **Let assistants in**, and select **Use this address**. FamilyFi stops answering the assistant address at once, and revokes the assistants' agents.
+2. In Cloudflare, delete the assistant's Access application and its tunnel route.
 
-**Turn off Access** turns off **Let assistants in** too, because assistants can only come in beside Access. The confirmation reminds you to remove both Access applications in Cloudflare.
+**Turn off Access** turns off **Let assistants in** too, and revokes the assistants' agents, because assistants can only come in beside Access. Changing the **Team domain** also revokes the agents linked through the old one, so each assistant connects again with a new code. The confirmation reminds you to remove both Access applications in Cloudflare.
 
 ## Troubleshooting
 
@@ -177,7 +176,7 @@ Removing the connector in your assistant stops the assistant from calling Family
 
 **"Already connected".** This Cloudflare sign-in already has an agent. Use it as it is, or ask the assistant to disconnect first and then connect with the new code.
 
-**The assistant was working and now asks for a code again.** Its agent was revoked, or wasn't used for 90 days, or **Let assistants in** was cleared. Connect again from step 5.
+**The assistant was working and now asks for a code again.** Its agent was revoked, or wasn't used for 90 days, or **Let assistants in** was cleared, or the **Team domain** changed. Connect again from step 5.
 
 **You changed `FAMILYFI_ENCRYPTION_KEY`.** FamilyFi can no longer read what keeps each assistant connected. Revoke those agents and connect them again.
 
