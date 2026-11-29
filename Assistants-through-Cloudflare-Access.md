@@ -1,6 +1,6 @@
-# AI assistants through Cloudflare Access
+# Cloud assistants through Cloudflare Access
 
-If your [own Cloudflare Tunnel](Remote-access-Cloudflare-Tunnel) is protected with Cloudflare Access, Cloudflare lets in only your paired phones. They carry the service token, and AI assistants that connect from their own cloud never do. That means Claude, ChatGPT, Grok and Grok Bot. **Let assistants in** gives them their own way in, without opening a gap in Access:
+If your [own Cloudflare Tunnel](Remote-access-Cloudflare-Tunnel) is protected with Cloudflare Access, Cloudflare lets in only your paired phones. They carry the service token, and [cloud assistants](Cloud-assistants) never do. Those are AI assistants such as Claude or ChatGPT, which run on their maker's servers and connect from the internet. **Let assistants in** gives them their own way in, without opening a gap in Access:
 
 - They get a second address on the same tunnel, such as `https://mcp.example.com`.
 - That address has its own Cloudflare Access application with **Managed OAuth** turned on. Cloudflare signs the assistant in with your own Cloudflare login, such as your email and a one-time code.
@@ -10,7 +10,7 @@ Your phones, their address and their service token don't change.
 
 This needs FamilyFi 2.2 or later.
 
-**Pick this if** you protect your Advanced Cloudflare address with Cloudflare Access, and want Claude, ChatGPT, Grok or Grok Bot to see the household or block and unblock from anywhere.
+**Pick this if** you protect your Advanced Cloudflare address with Cloudflare Access, and want a cloud assistant to see the household or block and unblock from anywhere.
 
 **Not for you if** your address isn't protected with Cloudflare Access. Then these assistants reach FamilyFi without any of this: open **Connect an agent** on **Pair Device** and follow what it says. If you only use an assistant on a computer at home, Claude Desktop with the FamilyFi extension needs none of this either.
 
@@ -18,7 +18,7 @@ This needs FamilyFi 2.2 or later.
 
 - [Your own Cloudflare Tunnel](Remote-access-Cloudflare-Tunnel), published on **Pair Device**, with [Cloudflare Access](Remote-access-Cloudflare-Tunnel#optional-add-cloudflare-access) already on and your phones working.
 - A second spare name on the same domain, such as `mcp.example.com`. It must not already have a DNS record.
-- An assistant that lets you add a custom remote MCP server, also called a custom connector: Claude, ChatGPT, Grok (grok.com) or Grok Bot. Each one's plan decides whether you can.
+- A [cloud assistant](Cloud-assistants) whose plan lets you add a custom connector (a remote MCP server).
 - About 15 minutes.
 
 ## How it works
@@ -68,7 +68,7 @@ Don't open the new address in a browser yet. Until the next step it isn't protec
    - If you fill in **Allowed redirect URIs**, add the sign-in return address of each assistant you use. If an assistant's sign-in later stops on a Cloudflare error about its redirect address, add the address that error shows. At the time of writing they are:
      - Claude: `https://claude.ai/api/mcp/auth_callback`
      - ChatGPT: `https://chatgpt.com/connector_platform_oauth_redirect`
-     - Grok and Grok Bot: xAI doesn't publish theirs. Leave **Allowed redirect URIs** empty, or add the address Cloudflare's error names the first time you connect.
+     - Others, including Grok and Grok Bot, may not publish theirs. Leave **Allowed redirect URIs** empty, or add the address Cloudflare's error names the first time you connect.
    - **Grant session duration** is how long the assistant stays signed in to Cloudflare before you sign in again. Cloudflare suggests a week or two for agents.
 
 > Use a separate application for the assistant name. Don't add `mcp.example.com` to your phones' Access application, and don't turn on Managed OAuth there. Phones would then be asked to sign in, which they can't do.
@@ -100,14 +100,8 @@ Each adult does this once for each assistant.
 1. On **Pair Device**, select **Connect an agent**.
 2. Choose **Rules only** or **Read only**, then continue. **Full access** works on your home network only, so it can't be used here.
 3. The sheet shows a **Prompt** and an **MCP address**, such as `https://mcp.example.com/api/v1/mcp`. Copy the **MCP address**.
-4. Add it to your assistant as a custom connector:
-   - **Claude**: **Settings → Connectors → Add custom connector**. Name it `FamilyFi` and paste the MCP address.
-   - **ChatGPT**: **Settings → Apps & Connectors**. Turn on developer mode under **Advanced settings** if your plan needs it, then **Create**. Name it `FamilyFi`, paste the MCP address, and choose **OAuth** for authentication.
-   - **Grok** (grok.com and the Grok apps): go to [grok.com/connectors](https://grok.com/connectors), select **New Connector**, then **Custom**, and paste the MCP address. On Grok Business or Enterprise, a team admin first adds it in the xAI console: **Grok Business → Connectors → Add Connector → Other**.
-   - **Grok Bot**: in the Grok Bot desktop app, select **Connect apps**, then **Add a custom connector** at the bottom. Name it `FamilyFi`, choose **Remote HTTPS** as the type, and paste the MCP address into **Server URL**. Leave **HTTP headers** and the OAuth **Client ID** empty, since Cloudflare registers Grok Bot itself. Then select **Add plugin**. If your team admin's MCP policy blocks the address, Grok Bot can't save it; ask them to allow it.
-
-   Grok and Grok Bot are separate: a connector added on grok.com doesn't appear in Grok Bot, or the other way round. Add FamilyFi to each one you use.
-5. Select **Connect** (in Grok Bot, **Authorize** when it asks). A Cloudflare sign-in page opens in your browser. Sign in as one of the emails in your policy, for example with the one-time code Cloudflare emails you.
+4. Add it to your assistant as a custom connector named `FamilyFi`. [Cloud assistants](Cloud-assistants) lists where each one keeps them, with step-by-step details. Leave any header or client ID fields empty.
+5. Select **Connect** (or **Authorize**, depending on the assistant). A Cloudflare sign-in page opens in your browser. Sign in as one of the emails in your policy, for example with the one-time code Cloudflare emails you.
 6. Start a new chat with the FamilyFi connector turned on, copy the **Prompt** from FamilyFi, and paste it in. The assistant connects with the code in it, and FamilyFi's sheet changes to **Agent connected**.
 
 The code works once and expires after 15 minutes. If it expires, close the sheet and select **Connect an agent** again. Once connected, the assistant stays connected, even after Cloudflare asks you to sign in again. It ends when you revoke it or ask it to disconnect.
@@ -128,7 +122,7 @@ It acts as the adult who connected it, within the scope you chose:
 
 It never sees your password or the phones' service token, and it can never change accounts, gateway settings, remote access or paired devices. Before it connects, it can see FamilyFi's list of tools, but every one of them answers "not connected" until it connects with your code.
 
-**One sign-in, one agent.** FamilyFi links each Cloudflare sign-in (each email) to one agent. If the same person adds FamilyFi to more than one assistant, say Claude and Grok, they all use the agent that connected first. Its name, scope and **Revoke** cover both. To give the second assistant its own agent, sign in to it as a different email allowed by your policy.
+**One sign-in, one agent.** FamilyFi links each Cloudflare sign-in (each email) to one agent. If the same person adds FamilyFi to more than one cloud assistant, they all use the agent that connected first. Its name, scope and **Revoke** cover both. To give the second assistant its own agent, sign in to it as a different email allowed by your policy.
 
 ## Disconnect or revoke
 
@@ -149,7 +143,7 @@ Removing the connector in your assistant stops the assistant from calling Family
 
 ## Troubleshooting
 
-**Connect an agent says "Claude, ChatGPT, Grok and Grok Bot can't get through Cloudflare Access".** **Let assistants in** isn't set on the published address. Follow step 4.
+**Connect an agent says "Cloud assistants can't get through Cloudflare Access".** **Let assistants in** isn't set on the published address. Follow step 4.
 
 **Let assistants in isn't shown.** It appears only on an Advanced Cloudflare address with **Protect with Cloudflare Access** ticked.
 

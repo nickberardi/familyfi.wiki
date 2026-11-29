@@ -129,9 +129,9 @@ Paired phones and Watches pick up the token the next time they reach FamilyFi. O
 
 Access is now on. Check it: open `https://familyfi.example.com` in a phone browser. You should now get an error (401) instead of the FamilyFi note, while the app keeps working.
 
-### Let AI assistants in
+### Let cloud assistants in
 
-With Access on, Cloudflare turns away Claude, ChatGPT, Grok and Grok Bot too: they connect from their own cloud and never hold the phones' service token. To let them in without opening a gap in Access, give them a second name on this tunnel with its own Access application and **Managed OAuth**, then tick **Let assistants in** under **Edit**. See [AI assistants through Cloudflare Access](Assistants-through-Cloudflare-Access).
+With Access on, Cloudflare turns away [cloud assistants](Cloud-assistants) such as Claude and ChatGPT too: they connect from their own cloud and never hold the phones' service token. To let them in without opening a gap in Access, give them a second name on this tunnel with its own Access application and **Managed OAuth**, then tick **Let assistants in** under **Edit**. See [Cloud assistants through Cloudflare Access](Assistants-through-Cloudflare-Access).
 
 ### Replace the token
 
