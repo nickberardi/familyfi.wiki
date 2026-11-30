@@ -72,7 +72,7 @@ In the folder where you installed FamilyFi (the one with `docker-compose.yml` an
 
 Cloudflare provides the HTTPS certificate. FamilyFi never sees the tunnel token: it stays in your `.env` and the cloudflared container.
 
-> **AI assistants**, such as Claude or ChatGPT, use this same address while Cloudflare Access is off. If you turn on [Cloudflare Access](#optional-add-cloudflare-access), they need a **second name** on this tunnel, such as `mcp.example.com`: add it as another route like this one, with the same **Service URL**, `http://app:7002`. [AI assistants through Cloudflare Access](Assistants-through-Cloudflare-Access) covers the rest.
+> **AI assistants**, such as Claude or ChatGPT, can use this same address while Cloudflare Access is off, with **Same as devices** on **Pair Agent**. If you turn on [Cloudflare Access](#optional-add-cloudflare-access), they need a **second name** on this tunnel, such as `mcp.example.com`: add it as another route like this one, with the same **Service URL**, `http://app:7002`. [AI assistants through Cloudflare Access](Assistants-through-Cloudflare-Access) covers the rest.
 
 ## Turn it on in FamilyFi
 
@@ -133,7 +133,7 @@ Access is now on. Check it: open `https://familyfi.example.com` in a phone brows
 
 ### Let AI assistants in
 
-With Access on, Cloudflare also turns away [AI assistants](AI-assistants) such as Claude and ChatGPT, which connect from their makers' servers and never have the phones' service token. To let them in, give them a second name on this tunnel with its own Access application and **Managed OAuth**, then tick **Let assistants in** under **Edit**. See [AI assistants through Cloudflare Access](Assistants-through-Cloudflare-Access).
+With Access on, Cloudflare also turns away [AI assistants](AI-assistants) such as Claude and ChatGPT, which connect from their makers' servers and never have the phones' service token. To let them in, give them a second name on this tunnel with its own Access application and **Managed OAuth**, then choose **Cloudflare Access** under **Remote access for AI assistants** on **Pair Agent**. See [AI assistants through Cloudflare Access](Assistants-through-Cloudflare-Access).
 
 ### Replace the token
 
@@ -153,8 +153,8 @@ A phone that wasn't used during the whole grace period still has the old secret,
 
 Do it in this order:
 
-1. On **Pair Device**, select **Turn off Access** on your address and confirm. Phones stop sending the token, and if you [let assistants in](Assistants-through-Cloudflare-Access), that turns off too.
-2. Then, in Cloudflare, delete the Access application (and the assistants' one, if you made it).
+1. On **Pair Device**, select **Turn off Access** on your address and confirm. Phones stop sending the token. The assistants' address, if you [set one up](Assistants-through-Cloudflare-Access), stays as it is.
+2. Then, in Cloudflare, delete the phones' Access application. Keep the assistants' one while they use it.
 
 In the other order, Cloudflare turns every phone away until it reaches FamilyFi another way. (Unticking **Protect with Cloudflare Access** under **Edit** and saving does the same as **Turn off Access**.)
 

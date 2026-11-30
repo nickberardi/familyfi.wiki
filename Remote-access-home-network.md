@@ -206,6 +206,16 @@ If phones were paired through a different route, FamilyFi asks first. They pick 
 
 Then [pair your phones](Phone-and-Watch-app#pair-your-phone-tablet-or-mac).
 
+## An address for AI assistants
+
+[AI assistants](AI-assistants) such as Claude and ChatGPT can have an address of their own, published the same way:
+
+1. Publish a second https name, such as `https://mcp.example.com`, pointed at `http://app:7002`. It must be a name no **Remote access** route uses. Your proxy must pass on the name the assistant used, in `Host` or `X-Forwarded-Host`.
+2. On **Pair Agent**, under **Remote access for AI assistants**, choose **My domain**.
+3. Type the name in **Assistant address** and select **Use this address**.
+
+FamilyFi answers only the MCP address and its sign-in at that name. [AI assistants](AI-assistants) covers connecting one.
+
 ## Check it works
 
 1. On your phone, turn off Wi-Fi (for the VPN option, turn the VPN on instead).

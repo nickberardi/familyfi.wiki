@@ -1,8 +1,8 @@
 # AI assistants through Cloudflare Access
 
-You can let an [AI assistant](AI-assistants), such as Claude or ChatGPT, reach FamilyFi when your [own Cloudflare Tunnel](Remote-access-Cloudflare-Tunnel) is protected with Cloudflare Access.
+You can let an [AI assistant](AI-assistants), such as Claude or ChatGPT, reach FamilyFi through your [own Cloudflare Tunnel](Remote-access-Cloudflare-Tunnel) at an address protected with Cloudflare Access.
 
-With Access on, Cloudflare lets in only requests that carry your phones' service token. An assistant runs on its maker's servers and never has that token, so Cloudflare turns it away. **Let assistants in** gives assistants their own address, with its own Access application:
+With Access on, Cloudflare lets in only requests that carry your phones' service token. An assistant runs on its maker's servers and never has that token, so Cloudflare turns it away. **Cloudflare Access** under **Remote access for AI assistants** on **Pair Agent** gives assistants their own address, with its own Access application:
 
 - The assistants' address is a second name on the same tunnel, such as `https://mcp.example.com`.
 - Its Access application has **Managed OAuth** turned on, so Cloudflare asks you to sign in when you connect the assistant, for example with your email and a code Cloudflare sends you.
@@ -12,13 +12,13 @@ Your phones, their address and their service token stay as they are.
 
 This needs FamilyFi 2.2 or later.
 
-**Pick this if** you protect your Advanced Cloudflare address with Cloudflare Access, and want an AI assistant to see the household or block and unblock from anywhere.
+**Pick this if** you run your own Cloudflare Tunnel, usually with your phones' address protected by Cloudflare Access, and want an AI assistant to see the household or block and unblock from anywhere.
 
-**Not for you if** your address isn't protected with Cloudflare Access. Assistants then use your phones' address: open **Connect an agent** on **Pair Device** and follow [AI assistants](AI-assistants). Claude Desktop with the FamilyFi extension, on a computer at home, doesn't need this page either.
+**Not for you if** your address isn't protected with Cloudflare Access. Assistants can then use your phones' address: choose **Same as devices** on **Pair Agent** and follow [AI assistants](AI-assistants). Claude Desktop with the FamilyFi extension, on a computer at home, doesn't need this page either.
 
 ## What you need
 
-- [Your own Cloudflare Tunnel](Remote-access-Cloudflare-Tunnel), published on **Pair Device**, with [Cloudflare Access](Remote-access-Cloudflare-Tunnel#optional-add-cloudflare-access) already on and your phones working.
+- [Your own Cloudflare Tunnel](Remote-access-Cloudflare-Tunnel), pointed at FamilyFi's remote access port, `http://app:7002`. Your phones may use it with [Cloudflare Access](Remote-access-Cloudflare-Tunnel#optional-add-cloudflare-access) already on.
 - A second spare name on the same domain, such as `mcp.example.com`. It must not already have a DNS record.
 - An [AI assistant](AI-assistants) whose plan lets you add a custom connector (a remote MCP server).
 - About 15 minutes.
@@ -114,22 +114,21 @@ Neither value is secret.
 
 ### 4. Turn it on in FamilyFi
 
-1. Open FamilyFi in a browser at home and go to **Pair Device**.
-2. Under **Remote access**, on your Advanced Cloudflare address, select **Edit**.
-3. Make sure **Protect with Cloudflare Access** is ticked. You don't need to paste the Client ID or Client Secret again; left blank, both keep the current token.
-4. Tick **Let assistants in** and fill in:
+1. Open FamilyFi in a browser at home and go to **Pair Agent**.
+2. Under **Remote access for AI assistants**, choose **Cloudflare Access**.
+3. Fill in:
    - **Assistant address**: `https://mcp.example.com`. That's `https://` and the name, with nothing after it, and it must be a different name from the phones' address.
    - **Team domain**: for example `example.cloudflareaccess.com`.
    - **AUD tag**: the 64-character tag from step 3.
-5. Select **Use this address**.
+4. Select **Use this address**.
 
-The card's Cloudflare Access line now also shows **Assistants: mcp.example.com**.
+The card now shows the **MCP address**, `https://mcp.example.com/api/v1/mcp`, and **Not reached yet** until an assistant connects.
 
 ### 5. Connect your assistant
 
 Each administrator does this once for each assistant.
 
-1. On **Pair Device**, select **Connect an agent**.
+1. On **Pair Agent**, select **Connect an agent**.
 2. Choose **Rules only** or **Read only**, then continue. **Full access** works on your home network only, so it can't be used here.
 3. The sheet shows a **Prompt** and an **MCP address**, such as `https://mcp.example.com/api/v1/mcp`. Copy the **MCP address**.
 4. Add it to your assistant as a custom connector named `FamilyFi`. [AI assistants](AI-assistants) lists where each one keeps them, with step-by-step details. Leave any header or client ID fields empty.
@@ -141,7 +140,7 @@ The code works once and expires after 15 minutes. If it expires, close the sheet
 ## Check it works
 
 1. In a chat, ask the assistant "Who's in my FamilyFi household?". It should list your family groups.
-2. On **Pair Device**, **Paired devices** lists the assistant as an agent, with when it was last seen.
+2. On **Pair Agent**, **Paired agents** lists the assistant, with when it was last seen, and **Remote access for AI assistants** shows when it last reached FamilyFi.
 3. Open `https://mcp.example.com` in a private browser window. Cloudflare should ask you to sign in before anything else. If you see anything from FamilyFi without signing in, the Access application isn't covering the name. Check step 2.
 4. Your phones should keep working exactly as before.
 
@@ -159,32 +158,28 @@ FamilyFi links each Cloudflare sign-in (each email) to one agent. If you add Fam
 ## Disconnect or revoke
 
 - **Ask the assistant to disconnect from FamilyFi.** It revokes its own agent, and FamilyFi forgets the link.
-- **Revoke** the agent on **Pair Device → Paired devices**. The next request from the assistant finds no link, and it asks for a new code.
+- **Revoke** the agent on **Pair Agent → Paired agents**. The next request from the assistant finds no link, and it asks for a new code.
 
 Either way, to connect again, start from step 5 with a new code.
 
-Removing the connector in your assistant stops the assistant from calling FamilyFi, but the agent stays on **Paired devices** until you revoke it.
+Removing the connector in your assistant stops the assistant from calling FamilyFi, but the agent stays on **Paired agents** until you revoke it.
 
 ## Turn it off
 
-1. On **Pair Device**, select **Edit** on your address, untick **Let assistants in**, and select **Use this address**. FamilyFi stops answering the assistant address at once, and revokes the assistants' agents.
+1. On **Pair Agent**, under **Remote access for AI assistants**, choose **Off** or another choice, and select **Stop using Cloudflare Access** to confirm. FamilyFi stops answering the assistant address at once, and revokes the assistants' agents.
 2. In Cloudflare, delete the assistant's Access application and its tunnel route.
 
-**Turn off Access** turns off **Let assistants in** too, and revokes the assistants' agents, because assistants can only come in beside Access. Changing the **Team domain** also revokes the agents linked through the old one, so each assistant connects again with a new code. The confirmation reminds you to remove both Access applications in Cloudflare.
+Changing the **Team domain** also revokes the agents linked through the old one, so each assistant connects again with a new code. Turning off Access for your phones' address leaves the assistants' address as it is.
 
 ## Troubleshooting
 
 **Cloudflare won't add the route, saying the name or its DNS record already exists.** You entered the phones' name. Their route is already done and stays as it is; enter a new name, such as `mcp`, for the assistants (step 1).
 
-**Connect an agent says "AI assistants can't get through Cloudflare Access".** **Let assistants in** isn't set on the published address. Follow step 4.
+**Pair Agent says "AI assistants can't get through Cloudflare Access".** **Same as devices** is chosen and your phones' address is behind Cloudflare Access. Choose **Cloudflare Access** and follow step 4.
 
-**Let assistants in isn't shown.** It appears only on an Advanced Cloudflare address with **Protect with Cloudflare Access** ticked.
+**Use this address is greyed out.** All three fields are needed.
 
-**Use this address is greyed out.** With **Let assistants in** ticked, all three fields are needed.
-
-**"Only a Cloudflare Tunnel you run can let assistants in through Cloudflare Access."** The address is a Cloudflare (Automatic), Tailscale, Quick tunnel or My domain route. Only **Cloudflare → Advanced** can have its own Access applications.
-
-**"The assistant address must be an https address with no path" or "…a different hostname from the route's own".** Enter `https://` and the assistant name only, such as `https://mcp.example.com`, and not the phones' address.
+**"The assistant address must be an https address with no path" or "…a hostname of its own, not one a Remote access route uses".** Enter `https://` and the assistant name only, such as `https://mcp.example.com`, and not the phones' address.
 
 **The AUD tag is refused.** Copy the **Application Audience (AUD) Tag** again, from the assistant's application, not the phones'. It's exactly 64 characters, letters a–f and digits.
 
@@ -210,7 +205,7 @@ Removing the connector in your assistant stops the assistant from calling Family
 
 **"Already connected".** This Cloudflare sign-in already has an agent. Use it as it is, or ask the assistant to disconnect first and then connect with the new code.
 
-**The assistant was working and now asks for a code again.** Its agent was revoked, or wasn't used for 90 days, or **Let assistants in** was cleared, or the **Team domain** changed. Connect again from step 5.
+**The assistant was working and now asks for a code again.** Its agent was revoked, or wasn't used for 90 days, or **Remote access for AI assistants** was moved off **Cloudflare Access**, or the **Team domain** changed. Connect again from step 5.
 
 **You changed `FAMILYFI_ENCRYPTION_KEY`.** FamilyFi can no longer read what keeps each assistant connected. Revoke those agents and connect them again.
 
@@ -221,8 +216,8 @@ Removing the connector in your assistant stops the assistant from calling Family
 - At the assistant address, FamilyFi answers only the MCP address. The FamilyFi website, its sign-in page and the phones' API aren't reachable there.
 - Assistants can't use **Full access**. They never see your password or the phones' service token. What keeps them connected is stored encrypted with your `FAMILYFI_ENCRYPTION_KEY`.
 - Revoking the agent cuts the assistant off on its next request.
-- Remote access settings are locked in the public demo.
+- Remote access settings, for devices and for AI assistants, are locked in the public demo.
 
 ---
 
-**See also:** [Cloudflare Tunnel you run (Advanced)](Remote-access-Cloudflare-Tunnel) · [Phone and Watch app: AI agents](Phone-and-Watch-app#ai-agents) · [Troubleshooting and FAQ](Troubleshooting-and-FAQ)
+**See also:** [AI assistants](AI-assistants) · [Cloudflare Tunnel you run (Advanced)](Remote-access-Cloudflare-Tunnel) · [Phone and Watch app: AI agents](Phone-and-Watch-app#ai-agents) · [Troubleshooting and FAQ](Troubleshooting-and-FAQ)

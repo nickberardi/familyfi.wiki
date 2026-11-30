@@ -69,20 +69,20 @@ Siri and the controls have their own sign-in, separate from the app's, with only
 
 ## Paired devices
 
-**Paired devices** on Pair Device lists every phone, tablet, Mac, watch and agent, when each was last seen, and how it reaches home. A device's Siri and Shortcuts sign-in is listed under the device that set it up. [FamilyFi Me](FamilyFi-Me) phones are listed on **Pair FamilyFi Me**.
+**Paired devices** on Pair Device lists every phone, tablet, Mac and watch, when each was last seen, and how it reaches home. In the web app, agents are listed on **Pair Agent**. The app's Pair Device lists them too. A device's Siri and Shortcuts sign-in is listed under the device that set it up. [FamilyFi Me](FamilyFi-Me) phones are listed on **Pair FamilyFi Me**.
 
 - **Revoke** signs a device out at once, for example a lost phone. Revoking a phone also signs out the watches and the Siri and Shortcuts sign-in it set up.
 - **Show revoked** lists revoked devices. **Re-pair** gives a fresh code with the name filled in, and **Remove** takes one off the list for good.
 - A phone that isn't used for 90 days is signed out and needs pairing again.
 
-## Home access
+## In-home access
 
-**Home access** on Pair Device is FamilyFi's address on your home network, which AI agents use. It's the address you opened FamilyFi at, unless you **Edit** it, for example to `http://192.168.1.20:7001` when you usually open FamilyFi by a name that only works on your computer.
+**In-home access** is FamilyFi's address on your home network, where you open it in a browser at home and where AI agents on a computer at home connect. Pair Device and Pair Agent show it, and you change it in **Settings → Household**. It's the address you opened FamilyFi at, unless you **Edit** it, for example to `http://192.168.1.20:7001` when you usually open FamilyFi by a name that only works on your computer.
 
 ## AI agents
 
-**Connect an agent** on Pair Device gives you a prompt to paste into an AI agent on your home network, such as Claude Code or Codex, so it can read the household and, if you allow it, make changes through FamilyFi's API. Choose what the agent may do before you copy the prompt. The code in it works once.
+**Connect an agent** on **Pair Agent**, in the web app, gives you a prompt to paste into an AI agent on your home network, such as Claude Code or Codex, so it can read the household and, if you allow it, make changes through FamilyFi's API. Choose what the agent may do before you copy the prompt. The code in it works once.
 
-[AI assistants](AI-assistants), such as Claude and ChatGPT, connect from the internet, through **Remote access**, with **Rules only** or **Read only**: **Connect an agent** shows the **MCP address** to add as a custom connector. If your own Cloudflare Tunnel is protected with Cloudflare Access, set up [AI assistants through Cloudflare Access](Assistants-through-Cloudflare-Access) first.
+[AI assistants](AI-assistants), such as Claude and ChatGPT, connect from the internet with **Rules only** or **Read only**. **Remote access for AI assistants** on Pair Agent sets the address they use, and **Connect an agent** shows the **MCP address** to add as a custom connector.
 
-An agent has its own sign-in, which you can revoke on Pair Device, and never sees your password. **Full access** works on your home network only. No agent can change accounts, gateway settings, remote access or paired devices. Like phones, an agent acts as you, so sign in with your own login, not **admin**, to connect one.
+An agent has its own sign-in, which you can revoke on Pair Agent, and never sees your password. **Full access** works on your home network only. No agent can change accounts, gateway settings, remote access or paired devices. Like phones, an agent acts as you, so sign in with your own login, not **admin**, to connect one.

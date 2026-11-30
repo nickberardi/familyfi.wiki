@@ -4,7 +4,7 @@ An **AI assistant**, such as Claude or ChatGPT, runs on its maker's servers. It 
 
 Any AI assistant that can add a remote MCP server by its address and sign in to it in your browser (OAuth) can connect, with the same tools and limits as the others.
 
-AI agents that run FamilyFi's MCP server on a computer at home, such as Claude Desktop with the FamilyFi extension, Claude Code, Codex or Grok Build, connect on your home network instead, with the **Prompt** from **Connect an agent**, and can use **Full access**.
+AI agents that run FamilyFi's MCP server on a computer at home, such as Claude Desktop with the FamilyFi extension, Claude Code, Codex or Grok Build, connect on your home network instead, with the **Prompt** from **Connect an agent** on **Pair Agent**, and can use **Full access**.
 
 ## Supported AI assistants
 
@@ -23,14 +23,19 @@ If yours isn't listed and it can add a remote MCP server by address, try it the 
 
 ## Connect one
 
-1. Turn on [Remote access](Phone-and-Watch-app). AI assistants connect from the internet, so FamilyFi needs an address they can reach: a Quick tunnel, Cloudflare (Automatic or Advanced) or My domain. Tailscale can't be reached from their cloud. If your Advanced address is protected with Cloudflare Access, first set up [AI assistants through Cloudflare Access](Assistants-through-Cloudflare-Access).
-2. On **Pair Device**, select **Connect an agent**, choose **Rules only** or **Read only**, and continue. **Full access** works on your home network only.
-3. Copy the **MCP address** the sheet shows, such as `https://familyfi.example.com/api/v1/mcp`.
-4. Add it as a custom connector named `FamilyFi`, where the table above says. Details for each assistant follow below.
-5. Select **Connect** and sign in when a page opens in your browser:
+1. Open FamilyFi in a browser at home and go to **Pair Agent**.
+2. Under **Remote access for AI assistants**, choose how assistants reach FamilyFi from the internet:
+   - **Same as devices**: the address your phones use, from **Remote access** on **Pair Device**. A Quick tunnel, Cloudflare (Automatic or Advanced) or My domain works. A Quick tunnel's address changes when FamilyFi restarts, so after a restart you add the new MCP address to your assistant again. Tailscale can't be reached from an assistant's servers, and Cloudflare Access lets in only your paired phones.
+   - **My domain**: an https address of its own that you publish, such as a reverse proxy, a port forward or Tailscale Funnel, pointed at FamilyFi's remote access port, `http://app:7002`. Type it in **Assistant address** and select **Use this address**. FamilyFi answers only the MCP address and its sign-in there.
+   - **Cloudflare Access**: a second name on your own Cloudflare Tunnel, behind its own Access application. Follow [AI assistants through Cloudflare Access](Assistants-through-Cloudflare-Access).
+   - **Off**: no assistant can connect from the internet. AI agents on a computer at home still connect.
+3. Select **Connect an agent**, choose **Rules only** or **Read only**, and continue. **Full access** works on your home network only.
+4. Copy the **MCP address** the sheet shows, such as `https://familyfi.example.com/api/v1/mcp`.
+5. Add it as a custom connector named `FamilyFi`, where the table above says. Details for each assistant follow below.
+6. Select **Connect** and sign in when a page opens in your browser:
    - On most addresses, it's FamilyFi's own page. Paste the **Prompt** or the pairing code there.
    - Through Cloudflare Access, it's Cloudflare's sign-in. Afterwards, paste the **Prompt** into a chat so the assistant can connect.
-6. FamilyFi's sheet changes to **Agent connected**. The code works once and expires after 15 minutes.
+7. FamilyFi's sheet changes to **Agent connected**, and **Remote access for AI assistants** shows when an assistant last reached FamilyFi. The code works once and expires after 15 minutes.
 
 ### Claude and Claude Duet
 
@@ -57,7 +62,7 @@ It acts as the administrator who connected it, within the scope you chose:
 - **Rules only**: read the household, block and unblock, pause, and allow or switch rules.
 - **Read only**: read groups, rules, devices and sync status.
 
-It never sees your password, can't use **Full access**, and can't change accounts, gateway settings, remote access or paired devices. It's listed under **Paired devices** on **Pair Device**, where **Revoke** cuts it off at once.
+It never sees your password, can't use **Full access**, and can't change accounts, gateway settings, remote access or paired devices. It's listed under **Paired agents** on **Pair Agent**, where **Revoke** cuts it off at once.
 
 ---
 
