@@ -1,10 +1,10 @@
 # AI assistants
 
-An **AI assistant**, such as Claude or ChatGPT, runs on its maker's servers. It reaches FamilyFi over the internet through a **custom connector**: a remote MCP server you add by its address. FamilyFi's screens say "AI assistant" rather than naming each one, and this page keeps the list.
+An **AI assistant**, such as Claude or ChatGPT, runs on its maker's servers. It reaches FamilyFi over the internet through a **custom connector**: a remote MCP server you add by its address.
 
 Any AI assistant that can add a remote MCP server by its address and sign in to it in your browser (OAuth) can connect, with the same tools and limits as the others.
 
-**Not covered here:** AI agents that run FamilyFi's MCP server on a computer at home, such as Claude Desktop with the FamilyFi extension, Claude Code, Codex or Grok Build. They connect on your home network with the **Prompt** from **Connect an agent**, and can use **Full access**.
+AI agents that run FamilyFi's MCP server on a computer at home, such as Claude Desktop with the FamilyFi extension, Claude Code, Codex or Grok Build, connect on your home network instead, with the **Prompt** from **Connect an agent**, and can use **Full access**.
 
 ## Supported AI assistants
 

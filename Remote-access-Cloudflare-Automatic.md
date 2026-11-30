@@ -72,7 +72,7 @@ Usually you chose a different domain in Cloudflare from the one your hostname is
 You already saved that address under another Remote access choice, such as **Cloudflare → Advanced** or **My domain**. Use a different hostname for Automatic.
 
 **The Automatic option is greyed out, or it says "This server doesn't have cloudflared."**
-FamilyFi isn't running from the official Docker image. Install it as shown in [Install](Install). On the [live demo](https://demo.getfamilyfi.com), remote access is turned off on purpose.
+FamilyFi isn't running from the official Docker image. Install it as shown in [Install](Install). Remote access can't be changed on the [live demo](https://demo.getfamilyfi.com).
 
 **The status says "Not connected" with "The tunnel stopped. Retrying."**
 The tunnel lost its connection, often because the internet at home dropped. FamilyFi tries again, waiting a little longer each time, up to a minute between tries. If it stays like this, check the computer's internet, and that outbound port 7844 isn't blocked.

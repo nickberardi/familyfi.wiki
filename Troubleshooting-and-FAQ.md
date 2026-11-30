@@ -31,7 +31,7 @@ Website rules work by watching the names devices look up (DNS), so a device usin
 
 ### A phone lost internet after Lock DNS was turned on
 
-The phone is probably set to its own private DNS name. On Android, set **Private DNS** back to **Automatic**. Lock DNS blocks other DNS servers on purpose, so the phone can't look anything up until it uses your network's DNS again.
+The phone is probably set to its own private DNS name. On Android, set **Private DNS** back to **Automatic**. Lock DNS blocks other DNS servers, so the phone can't look anything up until it uses your network's DNS again.
 
 ### A smart TV or streaming stick stopped working
 

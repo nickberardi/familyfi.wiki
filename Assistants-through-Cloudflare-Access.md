@@ -1,6 +1,6 @@
 # AI assistants through Cloudflare Access
 
-This page lets an [AI assistant](AI-assistants), such as Claude or ChatGPT, reach FamilyFi when your [own Cloudflare Tunnel](Remote-access-Cloudflare-Tunnel) is protected with Cloudflare Access.
+You can let an [AI assistant](AI-assistants), such as Claude or ChatGPT, reach FamilyFi when your [own Cloudflare Tunnel](Remote-access-Cloudflare-Tunnel) is protected with Cloudflare Access.
 
 With Access on, Cloudflare lets in only requests that carry your phones' service token. An assistant runs on its maker's servers and never has that token, so Cloudflare turns it away. **Let assistants in** gives assistants their own address, with its own Access application:
 
