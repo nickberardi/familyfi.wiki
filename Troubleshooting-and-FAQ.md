@@ -15,7 +15,7 @@ FamilyFi couldn't finish applying your rules to the gateway. The card shows the 
 - **The gateway can't be reached.** Check the FamilyFi computer can reach the console's address, and that the console is up.
 - **The API key stopped working**, for example because it was deleted in UniFi. Create a new one and paste it on **Settings → Gateway**.
 
-FamilyFi tries again on its own about every 30 seconds, and **Sync now** tries straight away. Your gateway keeps the last rules it was given in the meantime.
+FamilyFi tries again about every 30 seconds, and **Sync now** tries at once. Your gateway keeps the last rules it was given in the meantime.
 
 ### "Partial apply"
 
@@ -59,11 +59,11 @@ Open **Settings → Maintenance**. If the card says **needs the updater**, the `
 
 ### "Pair a device" or "Pair FamilyFi Me" is greyed out
 
-Remote access is **Off**, or still starting. Choose one of the options under **Pair Device → Remote access** first, and wait for it to say **On**; see [Phone and Watch app](Phone-and-Watch-app).
+Remote access is **Off**, or still starting. Choose one of the options under **Pair Device → Remote access**, and wait until it says **On** (or **Published**, for an address you run). See [Phone and Watch app](Phone-and-Watch-app).
 
 ### The app can't reach home
 
-Check that **Pair Device → Remote access** says **On** and shows the address you expect. Each option's page has its own troubleshooting section.
+Check that **Pair Device → Remote access** isn't **Off** or **Not connected**, and shows the address you expect. Each option's page has its own troubleshooting section.
 
 If you use a **Quick tunnel**, its address changes whenever FamilyFi restarts or updates, and a phone that only knew the old address can't find the new one. **Revoke** the phone under **Paired devices**, then **Re-pair** it with a new code. For an address that doesn't change, use Cloudflare, Tailscale or My domain. See [Quick tunnel](Remote-access-Quick-tunnel).
 
@@ -85,17 +85,17 @@ No. FamilyFi talks to your UniFi console on your network, and checks GitHub for 
 
 Each FamilyFi install serves one household and one UniFi site. For another household, run another install.
 
-### Can my kids sign in?
+### Can the rest of the family sign in?
 
-No. Only administrators use FamilyFi. Teens and children, and adults without administrator access, have no sign-in. Children can have [FamilyFi Me](FamilyFi-Me) on their iPhone or iPad instead: it shows them their own rules and lets them ask you for more time, but it changes nothing.
+No. Only administrators use FamilyFi. Everyone else can have [FamilyFi Me](FamilyFi-Me) on their iPhone or iPad: it shows them their own rules and lets them ask you for more time, and it changes nothing.
 
 ### Does blocking someone stop their mobile data?
 
-Not by itself. FamilyFi controls your home network, so a phone on mobile data or someone else's Wi-Fi isn't affected. The exception is a child's iPhone or iPad with [FamilyFi Me](FamilyFi-Me) and Screen Time on: during a pause or an internet rule's times, its apps are blocked wherever it is.
+Not by itself. FamilyFi controls your home network, so a phone on mobile data or someone else's Wi-Fi isn't affected. The exception is an iPhone or iPad with [FamilyFi Me](FamilyFi-Me) and Screen Time on: during a pause or an internet rule's times, its apps are blocked wherever it is.
 
 ### Is it open source?
 
-FamilyFi is **source-available** under the Business Source License 1.1. You can read and change the code and run it for your own household for free. Offering it to other households, hosting it, or selling it needs a commercial license. Each version becomes GPL v3 four years after it's released. See [licensing](https://github.com/nickberardi/familyfi/blob/main/docs/licensing.md).
+No. FamilyFi is **source-available** under the Business Source License 1.1. You can read and change the code and run it for your own household for free. Offering it to other households, hosting it, or selling it needs a commercial license. Each version becomes GPL v3 four years after it's released. See [licensing](https://github.com/nickberardi/familyfi/blob/main/docs/licensing.md).
 
 ### Something else?
 

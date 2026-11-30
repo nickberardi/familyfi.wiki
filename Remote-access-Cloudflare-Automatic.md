@@ -1,6 +1,6 @@
 # Remote access with Cloudflare (Automatic)
 
-With **Cloudflare → Automatic**, FamilyFi gives your phones a permanent address, such as `https://familyfi.example.com`, on a domain you keep in Cloudflare. You sign in to Cloudflare from FamilyFi once. FamilyFi then creates a Cloudflare Tunnel and its DNS record, and runs the tunnel itself from inside its own container. There is no extra container to add, no router change and no certificate to manage.
+With **Cloudflare → Automatic**, FamilyFi gives your phones a permanent address, such as `https://familyfi.example.com`, on a domain you keep in Cloudflare. You sign in to Cloudflare from FamilyFi once. FamilyFi then creates a Cloudflare Tunnel and its DNS record, and runs the tunnel inside its own container. You add no container, change nothing on your router and look after no certificate.
 
 **Pick this if:**
 
@@ -25,12 +25,12 @@ With **Cloudflare → Automatic**, FamilyFi gives your phones a permanent addres
 
 Do this from a browser on your home network. It's easiest on a computer, since you'll switch to a Cloudflare tab and back.
 
-1. Open **Pair Device** (under **System** in the menu).
+1. Open **Pair Device** (under **Pairing** in the menu).
 2. Under **Remote access**, choose **Cloudflare**, then **Automatic**.
 3. In **Hostname**, type the name you picked, such as `familyfi.example.com`. Type the name only: no `https://` and no slash.
 4. Select **Connect with Cloudflare**. The status changes to **Waiting for Cloudflare…** and, after a moment, a link appears.
 5. Select **Open Cloudflare to authorize FamilyFi**. Sign in to Cloudflare if asked, choose the domain your hostname is on, and authorize.
-6. Come back to the FamilyFi tab. You don't need to refresh it. The status goes to **Starting…** and then **On**, and the card shows **Phones reach home at https://familyfi.example.com · Cloudflare Tunnel**.
+6. Come back to the FamilyFi tab. You don't need to refresh it. The status goes to **Starting…** and then **On**, and the card shows **Devices reach home at https://familyfi.example.com · Cloudflare Tunnel**.
 
 You have five minutes to finish step 5. If you change your mind while FamilyFi is waiting, select **Cancel**.
 
@@ -41,14 +41,14 @@ Now [pair your phones](Phone-and-Watch-app#pair-your-phone-tablet-or-mac): selec
 - Created a tunnel named `familyfi-` followed by your install's ID.
 - Created a DNS record for your hostname that points at that tunnel.
 - Saved that one tunnel's key in its database, encrypted.
-- Deleted the Cloudflare sign-in straight away. That sign-in could manage tunnels and DNS for your whole domain, so FamilyFi doesn't keep it. This is why changing the hostname or forgetting the domain asks you to sign in again.
+- Deleted the Cloudflare sign-in at once. That sign-in could manage tunnels and DNS for your whole domain, so FamilyFi doesn't keep it, and changing the hostname or forgetting the domain asks you to sign in again.
 
 Cloudflare provides the HTTPS certificate for your address, so phones trust it with no extra steps.
 
 ## Check it works
 
-1. On **Pair Device**, the **Remote access** status reads **On**.
-2. On your phone, turn Wi-Fi off and open `https://familyfi.example.com` in the browser. You should see a short note: *"This is a FamilyFi remote-access address. Open the FamilyFi app on a paired phone to use it."* That means the tunnel reaches FamilyFi. The FamilyFi website itself is never shown there, by design.
+1. On **Pair Device**, the **Remote access** status says **On**.
+2. On your phone, turn Wi-Fi off and open `https://familyfi.example.com` in the browser. You should see a short note: *"This is a FamilyFi remote-access address. Open the FamilyFi app on a paired phone to use it."* That means the tunnel reaches FamilyFi. The FamilyFi website is never shown there.
 3. Still on mobile data, open the FamilyFi app on a paired phone. Your household should load.
 
 ## Troubleshooting
@@ -75,13 +75,13 @@ You already saved that address under another Remote access choice, such as **Clo
 FamilyFi isn't running from the official Docker image. Install it as shown in [Install](Install). On the [live demo](https://demo.getfamilyfi.com), remote access is turned off on purpose.
 
 **The status says "Not connected" with "The tunnel stopped. Retrying."**
-The tunnel lost its connection, often because the internet at home dropped. FamilyFi retries on its own, waiting a little longer each time, up to a minute between tries. If it stays like this, check the computer's internet, and that outbound port 7844 isn't blocked.
+The tunnel lost its connection, often because the internet at home dropped. FamilyFi tries again, waiting a little longer each time, up to a minute between tries. If it stays like this, check the computer's internet, and that outbound port 7844 isn't blocked.
 
 **"Another FamilyFi process using this database is running remote access. Only one may; this one will take over if that one stops."**
 Two copies of FamilyFi share one database, for example an old container still running next to a new one. Stop the extra copy. The remaining one takes over within about a minute.
 
 **"Cloudflare Automatic isn't set up. Sign in to Cloudflare again."**
-FamilyFi doesn't have the tunnel's key, for example after restoring onto a new install. Enter the hostname and select **Connect with Cloudflare** again. A household export never includes the tunnel key, so this is expected after a restore.
+FamilyFi doesn't have the tunnel's key, for example after restoring onto a new install. Enter the hostname and select **Connect with Cloudflare** again. A household export never includes the tunnel key, so you do this after every restore.
 
 **Phones show an error after I deleted the tunnel or DNS record in Cloudflare.**
 FamilyFi still thinks the tunnel exists. Select **Forget domain**, then set up Automatic again. Phones pick up the address the next time they reach FamilyFi.
@@ -93,7 +93,7 @@ Check the status on **Pair Device** is **On**. A phone that paired through a dif
 
 Only one Remote access choice is on at a time. Choosing another one turns Automatic off in a single step. If phones paired through your Cloudflare address, FamilyFi asks you to confirm first.
 
-**Switching back** is quick: choose **Cloudflare → Automatic** and select **Turn on**. FamilyFi keeps the tunnel's key, so there's no new Cloudflare sign-in.
+**To switch back**, choose **Cloudflare → Automatic** and select **Turn on**. FamilyFi keeps the tunnel's key, so there's no new Cloudflare sign-in.
 
 **Off** stops the tunnel. Phones can't reach home and new phones can't pair until you turn a choice on again.
 
@@ -106,11 +106,11 @@ Only one Remote access choice is on at a time. Choosing another one turns Automa
 
 ## How it's protected
 
-- **Only the app gets through.** The tunnel reaches a phone-only gate inside FamilyFi, not the website. That gate passes only the app's own requests, drops browser cookies, and turns everything else away. The FamilyFi website and its sign-in page stay on your home network.
-- **No passwords from outside.** Nobody can sign in with a password through the tunnel. Only a phone you paired, with a code that works once and expires after five minutes, can get in. **Revoke** on **Pair Device** cuts off a lost phone at once.
-- **Nothing open at home.** The tunnel connects out to Cloudflare, so no router port is opened. FamilyFi's remote access port, 7002, stays closed with Automatic.
-- **Least access kept.** FamilyFi keeps only the key for its own tunnel, encrypted, and never the Cloudflare sign-in. `cloudflared` runs without access to FamilyFi's other secrets. Household exports never include the tunnel key.
-- **One version, checked.** The `cloudflared` in the image is a fixed version, checked when the image is built. FamilyFi never downloads it at runtime.
+- The tunnel reaches a gate inside FamilyFi that passes only the app's own requests (`/api/v1/…`), drops browser cookies, and turns everything else away. The FamilyFi website and its sign-in page stay on your home network.
+- Nobody can sign in with a password through the tunnel. Only a device you paired gets in, and a pairing code works once and expires after five minutes. **Revoke** on **Pair Device** cuts off a lost phone at once.
+- The tunnel connects out to Cloudflare, so no port is open on your router. FamilyFi's remote access port, 7002, stays closed with Automatic.
+- FamilyFi keeps only its own tunnel's key, encrypted, and never the Cloudflare sign-in. `cloudflared` runs without FamilyFi's other secrets. Household exports never include the tunnel key.
+- The `cloudflared` in the image is a fixed version, checked when the image is built. FamilyFi never downloads it while running.
 
 
 ---

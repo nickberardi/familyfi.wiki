@@ -1,6 +1,6 @@
 # First-time setup
 
-The first time you open FamilyFi, it walks you through setup. There are six short steps, and everything you choose here can be changed later in **Settings** and **Rules**.
+The first time you open FamilyFi, it takes you through six short steps. You can change everything you choose here later, in **Settings** and **Rules**.
 
 > Until you connect a gateway, anyone on your home network who opens FamilyFi sees setup and the admin password, so finish it soon after installing.
 
@@ -26,11 +26,11 @@ Choose the networks (VLANs) your family's devices use, such as your main and kid
 
 ## 4. Add your household
 
-Type each person's name, select **Add**, and choose whether they're an adult, teen or child. Teens and children get rules and schedules; they never sign in. Adults can be given their own login and made administrators later in **Settings**, and only administrators can use FamilyFi. Things like the TV or game consoles come later, on the **Things** page.
+Type each person's name, select **Add**, and choose **Adult**, **Teen** or **Child**. Teens and children get rules; they never sign in. You can give an adult their own login and make them an administrator later in **Settings**. Only administrators use FamilyFi. Things like the TV or game consoles come later, on the **Things** page.
 
 ## 5. Suggested schedules
 
-FamilyFi suggests common starting points for teens and children, such as bedtime and school nights. Turn on the ones that fit; you can adjust the times later on **Rules**. If you added no teens or children, there's nothing to turn on here.
+FamilyFi suggests rules for teens and children, such as bedtime and school nights. Turn on the ones that fit. You can change the times later on **Rules**. If you added no teens or children, there's nothing to turn on here.
 
 ## 6. Household ready
 
@@ -42,4 +42,4 @@ A summary shows your gateway, how many networks FamilyFi watches, your household
 2. **Assign devices.** Open **Devices** and put each phone, tablet and computer in the right group. See [Family, Things and devices](Family-Things-and-devices).
 3. **Open Checkup.** Turn on the recommended protection once your devices are assigned. See [Checkup](Checkup).
 4. **Add personal logins** for the adults who will manage FamilyFi, on **Settings → Household**, so nobody has to share the admin password.
-5. **Pair your phone** if you want the app. See [Phone and Watch app](Phone-and-Watch-app).
+5. **Pair your phone** to use the app. See [Phone and Watch app](Phone-and-Watch-app).

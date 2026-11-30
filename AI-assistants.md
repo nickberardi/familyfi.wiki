@@ -1,8 +1,8 @@
 # AI assistants
 
-An **AI assistant**, such as Claude or ChatGPT, runs on its maker's servers rather than on your computer. It reaches FamilyFi over the internet through a **custom connector**: a remote MCP server you add by its address. FamilyFi's screens say "AI assistant" instead of naming each product, and this page keeps the list.
+An **AI assistant**, such as Claude or ChatGPT, runs on its maker's servers. It reaches FamilyFi over the internet through a **custom connector**: a remote MCP server you add by its address. FamilyFi's screens say "AI assistant" rather than naming each one, and this page keeps the list.
 
-Any AI assistant that can add a remote MCP server by URL and sign in to it in your browser (OAuth) can connect. FamilyFi gives every one the same tools and limits. A new assistant that works this way needs nothing from FamilyFi.
+Any AI assistant that can add a remote MCP server by its address and sign in to it in your browser (OAuth) can connect, with the same tools and limits as the others.
 
 **Not covered here:** AI agents that run FamilyFi's MCP server on a computer at home, such as Claude Desktop with the FamilyFi extension, Claude Code, Codex or Grok Build. They connect on your home network with the **Prompt** from **Connect an agent**, and can use **Full access**.
 
@@ -10,7 +10,7 @@ Any AI assistant that can add a remote MCP server by URL and sign in to it in yo
 
 | Assistant | Where you add FamilyFi |
 | --- | --- |
-| **Claude** (claude.ai and the Claude apps) | **Settings → Connectors → Add custom connector** |
+| **Claude** (on the web and in the Claude apps) | **Settings → Connectors → Add custom connector** |
 | **Claude Duet** | The connectors on your Claude account. Add FamilyFi as for **Claude**. |
 | **ChatGPT** | **Settings → Apps & Connectors**, with developer mode on |
 | **ChatGPT Dot** | The custom connectors on your ChatGPT account. Add FamilyFi as for **ChatGPT**. |
@@ -19,7 +19,7 @@ Any AI assistant that can add a remote MCP server by URL and sign in to it in yo
 
 Each assistant's plan decides whether you can add custom connectors. Some allow only a few, or none on a free plan.
 
-Using one that isn't listed? If it can add a remote MCP server by address, try it the same way, and [tell us](https://github.com/nickberardi/familyfi/issues) so we can add it here.
+If yours isn't listed and it can add a remote MCP server by address, try it the same way, and [tell us](https://github.com/nickberardi/familyfi/issues) so we can add it here.
 
 ## Connect one
 
@@ -52,12 +52,12 @@ Grok and Grok Bot are separate. A connector added on grok.com doesn't appear in 
 
 ## What an AI assistant can do
 
-It acts as the adult who connected it, within the scope you chose:
+It acts as the administrator who connected it, within the scope you chose:
 
 - **Rules only**: read the household, block and unblock, pause, and allow or switch rules.
 - **Read only**: read groups, rules, devices and sync status.
 
-It never sees your password, can't use **Full access**, and can never change accounts, gateway settings, remote access or paired devices. It's listed under **Paired devices** on **Pair Device**, where **Revoke** cuts it off at once.
+It never sees your password, can't use **Full access**, and can't change accounts, gateway settings, remote access or paired devices. It's listed under **Paired devices** on **Pair Device**, where **Revoke** cuts it off at once.
 
 ---
 

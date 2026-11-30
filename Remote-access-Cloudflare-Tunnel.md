@@ -4,7 +4,7 @@ With **Cloudflare → Advanced**, you run a Cloudflare Tunnel yourself, in a sma
 
 **Pick this if** you already manage tunnels in your Cloudflare account, or you want Cloudflare Access as an extra lock.
 
-**Not for you if** you just want a permanent address with no containers to look after. Use **Cloudflare → Automatic** instead: FamilyFi creates and runs the tunnel for you (see [Cloudflare (Automatic)](Remote-access-Cloudflare-Automatic)). To try the app today, **Quick tunnel** needs nothing at all.
+**Not for you if** you want a permanent address with no containers to look after. Use **Cloudflare → Automatic** instead: FamilyFi creates and runs the tunnel for you (see [Cloudflare (Automatic)](Remote-access-Cloudflare-Automatic)). To try the app today, **Quick tunnel** needs nothing at all.
 
 ## What you need
 
@@ -70,15 +70,15 @@ In the folder where you installed FamilyFi (the one with `docker-compose.yml` an
 
 > `http://app:7002` is FamilyFi's **remote access port**. It only lets through what the phone app needs. Never use port 7001: that is the FamilyFi website, and it would put your admin sign-in page on the internet. `app` is the FamilyFi container's name inside Docker Compose; don't use `localhost`, which means the cloudflared container itself.
 
-Cloudflare provides the HTTPS certificate, so there's nothing else to set up. FamilyFi never sees the tunnel token: it stays in your `.env` and the cloudflared container.
+Cloudflare provides the HTTPS certificate. FamilyFi never sees the tunnel token: it stays in your `.env` and the cloudflared container.
 
-> **Using an AI assistant such as Claude or ChatGPT?** Without Cloudflare Access, assistants use this same address, so there's nothing more to add. If you'll turn on [Cloudflare Access](#optional-add-cloudflare-access), assistants need a **second name** on this same tunnel, such as `mcp.example.com`: add it as another route exactly like this one, with the same **Service URL**, `http://app:7002`. [AI assistants through Cloudflare Access](Assistants-through-Cloudflare-Access) covers the rest.
+> **AI assistants**, such as Claude or ChatGPT, use this same address while Cloudflare Access is off. If you turn on [Cloudflare Access](#optional-add-cloudflare-access), they need a **second name** on this tunnel, such as `mcp.example.com`: add it as another route like this one, with the same **Service URL**, `http://app:7002`. [AI assistants through Cloudflare Access](Assistants-through-Cloudflare-Access) covers the rest.
 
 ## Turn it on in FamilyFi
 
-1. Open FamilyFi in a browser at home and go to **System → Pair Device**.
+1. Open FamilyFi in a browser at home and go to **Pair Device**.
 2. Under **Remote access**, choose **Cloudflare**, then **Advanced**.
-3. In **Address**, enter `https://familyfi.example.com`: `https://`, your name, and nothing after it. As the page says, it's an HTTPS origin only, with no path.
+3. In **Address**, enter `https://familyfi.example.com`: `https://`, your name, and nothing after it.
 4. Leave **Protect with Cloudflare Access** unticked for now.
 5. Select **Use this address**.
 
@@ -96,9 +96,9 @@ FamilyFi can't see inside your Cloudflare account. **Published** only means Fami
 
 ## Optional: add Cloudflare Access
 
-Cloudflare Access adds a second lock in front of FamilyFi. Cloudflare turns away any request that doesn't carry your **service token**, before it reaches your home. A request that gets through still needs a paired phone, as it does without Access. FamilyFi gives the token to your phones and Watches for you, in the pairing code and in the signed settings paired phones download. You never type it on a phone.
+With Cloudflare Access, Cloudflare turns away any request that doesn't carry your **service token**, before it reaches your home. A request that gets through still needs a paired device, as it does without Access. FamilyFi gives the token to your phones and Watches, in the pairing code and in the signed settings paired phones download, so you never type it on a phone.
 
-The order matters. Phones must have the token **before** Cloudflare starts asking for it, or it turns them away.
+Do the steps in order. Phones must have the token **before** Cloudflare starts asking for it, or Cloudflare turns them away.
 
 ### 1. Create a service token
 
@@ -133,7 +133,7 @@ Access is now on. Check it: open `https://familyfi.example.com` in a phone brows
 
 ### Let AI assistants in
 
-With Access on, Cloudflare turns away [AI assistants](AI-assistants) such as Claude and ChatGPT too: they connect from their own cloud and never hold the phones' service token. To let them in without opening a gap in Access, give them a second name on this tunnel with its own Access application and **Managed OAuth**, then tick **Let assistants in** under **Edit**. See [AI assistants through Cloudflare Access](Assistants-through-Cloudflare-Access).
+With Access on, Cloudflare also turns away [AI assistants](AI-assistants) such as Claude and ChatGPT, which connect from their makers' servers and never have the phones' service token. To let them in, give them a second name on this tunnel with its own Access application and **Managed OAuth**, then tick **Let assistants in** under **Edit**. See [AI assistants through Cloudflare Access](Assistants-through-Cloudflare-Access).
 
 ### Replace the token
 
@@ -156,7 +156,7 @@ Do it in this order:
 1. On **Pair Device**, select **Turn off Access** on your address and confirm. Phones stop sending the token, and if you [let assistants in](Assistants-through-Cloudflare-Access), that turns off too.
 2. Then, in Cloudflare, delete the Access application (and the assistants' one, if you made it).
 
-The other way round, Cloudflare turns every phone away until it reaches FamilyFi another way. (Unticking **Protect with Cloudflare Access** under **Edit** and saving does the same as **Turn off Access**.)
+In the other order, Cloudflare turns every phone away until it reaches FamilyFi another way. (Unticking **Protect with Cloudflare Access** under **Edit** and saving does the same as **Turn off Access**.)
 
 ## Troubleshooting
 
@@ -193,7 +193,7 @@ Choose another option under **Remote access**, or **Off**. Switching is one step
 
 What's left behind:
 
-- **In FamilyFi**, your address and its Access token stay saved. To come back, choose **Cloudflare → Advanced** and select **Use this route**. Nothing to retype.
+- **In FamilyFi**, your address and its Access token stay saved. To come back, choose **Cloudflare → Advanced** and select **Use this route**.
 - **The remote access port** closes again as soon as nothing you run is published. Your tunnel still exists but reaches nothing, so the address shows a Cloudflare error.
 - **The cloudflared container** keeps running until you remove it. To stop it for good, delete the `cloudflared` service from `docker-compose.override.yml` (or the whole file, if that was all it held), then run `docker compose up -d --remove-orphans`. Remove the `CLOUDFLARE_TUNNEL_TOKEN` line from `.env`.
 - **In Cloudflare**, the tunnel, its DNS record, and any Access application and service token stay until you delete them there.
@@ -201,9 +201,9 @@ What's left behind:
 ## How it's protected
 
 - The tunnel reaches only FamilyFi's remote access port. It passes the app's own requests (`/api/v1/…`) and nothing else. The FamilyFi website and its sign-in page stay on your home network.
-- Cookies are removed, and nobody can sign in with a password through it. Only a phone you paired gets in. A pairing code works once and expires after five minutes.
+- Cookies are removed, and nobody can sign in with a password through it. Only a device you paired gets in. A pairing code works once and expires after five minutes.
 - The port answers nothing at all until **Pair Device** publishes your address.
-- With Access on, Cloudflare stops strangers before they reach your home. The service token is stored encrypted in FamilyFi and is given only to phones and Watches; it never appears in the website or FamilyFi's logs. FamilyFi strips it before the request reaches the app. Treat it as a shared key: anyone who sees a pairing code could copy it, so replace it if one is shared.
+- With Access on, Cloudflare turns away anyone without the service token before they reach your home. FamilyFi stores the token encrypted, gives it only to phones and Watches, and never shows it in the website or its logs. FamilyFi removes it from each request before the app sees it. Anyone who sees a pairing code could copy the token, so replace it if a code is shared.
 - The tunnel token stays in your `.env`. FamilyFi never has it.
 - Remote access settings are locked in the public demo.
 

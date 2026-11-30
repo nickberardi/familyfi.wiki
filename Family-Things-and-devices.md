@@ -1,6 +1,6 @@
 # Family, Things and devices
 
-FamilyFi organises your network the way your house thinks about it: **people** and **things**, each with their own devices.
+FamilyFi puts every device on your network in a group: a **person** in your family, or a group of **Things**.
 
 ## Family
 
@@ -14,19 +14,19 @@ Select a card to open it. An open card shows today's schedule as a timeline, the
 
 ![A person's page](images/group-detail.png)
 
-**New person** adds someone. On a person's page, **Edit** changes their name and whether they're an adult, teen or child.
+**New person** adds someone. On a person's page, **Edit** changes their name and whether they're an **Adult**, **Teen** or **Child**.
 
 **Edit** also has **Block button default**: the rule that **Unblock** on the card lifts, and **Block** puts back, for that person. Leave it on **All internet** for the usual block. Pick a rule, such as *Gaming*, when that's what you usually switch on and off for them; when that rule isn't blocking, **Block** still blocks all internet. Things have the same setting.
 
 A family member's page also has a **FamilyFi Me** card: their phones with [FamilyFi Me](FamilyFi-Me), when each last checked in and whether Screen Time is on, and **Pair FamilyFi Me** to add one.
 
-Adults who should manage FamilyFi can get their own login on **Settings → Household** and be made administrators. Teens and children never sign in, and neither do adults without administrator access.
+An adult who manages FamilyFi can have their own login on **Settings → Household** and be made an administrator. Only administrators sign in.
 
 ## Things
 
 **Things** are groups of devices that aren't a person: the living-room TV, the family computers, the game consoles, smart-home gear. They take the same rules as people, so the TV can have a "no video after 9 PM" rule and nothing else. **New group** on the Things page adds one.
 
-Turn on **Kids can ask** in a Thing's **Edit** sheet to share it with your children: everyone with [FamilyFi Me](FamilyFi-Me) can see whether it's blocked and ask you for more time on it, or to unblock it.
+Turn on **Show in FamilyFi Me** in a Thing's **Edit** sheet to share it: everyone with [FamilyFi Me](FamilyFi-Me) on their phone can see whether it's blocked and ask you to unblock it, or for more time on it.
 
 ![The Things page](images/things.png)
 
@@ -53,9 +53,8 @@ Then assign the device again if it showed up as new.
 
 A device that joins one of your networks shows up under **Unassigned** until you put it in a group, and the red count next to **Devices** in the menu tells you how many are waiting. Until then, no person's or group's rules apply to it.
 
-**Quarantine unassigned devices**, at the top of **Devices**, keeps those new arrivals off the internet until you assign them. That catches a new tablet, or a friend's phone that would otherwise get around the rules. A new install starts with quarantine **off**, so nobody loses internet while you're setting up; turn it on once your own devices are in groups.
+**Quarantine unassigned devices**, at the top of **Devices**, keeps new devices off the internet until you assign them, such as a new tablet or a friend's phone. Quarantine is **off** on a new install, so nobody loses internet while you set up. Turn it on once your own devices are in groups.
 
-Good to know:
 
 - FamilyFi looks for new devices about every 30 seconds, so a brand-new device can have internet briefly before it's quarantined.
 - Quarantine is also a built-in rule on **Rules**, and part of the recommended protection on [Checkup](Checkup). You can pause it there, for example while guests are over, but you can't edit or delete it.

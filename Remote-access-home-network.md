@@ -1,6 +1,6 @@
 # Remote access with your own domain
 
-**My domain** is for households that publish an HTTPS address themselves. You run the part that faces the internet (a reverse proxy, or a VPN plus a proxy), point it at FamilyFi, and type its address into FamilyFi. The app on your phones then uses that address. FamilyFi doesn't manage your proxy, VPN, domain or certificate. That part is yours.
+**My domain** is for households that publish an HTTPS address themselves. You run what faces the internet, a reverse proxy, or a VPN and a proxy, point it at FamilyFi, and type its address into FamilyFi. The app on your phones then uses that address. You look after the proxy, VPN, domain and certificate; FamilyFi doesn't manage them.
 
 **Pick this if:**
 
@@ -13,7 +13,7 @@
 - you'd rather not open ports on your router or look after a certificate. Use [Cloudflare Tunnel](Remote-access-Cloudflare-Tunnel) or [Tailscale](Remote-access-Tailscale) instead, or **Cloudflare → Automatic** on [Pair Device](Phone-and-Watch-app#choose-how-your-phone-reaches-home).
 - your internet provider uses CGNAT (see [Check for CGNAT](#check-for-cgnat-first)). Port forwarding can't work then, so use Tailscale or Cloudflare.
 
-## The one rule: point it at port 7002
+## Point it at port 7002
 
 Whatever you set up, point it at FamilyFi's **remote access port**, **7002**:
 
@@ -22,7 +22,7 @@ Whatever you set up, point it at FamilyFi's **remote access port**, **7002**:
 
 That port only answers the phone app. **Never point anything at port 7001.** That's the FamilyFi website, and forwarding it would put the admin sign-in page on the internet.
 
-Port 7002 answers nothing at all until you finish [Turn it on in FamilyFi](#turn-it-on-in-familyfi). If you test it before then, it looks dead. That's expected.
+Port 7002 answers nothing until you finish [Turn it on in FamilyFi](#turn-it-on-in-familyfi), so a test before then gets no answer.
 
 ## What you need
 
@@ -192,15 +192,15 @@ Use your own certificate like this, not Caddy's built-in `tls internal` certific
 
 ## Turn it on in FamilyFi
 
-1. In FamilyFi, open **Pair Device** (under **System**).
+1. In FamilyFi, open **Pair Device** (under **Pairing** in the menu).
 2. Under **Remote access**, choose **My domain**.
 3. In **Address**, type your HTTPS address, for example `https://familyfi.example.com` or `https://192.168.1.10:8443`. Use only the address: `https://`, the name or IP, and a port if it isn't 443. No path, and no slash or anything after it.
 4. Under **Certificate**, choose how phones trust it:
-   - **Trusted by phones** for a certificate from a public authority, such as the one Caddy or Let's Encrypt gets for your domain (Options 1 and 2).
+   - **Trusted by devices** for a certificate from a public authority, such as the one Caddy or Let's Encrypt gets for your domain (Options 1 and 2).
    - **Pin this certificate** for a self-signed certificate (Option 3). Then select **Read certificate from this address**. FamilyFi connects to the address, reads its certificate and fills in **SPKI SHA-256 pin**. Check that the name and expiry date it shows are the ones you expect. If FamilyFi can't reach the address, select **Paste certificate instead**, paste the contents of `cert.pem`, and select **Use this certificate**.
 5. Select **Use this address**.
 
-FamilyFi saves the address and publishes it straight away. The saved route shows the address with **Ordinary certificate checks**, or **Pinned** and the start and end of the pin. Below it, **Phones reach home at** shows the address phones now use.
+FamilyFi saves the address and publishes it at once. The saved route shows the address with **Ordinary certificate checks**, or **Pinned** and the start and end of the pin. Below it, **Devices reach home at** shows the address devices now use.
 
 If phones were paired through a different route, FamilyFi asks first. They pick up the new address the next time they reach FamilyFi, and can't use the old one after you switch.
 
@@ -217,7 +217,7 @@ Then [pair your phones](Phone-and-Watch-app#pair-your-phone-tablet-or-mac).
 3. For a pinned certificate, select **Check** next to the saved route on **Pair Device**. It should say **Matches the certificate this address serves now.**
 4. Pair a device and open the app away from home.
 
-The status next to **Remote access** says **On** as soon as you publish your address. That means FamilyFi has published it, not that it can be reached from outside. FamilyFi can't see your router or proxy, so always test from outside.
+The status next to **Remote access** says **Published** as soon as you publish your address, and **Reached** once a phone comes in through it. **Published** doesn't mean it can be reached from outside: FamilyFi can't see your router or proxy, so always test from outside.
 
 ## Troubleshooting
 
@@ -234,10 +234,10 @@ That address belongs to FamilyFi's own Cloudflare tunnel (**Cloudflare → Autom
 - You are behind [CGNAT](#check-for-cgnat-first). Use Tailscale or Cloudflare.
 
 **The browser shows the FamilyFi sign-in page or website.**
-Your proxy or port forward points at 7001. Change it to 7002 straight away: 7001 puts the admin website on the internet.
+Your proxy or port forward points at 7001. Change it to 7002 now: 7001 puts the admin website on the internet.
 
 **The browser shows "Not available through remote access."**
-That's FamilyFi answering correctly. The remote access port only passes the app's requests, so any page other than the address itself gives this message.
+FamilyFi is answering. The remote access port passes only the app's requests, so any page other than the address itself gives this message.
 
 **Caddy logs say it couldn't get a certificate.**
 The certificate authority couldn't reach Caddy. Check that the DNS record points at your current public IP, that ports 80 and 443 are forwarded to the FamilyFi computer, and that you aren't behind CGNAT.
@@ -248,8 +248,8 @@ At home, your domain resolves to your own public IP, and the request has to loop
 **"Read certificate from this address" fails: "FamilyFi could not resolve …", "No answer from … within 5 seconds." or "FamilyFi could not complete a TLS handshake with …".**
 FamilyFi reads the certificate from inside its own container, so it must be able to reach the address from your home network. Check the address and port, and that the proxy is running. Or select **Paste certificate instead** and paste your `cert.pem`.
 
-**"This certificate is already trusted by devices. Choose Trusted by phones instead, so renewals don't break the pin."**
-The address has a certificate from a public authority. Choose **Trusted by phones**. Pinning it would stop phones each time it renews.
+**"This certificate is already trusted by devices. Choose Trusted by devices instead, so renewals don't break the pin."**
+The address has a certificate from a public authority. Choose **Trusted by devices**. A pin would stop phones each time the certificate renews.
 
 **"This pin differs from the certificate FamilyFi just read. Phones will refuse the route unless the pin matches."**
 You changed the pin by hand after reading the certificate. Select **Read certificate from this address** again to put back the correct one.

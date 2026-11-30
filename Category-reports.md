@@ -2,7 +2,7 @@
 
 Many households already filter at the DNS level, for example with a family DNS service or a Pi-hole. **Categories** shows how much of each kind of site that filter already blocks, so you can see where FamilyFi's own rules are still needed.
 
-**These are reports only.** A category report never blocks or unblocks anything, and FamilyFi never creates a gateway policy from one. To block a category, make a [rule](Rules-schedules-pause-and-allow).
+Category reports only report. They never block or unblock anything, and FamilyFi never adds a gateway policy for one. To block a category, make a [rule](Rules-schedules-pause-and-allow).
 
 ![The Categories page](images/categories.png)
 
@@ -27,7 +27,7 @@ Checks run from the FamilyFi computer. A device on another network may get a dif
 
 ## When it checks
 
-Under **Check schedule**, pick the days and the **Check time**. **Check all now** checks every category straight away, and **Check now** on a category's page checks just that one. Turning checking **Off** clears earlier results; **Check now** still works.
+Under **Check schedule**, pick the days and the **Check time**. **Check all now** checks every category at once, and **Check now** on a category's page checks just that one. Turning checking **Off** clears earlier results; **Check now** still works.
 
 ## Your own categories
 

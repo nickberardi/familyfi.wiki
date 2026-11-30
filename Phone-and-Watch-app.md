@@ -1,8 +1,8 @@
 # Phone and Watch app
 
-The FamilyFi app lets you see the household and block or unblock internet from your iPhone, iPad, Mac, Apple Watch, Android phone or Wear OS watch. It talks to your own FamilyFi at home; there is no FamilyFi cloud account.
+The FamilyFi app lets you see the household and block or unblock internet from your iPhone, iPad, Mac, Apple Watch, Android phone or Wear OS watch. It talks to your own FamilyFi at home. There is no FamilyFi cloud account.
 
-For your child's phone there is a separate app, [FamilyFi Me](FamilyFi-Me).
+The people in your family use a separate app on their own phones, [FamilyFi Me](FamilyFi-Me).
 
 ![Pair Device](images/pair-device.png)
 
@@ -10,7 +10,7 @@ For your child's phone there is a separate app, [FamilyFi Me](FamilyFi-Me).
 
 - **Get the app.** **Get the FamilyFi app** at the top of **Pair Device** links to it: the App Store for iPhone, iPad, Mac (Apple silicon) and Apple Watch, and the Google Play beta for Android and Wear OS.
 - **Make your own login.** A phone signs in as one of the household's administrators, never as the built-in **admin** account. If you haven't yet, add a login for yourself on **Settings → Household** and make it **Admin**.
-- **Turn on remote access** (below). Phones pair over the same address they use away from home, so **Pair a device** waits until one is on.
+- **Turn on remote access** (below). A phone pairs over the address it uses away from home, so **Pair a device** waits until remote access is on.
 
 ## Choose how your phone reaches home
 
@@ -27,7 +27,7 @@ Your phone needs a way to reach FamilyFi when you're away from home. Pick one un
 
 Each option has its own page with setup steps, checks and troubleshooting.
 
-Remote access only ever exposes what the app needs. The FamilyFi website and its sign-in page are never reachable through it, and nobody can sign in with a password from outside: only a phone you paired can get in.
+Remote access carries only what the app needs. The FamilyFi website and its sign-in page can't be reached through it, and nobody can sign in with a password from outside. Only a device you paired gets in.
 
 ## Pair your phone, tablet or Mac
 
@@ -51,12 +51,12 @@ The watch shows each person's status and lets you block, unblock and pause from 
 
 ## Alerts
 
-The FamilyFi app can tell you when something needs you: a new device waiting in **Unassigned**, FamilyFi losing touch with your gateway (and finding it again), a child asking for more time in [FamilyFi Me](FamilyFi-Me), and a child's phone with Screen Time turned off or not checking in.
+The FamilyFi app can tell you when something needs you: a new device waiting in **Unassigned**, FamilyFi losing touch with your gateway and reaching it again, someone asking for more time in [FamilyFi Me](FamilyFi-Me), a FamilyFi Me phone with Screen Time off or not checking in, one of FamilyFi's rules changed in UniFi, a problem Checkup found, and a FamilyFi update ready to install or installed.
 
 1. In FamilyFi, open **Settings → Household** and turn on **Send alerts to the FamilyFi app**. It's off until you turn it on.
 2. In the app on each phone, open **More → Alerts**, turn on **Alerts on this device**, and choose what to hear about under **Send alerts about**.
 
-Tapping an alert opens the right place: Unassigned for a new device, the page of the group a child asked about for an ask. Alerts go from your FamilyFi through FamilyFi's push relay to Apple or Google. Each is locked with a key only that phone and your FamilyFi hold, so the relay, Apple and Google can't read it, and the relay keeps nothing. **What leaves your home** on the Alerts card says the same. The demo doesn't send alerts.
+Tapping an alert opens what it is about: **Unassigned** for a new device, the group's page for an ask, **Checkup** for a changed rule or a problem. Alerts go from your FamilyFi through FamilyFi's push relay to Apple or Google. Each is encrypted with a key only that phone and your FamilyFi hold, so the relay, Apple and Google can't read it. The relay keeps nothing. **What leaves your home** on the Alerts card says the same. The demo doesn't send alerts.
 
 ## Siri, Shortcuts and quick controls
 
@@ -65,11 +65,11 @@ Tapping an alert opens the right place: Unassigned for a new device, the page of
 - **Android:** press and hold the FamilyFi icon to block a group, or add a group to your Home screen.
 - **Timed blocks** count down in the Dynamic Island and on the lock screen on iPhone, with **More time** and **Unblock**, and as a live update on Android 16 and later.
 
-Siri and the controls sign in on their own, separately from the app, with only what they need. They show up under **Paired devices** beside the device that set them up.
+Siri and the controls have their own sign-in, separate from the app's, with only what they need. They show up under **Paired devices** beside the device that set them up.
 
 ## Paired devices
 
-**Paired devices** on Pair Device lists every phone, tablet, Mac, watch, agent and [FamilyFi Me](FamilyFi-Me) phone, when each was last seen, and how it reaches home. A device's Siri and Shortcuts sign-in is listed under the device that set it up.
+**Paired devices** on Pair Device lists every phone, tablet, Mac, watch and agent, when each was last seen, and how it reaches home. A device's Siri and Shortcuts sign-in is listed under the device that set it up. [FamilyFi Me](FamilyFi-Me) phones are listed on **Pair FamilyFi Me**.
 
 - **Revoke** signs a device out at once, for example a lost phone. Revoking a phone also signs out the watches and the Siri and Shortcuts sign-in it set up.
 - **Show revoked** lists revoked devices. **Re-pair** gives a fresh code with the name filled in, and **Remove** takes one off the list for good.
@@ -85,4 +85,4 @@ Siri and the controls sign in on their own, separately from the app, with only w
 
 [AI assistants](AI-assistants), such as Claude and ChatGPT, connect from the internet, through **Remote access**, with **Rules only** or **Read only**: **Connect an agent** shows the **MCP address** to add as a custom connector. If your own Cloudflare Tunnel is protected with Cloudflare Access, set up [AI assistants through Cloudflare Access](Assistants-through-Cloudflare-Access) first.
 
-An agent gets its own access, which you can revoke on Pair Device, and never sees your password. **Full access** works on your home network only. No agent can change accounts, gateway settings, remote access or paired devices. Like phones, an agent acts as you, so sign in with your own login, not **admin**, to connect one.
+An agent has its own sign-in, which you can revoke on Pair Device, and never sees your password. **Full access** works on your home network only. No agent can change accounts, gateway settings, remote access or paired devices. Like phones, an agent acts as you, so sign in with your own login, not **admin**, to connect one.

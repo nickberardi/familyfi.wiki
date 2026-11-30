@@ -1,6 +1,6 @@
 # Remote access with Tailscale
 
-If your family already uses [Tailscale](https://tailscale.com), FamilyFi can join your tailnet as a machine of its own. A small Tailscale container runs next to FamilyFi and uses **Tailscale Serve** to give it an HTTPS address, such as `https://familyfi.tail1234.ts.net`. The FamilyFi app reaches home at that address whenever the phone's Tailscale app is connected. Nothing is opened to the internet, and you don't change your router.
+If your family already uses [Tailscale](https://tailscale.com), FamilyFi can join your tailnet as a machine of its own. A small Tailscale container runs next to FamilyFi and uses **Tailscale Serve** to give it an HTTPS address, such as `https://familyfi.tail1234.ts.net`. The FamilyFi app reaches home at that address whenever the phone's Tailscale app is connected. Nothing is open to the internet, and your router stays as it is.
 
 **Pick this if** your phones already run Tailscale, or you're happy to install it, and you want a permanent address without a domain name or port forwards.
 
@@ -26,7 +26,7 @@ In the [Tailscale admin console](https://login.tailscale.com/admin):
    - Leave **Reusable** off. FamilyFi's container only signs in once.
    - Leave **Ephemeral** off. An ephemeral machine is removed when it goes offline, and your phones would lose its address.
    - Tags are optional. If your tailnet uses access rules with tags, add the tag your phones are allowed to reach.
-   - Any expiry is fine. It only limits how long the key can be used to sign in; the machine stays signed in after the key expires.
+   - Any expiry is fine. It limits how long the key can be used to sign in. The machine stays signed in after the key expires.
 4. Select **Generate key** and copy it. Tailscale doesn't show it again.
 
 ### 2. Add the Tailscale container
@@ -98,7 +98,7 @@ Work in the folder where you [installed](Install) FamilyFi, next to `docker-comp
 
 A machine named **familyfi** appears on the **Machines** page of the Tailscale admin console. Its full name is shown there, for example `familyfi.tail1234.ts.net`. That is your address: `https://familyfi.tail1234.ts.net`.
 
-5. Optional but recommended: on the **Machines** page, open the menu next to **familyfi** and choose **Disable key expiry**. Otherwise Tailscale signs the machine out after 180 days, and phones lose the connection until you sign it in again. (A machine with a tag already has key expiry turned off.)
+5. On the **Machines** page, open the menu next to **familyfi** and choose **Disable key expiry**. Otherwise Tailscale signs the machine out after 180 days, and phones lose the connection until you sign it in again. (A machine with a tag already has key expiry turned off.)
 
 > **Point Tailscale only at `http://app:7002`.** That is FamilyFi's remote access port, which only answers the phone app. Never point it at port 7001: that's the FamilyFi website, and it would put the website and its sign-in page on your tailnet.
 
@@ -111,12 +111,12 @@ A machine named **familyfi** appears on the **Machines** page of the Tailscale a
 3. In **Address**, enter your address exactly, for example `https://familyfi.tail1234.ts.net`. It must start with `https://` and have nothing after the name: no path, no port, no trailing words.
 4. Select **Use this address**.
 
-The card now says **Phones reach home at https://familyfi.tail1234.ts.net · Tailscale**, and the status reads **On**. Then [pair your phones](Phone-and-Watch-app#pair-your-phone-tablet-or-mac): select **Pair a device**, name the phone and scan the code. The code works once and expires after five minutes. Pair while the phone's Tailscale app is connected.
+The card now says **Devices reach home at https://familyfi.tail1234.ts.net · Tailscale**, and the status says **Published**, then **Reached** once a phone comes in through the address. Then [pair your phones](Phone-and-Watch-app#pair-your-phone-tablet-or-mac): select **Pair a device**, name the phone and scan the code. The code works once and expires after five minutes. Pair while the phone's Tailscale app is connected.
 
 ## Check it works
 
 1. On a phone with Tailscale connected, turn Wi-Fi off so it uses mobile data.
-2. Open `https://familyfi.tail1234.ts.net` (your address) in the phone's browser. You should see a short page that starts *This is a FamilyFi remote-access address.* The website itself never opens here; that's expected.
+2. Open `https://familyfi.tail1234.ts.net` (your address) in the phone's browser. You should see a short page that starts *This is a FamilyFi remote-access address.* The FamilyFi website never opens here.
 3. For a second check, open `https://familyfi.tail1234.ts.net/api/v1/health`. A short JSON reply means FamilyFi is answering.
 4. Open the FamilyFi app. It should show your household.
 
@@ -125,7 +125,7 @@ The very first visit can take a few seconds while Tailscale fetches the HTTPS ce
 ## Troubleshooting
 
 **The browser shows "502 Bad Gateway", or the page is blank.**
-Tailscale is working, but FamilyFi's remote access port isn't answering. It closes every connection until **Remote access** publishes a route you run. Check that **Tailscale** is chosen on **Pair Device** and the card says **Phones reach home at** your address. If you just switched, wait a few seconds and try again. Also check that FamilyFi itself is running: `docker compose ps`.
+Tailscale is working, but FamilyFi's remote access port isn't answering. It closes every connection until **Remote access** publishes a route you run. Check that **Tailscale** is chosen on **Pair Device** and the card says **Devices reach home at** your address. If you just switched, wait a few seconds and try again. Also check that FamilyFi itself is running: `docker compose ps`.
 
 **The address doesn't load at all, or the name can't be found.**
 - Is the phone's Tailscale app connected, and signed in to the same tailnet?

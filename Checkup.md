@@ -6,7 +6,7 @@
 
 ## Recommended protection
 
-Three built-in rules that most households should turn on once their devices are assigned. They're all off on a new install, so nobody loses internet while you're setting up.
+Three built-in rules most households should turn on once their devices are assigned. All three are off on a new install, so nobody loses internet while you set up.
 
 | Protection | What it does |
 | --- | --- |
@@ -18,7 +18,7 @@ Three built-in rules that most households should turn on once their devices are 
 
 ## Things to look at
 
-FamilyFi reads your UniFi settings and devices about once an hour, and lists anything that could get in the way. **Check now** looks again straight away. FamilyFi only reads these settings. The one thing it ever removes is a leftover FamilyFi policy, and only when you ask.
+About once an hour, FamilyFi reads your UniFi settings and devices and lists anything that could get in the way of your rules. **Check now** looks again at once. Checkup changes nothing in UniFi, except removing a leftover FamilyFi policy when you ask it to.
 
 Each item says what FamilyFi saw and why it matters. **How to fix** shows the steps, and some items link to the right page in FamilyFi or to UniFi's own guide. Items come in two kinds:
 

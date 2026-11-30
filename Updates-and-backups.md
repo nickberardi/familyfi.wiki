@@ -2,11 +2,11 @@
 
 ## Updates
 
-Updates live on **Settings → Maintenance**. The **Updates** card shows the version you're **Running** and the **Newest release**, with its release notes. When a newer one is out, [Checkup](Checkup) shows *FamilyFi … is ready* too. **Check now** asks for the newest release straight away.
+Updates live on **Settings → Maintenance**. The **Updates** card shows the version you're **Running** and the **Newest release**, with its release notes. When a newer one is out, [Checkup](Checkup) shows *FamilyFi … is ready* too. **Check now** looks for a newer release at once.
 
-**Install** backs up the database, then replaces FamilyFi with the new version. FamilyFi is away for a minute or two, and the page reloads by itself when it's back. If the backup fails, the update is skipped and FamilyFi keeps running the version it has. Your gateway keeps enforcing your rules the whole time.
+**Install** backs up the database, then replaces FamilyFi with the new version. FamilyFi is away for a minute or two, and the page reloads when it's back. If the backup fails, the update is skipped and FamilyFi keeps running the version it has. Your gateway keeps enforcing your rules the whole time.
 
-**Automatic updates** installs new versions on its own, on the days and at the time you pick, in the household's time zone. It's on for a new install, Sunday at 12:00 AM.
+**Automatic updates** installs new versions on the days and at the time you pick, in the household's time zone. It's on for a new install, Sunday at 12:00 AM.
 
 You can skip versions: any version updates straight to the newest.
 
@@ -35,7 +35,7 @@ If FamilyFi doesn't recognise the value, Checkup says *FamilyFi can't follow you
 
 ## Backups
 
-FamilyFi keeps everything in Docker volumes on the FamilyFi computer: the database, and a file holding the keys that encrypt your UniFi API key. Two kinds of backup cover you.
+FamilyFi keeps everything in Docker volumes on the FamilyFi computer: the database, and a file holding the keys that encrypt your UniFi API key. There are two kinds of backup.
 
 ### Export your household
 
