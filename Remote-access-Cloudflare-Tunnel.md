@@ -72,6 +72,8 @@ In the folder where you installed FamilyFi (the one with `docker-compose.yml` an
 
 Cloudflare provides the HTTPS certificate, so there's nothing else to set up. FamilyFi never sees the tunnel token: it stays in your `.env` and the cloudflared container.
 
+> **Using an AI assistant such as Claude or ChatGPT?** Without Cloudflare Access, assistants use this same address, so there's nothing more to add. If you'll turn on [Cloudflare Access](#optional-add-cloudflare-access), assistants need a **second name** on this same tunnel, such as `mcp.example.com`: add it as another route exactly like this one, with the same **Service URL**, `http://app:7002`. [AI assistants through Cloudflare Access](Assistants-through-Cloudflare-Access) covers the rest.
+
 ## Turn it on in FamilyFi
 
 1. Open FamilyFi in a browser at home and go to **System → Pair Device**.
