@@ -40,9 +40,9 @@ Both names go through the same tunnel to the same FamilyFi port. Each one has it
 
 ### 1. Add a second name to the same tunnel
 
-Add a route exactly as in [Point your address at FamilyFi](Remote-access-Cloudflare-Tunnel#3-point-your-address-at-familyfi), on the tunnel you already have, with one difference: enter a **new subdomain**, such as `mcp`, not the phones' one. The **Service URL** is the same, `http://app:7002`.
+This is one extra route on the tunnel you already run, not a new tunnel. Add it the way you added the phones' one in [Point your address at FamilyFi](Remote-access-Cloudflare-Tunnel#3-point-your-address-at-familyfi), with one difference: a **new subdomain**, such as `mcp`. The **Service URL** stays `http://app:7002`.
 
-It can't be the phones' route. FamilyFi tells phones and assistants apart only by the name a request arrives at, and refuses an assistant address that matches the phones' one. If Cloudflare says the name or its DNS record already exists, you entered the phones' name.
+FamilyFi needs the separate name: it tells phones and assistants apart only by the name a request arrives at, and refuses an assistant address that matches the phones' one.
 
 Don't open the new address in a browser yet. Until the next step it isn't protected by Access, and FamilyFi answers it with "not found" until step 4.
 
@@ -57,9 +57,9 @@ Create it the way you made the phones' one in [Create the Access application](Re
 
   Don't add the phones' service token here, and don't add a **Service Auth** policy.
 - Skip **401 Response for Service Auth policies**. It's only for the phones' application.
-- Leave the sign-in methods as they are. New Zero Trust accounts sign people in with Cloudflare's own login by default. If yours has none, add **One-time PIN** (a code sent to your email) under **Zero Trust → Integrations → Identity providers**.
+- Leave the sign-in methods as they are. New Zero Trust accounts sign people in with the **Cloudflare identity provider** by default. If yours has none, add **One-time PIN** (a code sent to your email) under **Zero Trust → Integrations → Identity providers**.
 
-Then turn on Managed OAuth. Cloudflare offers it only once the application exists:
+Then turn on Managed OAuth (marked Beta in Cloudflare's docs). Cloudflare offers it only once the application exists:
 
 1. Find the new application under **Zero Trust → Access controls → Applications**, select the three dots next to it, then **Edit**.
 2. On the **Advanced settings** tab, turn on **Managed OAuth**:
