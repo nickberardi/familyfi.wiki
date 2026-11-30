@@ -38,9 +38,11 @@ Both names go through the same tunnel to the same FamilyFi port. Each one has it
 
 ### 1. Add the assistant address to your tunnel
 
+You already have one route on this tunnel: the phones' address from [your own Cloudflare Tunnel](Remote-access-Cloudflare-Tunnel#3-point-your-address-at-familyfi), such as `familyfi.example.com`, going to `http://app:7002`. Leave it exactly as it is. This step adds a **second** route beside it, with a **new name** but the **same Service URL**, `http://app:7002`. It can't be the phones' route: FamilyFi tells the two apart only by the name a request arrives at, and refuses an assistant address that matches the phones' one.
+
 1. In the [Cloudflare dashboard](https://dash.cloudflare.com/?to=/:account/tunnels), go to **Networking → Tunnels** and select the tunnel FamilyFi already uses.
 2. On the **Routes** tab, select **Add route**, then **Published application**.
-3. Enter a new subdomain, such as `mcp`, and pick the same **Domain** as your phones' address.
+3. Enter a new subdomain, such as `mcp`, not the phones' one, and pick the same **Domain** as your phones' address.
 4. In **Service URL**, enter the same address as your phones' route:
 
    ```
@@ -141,6 +143,8 @@ Removing the connector in your assistant stops the assistant from calling Family
 **Turn off Access** turns off **Let assistants in** too, and revokes the assistants' agents, because assistants can only come in beside Access. Changing the **Team domain** also revokes the agents linked through the old one, so each assistant connects again with a new code. The confirmation reminds you to remove both Access applications in Cloudflare.
 
 ## Troubleshooting
+
+**Cloudflare won't add the route, saying the name or its DNS record already exists.** You entered the phones' name. Their route is already done and stays as it is; enter a new name, such as `mcp`, for the assistants (step 1).
 
 **Connect an agent says "AI assistants can't get through Cloudflare Access".** **Let assistants in** isn't set on the published address. Follow step 4.
 
