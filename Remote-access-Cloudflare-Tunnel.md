@@ -88,7 +88,7 @@ Only one route is published at a time. Choosing Advanced turns off whatever was 
 
 ## Check it works
 
-1. On a phone with Wi-Fi turned off, open `https://familyfi.example.com` in the browser. You should see a short note: "This is a FamilyFi remote-access address." That means the tunnel reaches FamilyFi. You should **not** see the FamilyFi sign-in page.
+1. On a phone with Wi-Fi turned off, open `https://familyfi.example.com` in the browser. You should see a short note: "This is a FamilyFi remote-access address." That means the tunnel reaches FamilyFi.
 2. On **Pair Device**, the line under the picker says "Devices reach home at https://familyfi.example.com · Cloudflare Tunnel".
 3. Pair a device, turn off its Wi-Fi, and open the FamilyFi app. Your household should load.
 
@@ -175,7 +175,7 @@ In the other order, Cloudflare turns every phone away until it reaches FamilyFi 
 
 **"A route with this address already exists."** You set up the same name with **Cloudflare → Automatic** before. Choose **Cloudflare → Automatic** and select **Forget domain**, which also deletes its tunnel and DNS record in Cloudflare after one more sign-in. Then add the Advanced address again. Also, if the name already has a DNS record in Cloudflare, delete the old record first, or pick another name.
 
-**Use this address is greyed out.** **Protect with Cloudflare Access** is ticked, but only one of Client ID and Client Secret is filled in. Paste both, or (when editing) leave both blank to keep the current token.
+**Use this address is grayed out.** **Protect with Cloudflare Access** is ticked, but only one of Client ID and Client Secret is filled in. Paste both, or (when editing) leave both blank to keep the current token.
 
 **"The Client ID and Client Secret must be pasted exactly as Cloudflare shows them, with no spaces."** A space or line break was copied too. Paste each value again.
 
@@ -205,9 +205,9 @@ What's left behind:
 - The port answers nothing at all until **Pair Device** publishes your address.
 - With Access on, Cloudflare turns away anyone without the service token before they reach your home. FamilyFi stores the token encrypted, gives it only to phones and Watches, and never shows it in the website or its logs. FamilyFi removes it from each request before the app sees it. Anyone who sees a pairing code could copy the token, so replace it if a code is shared.
 - The tunnel token stays in your `.env`. FamilyFi never has it.
-- Remote access settings are locked in the public demo.
+- Remote access can't be changed on the [live demo](https://demo.getfamilyfi.com).
 
 
 ---
 
-**All remote access options:** [Quick tunnel](Remote-access-Quick-tunnel) · [Cloudflare (Automatic)](Remote-access-Cloudflare-Automatic) · [Cloudflare Tunnel you run (Advanced)](Remote-access-Cloudflare-Tunnel) · [Tailscale](Remote-access-Tailscale) · [My domain](Remote-access-home-network) · back to [Phone and Watch app](Phone-and-Watch-app)
+**All remote access options:** [Quick tunnel](Remote-access-Quick-tunnel) · [Cloudflare (Automatic)](Remote-access-Cloudflare-Automatic) · [Cloudflare (Advanced)](Remote-access-Cloudflare-Tunnel) · [Tailscale](Remote-access-Tailscale) · [My domain](Remote-access-home-network) · back to [Phone and Watch app](Phone-and-Watch-app)

@@ -1,6 +1,6 @@
 # Remote access with your own domain
 
-**My domain** is for households that publish an HTTPS address themselves. You run what faces the internet, a reverse proxy, or a VPN and a proxy, point it at FamilyFi, and type its address into FamilyFi. The app on your phones then uses that address. You look after the proxy, VPN, domain and certificate; FamilyFi doesn't manage them.
+**My domain** is for households that publish an HTTPS address themselves. You run a reverse proxy, or a VPN with a proxy, point it at FamilyFi, and type its address into FamilyFi. The app on your phones then uses that address. You look after the proxy, VPN, domain and certificate; FamilyFi doesn't manage them.
 
 **Pick this if:**
 
@@ -10,7 +10,7 @@
 
 **Not for you if:**
 
-- you'd rather not open ports on your router or look after a certificate. Use [Cloudflare Tunnel](Remote-access-Cloudflare-Tunnel) or [Tailscale](Remote-access-Tailscale) instead, or **Cloudflare → Automatic** on [Pair Device](Phone-and-Watch-app#choose-how-your-phone-reaches-home).
+- you'd rather not open ports on your router or look after a certificate. Use **Cloudflare → Automatic** on [Pair Device](Phone-and-Watch-app#choose-how-your-phone-reaches-home) or [Tailscale](Remote-access-Tailscale) instead.
 - your internet provider uses CGNAT (see [Check for CGNAT](#check-for-cgnat-first)). Port forwarding can't work then, so use Tailscale or Cloudflare.
 
 ## Point it at port 7002
@@ -35,14 +35,14 @@ Port 7002 answers nothing until you finish [Turn it on in FamilyFi](#turn-it-on-
 
 ### Check for CGNAT first
 
-Port forwarding only works if your home has its own public IP address. Some providers share one address between many homes. This is called CGNAT, and it is common on mobile (4G/5G) home internet, Starlink and some fibre providers.
+Port forwarding only works if your home has its own public IP address. Some providers share one address between many homes. This is called CGNAT, and it is common on mobile (4G/5G) home internet, Starlink and some fiber providers.
 
 To check:
 
 1. In UniFi Network, look up your gateway's internet (WAN) IP address.
 2. On a computer at home, visit a site such as [whatismyip.com](https://www.whatismyip.com).
 
-If the two addresses differ, or the WAN address starts with `100.64` to `100.127`, you are behind CGNAT. Use [Tailscale](Remote-access-Tailscale) or [Cloudflare Tunnel](Remote-access-Cloudflare-Tunnel), which work without port forwarding. Some providers will give you a public IP on request.
+If the two addresses differ, or the WAN address starts with `100.64` to `100.127`, you are behind CGNAT. Use [Cloudflare (Automatic)](Remote-access-Cloudflare-Automatic), [Cloudflare (Advanced)](Remote-access-Cloudflare-Tunnel) or [Tailscale](Remote-access-Tailscale), which work without port forwarding. Some providers will give you a public IP on request.
 
 ### If your home IP address changes
 
@@ -273,7 +273,7 @@ FamilyFi couldn't reach the address to look. That doesn't mean the pin is wrong 
 **Paired phones stopped connecting after I switched routes.**
 Phones learn the new address the next time they reach FamilyFi. A phone that can't reach the old address any more can't learn the new one. Open the app on your home Wi-Fi, or [re-pair it](Phone-and-Watch-app#pair-your-phone-tablet-or-mac).
 
-**"Pair a device" is greyed out.**
+**"Pair a device" is grayed out.**
 Remote access is **Off**. Publish an address first.
 
 ## Switching away or turning it off
@@ -303,4 +303,4 @@ Remote access can't be changed on the [live demo](https://demo.getfamilyfi.com).
 
 ---
 
-**All remote access options:** [Quick tunnel](Remote-access-Quick-tunnel) · [Cloudflare (Automatic)](Remote-access-Cloudflare-Automatic) · [Cloudflare Tunnel you run (Advanced)](Remote-access-Cloudflare-Tunnel) · [Tailscale](Remote-access-Tailscale) · [My domain](Remote-access-home-network) · back to [Phone and Watch app](Phone-and-Watch-app)
+**All remote access options:** [Quick tunnel](Remote-access-Quick-tunnel) · [Cloudflare (Automatic)](Remote-access-Cloudflare-Automatic) · [Cloudflare (Advanced)](Remote-access-Cloudflare-Tunnel) · [Tailscale](Remote-access-Tailscale) · [My domain](Remote-access-home-network) · back to [Phone and Watch app](Phone-and-Watch-app)

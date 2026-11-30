@@ -1,5 +1,7 @@
 # Rules, schedules, block and unblock
 
+Rules decide what's blocked, for whom and when. **Block** and **Unblock** change that for one person or group right now.
+
 ## Rules
 
 A **rule** says what to block, for whom, and when. Open **Rules** to see them all. The buttons along the top show only the rules for one person or group.
@@ -54,7 +56,7 @@ The card then says **Blocked**, who blocked them and until when. **Unblock** end
 When a rule is blocking someone right now, for example during homework time, their card shows **Unblock**. It lifts the rules that block them now, **for that person only**; everyone else keeps the rule.
 
 - The first choice lifts just the rules blocking them now, until those rules would end (for example **Until 5:30 PM**), or **Until I resume** for a rule with no end.
-- **For…** and **Until…** lift every rule that person has, for the time you choose.
+- **For…** and **Until…** lift every rule that person has for the time you choose, except a rule that always blocks a category, app or website.
 
 When only your own block is stopping them, **Unblock** ends it at once.
 

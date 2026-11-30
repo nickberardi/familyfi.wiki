@@ -57,7 +57,7 @@ docker compose logs app | grep -A1 "username: admin"
 
 Open **Settings → Maintenance**. If the card says **needs the updater**, the `watchtower` container isn't running next to FamilyFi; run `docker compose up -d` in the FamilyFi folder, or [update by hand](Updates-and-backups#updating-by-hand). If FamilyFi doesn't start after an update, follow [when an update fails](https://github.com/nickberardi/familyfi/blob/main/docs/operations.md#when-an-update-fails); your gateway keeps your rules meanwhile.
 
-### "Pair a device" or "Pair FamilyFi Me" is greyed out
+### "Pair a device" or "Pair FamilyFi Me" is grayed out
 
 Remote access is **Off**, or still starting. Choose one of the options under **Pair Device → Remote access**, and wait until it says **On** (or **Published**, for an address you run). See [Phone and Watch app](Phone-and-Watch-app).
 
@@ -79,7 +79,7 @@ Your gateway keeps enforcing the last rules it was given, and schedules keep sta
 
 ### Does my data leave the house?
 
-No. FamilyFi talks to your UniFi console on your network, and checks GitHub for new versions. If you use [category reports](Category-reports), it looks up test websites through the DNS you chose. Nothing about your household is sent anywhere else. If you turn on remote access, your phone connects to your own FamilyFi through the route you chose.
+Only what you turn on. FamilyFi talks to your UniFi console on your network, and checks GitHub for new versions. If you use [category reports](Category-reports), it looks up test websites through the DNS you chose. If you turn on remote access, your phone connects to your own FamilyFi through the route you chose. If you turn on alerts, each one goes through FamilyFi's push relay to Apple or Google, locked so only your device can read it. An [AI assistant](AI-assistants) you connect reads what its access allows. Nothing else about your household is sent anywhere.
 
 ### Can I manage more than one household or site?
 
@@ -95,7 +95,7 @@ Not by itself. FamilyFi controls your home network, so a phone on mobile data or
 
 ### Is it open source?
 
-No. FamilyFi is **source-available** under the Business Source License 1.1. You can read and change the code and run it for your own household for free. Offering it to other households, hosting it, or selling it needs a commercial license. Each version becomes GPL v3 four years after it's released. See [licensing](https://github.com/nickberardi/familyfi/blob/main/docs/licensing.md).
+No. FamilyFi is **source-available** under the Business Source License 1.1. You can read and change the code and run it for your own household for free. Offering it to other households, hosting it, or selling it needs a commercial license. Each version becomes GPL v3 or later four years after it's released. See [licensing](https://github.com/nickberardi/familyfi/blob/main/docs/licensing.md).
 
 ### Something else?
 

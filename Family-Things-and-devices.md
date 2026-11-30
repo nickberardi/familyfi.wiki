@@ -8,7 +8,7 @@ Each person in the household gets a card on the **Family** page. The badge besid
 
 ![The Family page](images/family.png)
 
-Select a card to open it. An open card shows today's schedule as a timeline, the categories that apply, and a **Block** or **Unblock** button. **Details** opens the person's own page, with their devices and every rule that applies to them. See [Rules, schedules, pause and allow](Rules-schedules-pause-and-allow) for what the buttons do.
+Select a card to open it. An open card shows today's schedule as a timeline, the categories that apply, and a **Block** or **Unblock** button. **Details** opens the person's own page, with their devices and every rule that applies to them. See [Rules, schedules, block and unblock](Rules-schedules-pause-and-allow) for what the buttons do.
 
 ![An open card](images/family-open-card.png)
 
@@ -54,7 +54,6 @@ Then assign the device again if it showed up as new.
 A device that joins one of your networks shows up under **Unassigned** until you put it in a group, and the red count next to **Devices** in the menu tells you how many are waiting. Until then, no person's or group's rules apply to it.
 
 **Quarantine unassigned devices**, at the top of **Devices**, keeps new devices off the internet until you assign them, such as a new tablet or a friend's phone. Quarantine is **off** on a new install, so nobody loses internet while you set up. Turn it on once your own devices are in groups.
-
 
 - FamilyFi looks for new devices about every 30 seconds, so a brand-new device can have internet briefly before it's quarantined.
 - Quarantine is also a built-in rule on **Rules**, and part of the recommended protection on [Checkup](Checkup). You can pause it there, for example while guests are over, but you can't edit or delete it.

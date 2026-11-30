@@ -27,7 +27,7 @@ Each item says what FamilyFi saw and why it matters. **How to fix** shows the st
 
 What Checkup looks for:
 
-- **An old FamilyFi policy is still on your gateway.** A policy with a FamilyFi name that none of your rules use, usually left over from an earlier install. Tick the ones to delete and select **Remove from gateway**, or **Keep it**. FamilyFi never removes one without you asking.
+- **An old FamilyFi policy is still on your gateway.** A policy with a FamilyFi name that none of your rules use, usually left over from an earlier install. Tick the ones to delete and select **Remove from gateway** (it shows how many), or **Keep it**. FamilyFi never removes one without you asking.
 - **A rule was changed in UniFi.** Someone edited one of FamilyFi's policies in UniFi. FamilyFi changes it back on its own, and the item shows what was different. If changing it back fails, **Put it back** tries again.
 - **Devices use a private Wi-Fi address.** They can come back as new, unassigned devices. See [private Wi-Fi addresses](Family-Things-and-devices#private-wi-fi-addresses).
 - **A network uses its own DNS server.** Website rules might not work there. If that server is your Pi-hole or AdGuard Home, you can ignore this.

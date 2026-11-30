@@ -1,5 +1,7 @@
 # Updates and backups
 
+FamilyFi installs new versions on a schedule you choose and backs up its database before each one. You can also back up your household yourself.
+
 ## Updates
 
 Updates live on **Settings → Maintenance**. The **Updates** card shows the version you're **Running** and the **Newest release**, with its release notes. When a newer one is out, [Checkup](Checkup) shows *FamilyFi … is ready* too. **Check now** looks for a newer release at once.
@@ -31,7 +33,7 @@ FamilyFi follows **latest** unless you say otherwise: releases that are ready fo
 | `next` | Every release as soon as it's built, a little before everyone else. |
 | A version line, such as `1.0` | Only fixes to that line (1.0.1, 1.0.2 and so on), never 1.1. |
 
-If FamilyFi doesn't recognise the value, Checkup says *FamilyFi can't follow your update setting* until you fix it.
+If FamilyFi doesn't recognize the value, Checkup says *FamilyFi can't follow your update setting* until you fix it.
 
 ## Backups
 

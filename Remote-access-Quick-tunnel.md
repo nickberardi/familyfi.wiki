@@ -4,7 +4,7 @@ A **Quick tunnel** is the fastest way to let the FamilyFi app reach home. Family
 
 **Pick this if** you want to try the phone app today, or you need remote access for a short while.
 
-**Not for you if** you want phones to keep working for weeks without attention. FamilyFi restarts when the computer reboots, when Docker restarts, and when you install an update, and each restart gives the tunnel a new address. For a permanent address, use [Cloudflare → Automatic](Remote-access-Cloudflare-Automatic), [Tailscale](Remote-access-Tailscale), [your own Cloudflare Tunnel](Remote-access-Cloudflare-Tunnel) or [My domain](Remote-access-home-network).
+**Not for you if** you want phones to keep working for weeks without attention. FamilyFi restarts when the computer reboots, when Docker restarts, and when you install an update, and each restart gives the tunnel a new address. For a permanent address, use [Cloudflare (Automatic)](Remote-access-Cloudflare-Automatic), [Tailscale](Remote-access-Tailscale), [Cloudflare (Advanced)](Remote-access-Cloudflare-Tunnel) or [My domain](Remote-access-home-network).
 
 ## What you need
 
@@ -32,8 +32,8 @@ The pairing code already contains the tunnel address, so you never type it.
 
 ## Troubleshooting
 
-**Quick tunnel can't be selected (greyed out).**
-FamilyFi can't find `cloudflared`, and the card says "This server doesn't have cloudflared. The FamilyFi Docker image includes it." Make sure you're running the official FamilyFi image from the [Install](Install) page, not a build of your own. On the hosted demo, remote access is always unavailable.
+**Quick tunnel can't be selected (grayed out).**
+FamilyFi can't find `cloudflared`, and the card says "This server doesn't have cloudflared. The FamilyFi Docker image includes it." Make sure you're running the official FamilyFi image from the [Install](Install) page, not a build of your own. Remote access can't be changed on the [live demo](https://demo.getfamilyfi.com).
 
 **The status says Not connected, with "The tunnel stopped. Retrying."**
 `cloudflared` couldn't stay connected to Cloudflare. FamilyFi tries again, waiting a little longer each time, up to a minute. Check that the computer has internet access and that a firewall isn't blocking outgoing port 7844. Any error `cloudflared` reports appears in red in the card. For more detail, run `docker compose logs app` in your FamilyFi folder.
@@ -51,7 +51,7 @@ The tunnel isn't on yet. FamilyFi hands out a pairing code only once the address
 The restart gave the tunnel a new address, and the phone knows only the old one, which no longer answers. FamilyFi starts a new quick tunnel after a restart, and **Pair Device** shows its address. A paired phone learns a new address the next time it reaches FamilyFi, but with a quick tunnel alone it has no other way in. To get it working again, **Revoke** the phone under **Paired devices**, then open **Show revoked**, select **Re-pair** and scan the new code. To stop this happening, switch to a permanent option.
 
 **Opening the tunnel address in a browser doesn't show the FamilyFi website.**
-The tunnel carries only the phone app's requests. The website and its sign-in page stay on your home network.
+That's expected: the tunnel carries only the app's requests.
 
 **The app is slow or some requests fail with a busy error.**
 Cloudflare limits each quick tunnel to 200 requests at once. A household rarely gets close, but if it happens, use a permanent option.
@@ -75,4 +75,4 @@ Choose another option under **Remote access**, or **Off**. Only one route is pub
 
 ---
 
-**All remote access options:** [Quick tunnel](Remote-access-Quick-tunnel) · [Cloudflare (Automatic)](Remote-access-Cloudflare-Automatic) · [Cloudflare Tunnel you run (Advanced)](Remote-access-Cloudflare-Tunnel) · [Tailscale](Remote-access-Tailscale) · [My domain](Remote-access-home-network) · back to [Phone and Watch app](Phone-and-Watch-app)
+**All remote access options:** [Quick tunnel](Remote-access-Quick-tunnel) · [Cloudflare (Automatic)](Remote-access-Cloudflare-Automatic) · [Cloudflare (Advanced)](Remote-access-Cloudflare-Tunnel) · [Tailscale](Remote-access-Tailscale) · [My domain](Remote-access-home-network) · back to [Phone and Watch app](Phone-and-Watch-app)

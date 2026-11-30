@@ -25,7 +25,7 @@ If yours isn't listed and it can add a remote MCP server by address, try it the 
 
 1. Open FamilyFi in a browser at home and go to **Pair Agent**.
 2. Under **Remote access for AI assistants**, choose how assistants reach FamilyFi from the internet:
-   - **Same as devices**: the address your phones use, from **Remote access** on **Pair Device**. A Quick tunnel, Cloudflare (Automatic or Advanced) or My domain works. A Quick tunnel's address changes when FamilyFi restarts, so after a restart you add the new MCP address to your assistant again. Tailscale can't be reached from an assistant's servers, and Cloudflare Access lets in only your paired phones.
+   - **Same as devices**: the address your phones use, from **Remote access** on **Pair Device**. A Quick tunnel, Cloudflare (Automatic or Advanced) or My domain reachable from the internet works. A Quick tunnel's address changes when FamilyFi restarts, so after a restart you add the new MCP address to your assistant again. Tailscale, and My domain behind a VPN, can't be reached from an assistant's servers, and Cloudflare Access lets in only your paired phones.
    - **My domain**: an https address of its own that you publish, such as a reverse proxy, a port forward or Tailscale Funnel, pointed at FamilyFi's remote access port, `http://app:7002`. Type it in **Assistant address** and select **Use this address**. FamilyFi answers only the MCP address and its sign-in there.
    - **Cloudflare Access**: a second name on your own Cloudflare Tunnel, behind its own Access application. Follow [AI assistants through Cloudflare Access](Assistants-through-Cloudflare-Access).
    - **Off**: no assistant can connect from the internet. AI agents on a computer at home still connect.

@@ -60,7 +60,7 @@ Tapping an alert opens what it is about: **Unassigned** for a new device, the gr
 
 ## Siri, Shortcuts and quick controls
 
-- **iPhone and iPad:** say “Block internet for the kids in FamilyFi” or “Pause the kids in FamilyFi”, or add **Block**, **Unblock**, **Pause**, **Resume**, **Add more time** and **Get status** to a shortcut or automation. They work without opening the app.
+- **iPhone and iPad:** say “Block internet for Sam in FamilyFi” or “Pause Sam in FamilyFi”, or add **Block**, **Unblock**, **Pause internet**, **Resume**, **Resume a rule**, **Add more time** and **Get status** to a shortcut or automation. They work without opening the app.
 - **Control Center** (iPhone) and **Quick Settings** (Android) can block a group with one tap.
 - **Android:** press and hold the FamilyFi icon to block a group, or add a group to your Home screen.
 - **Timed blocks** count down in the Dynamic Island and on the lock screen on iPhone, with **More time** and **Unblock**, and as a live update on Android 16 and later.

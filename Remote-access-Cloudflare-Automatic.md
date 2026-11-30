@@ -10,7 +10,7 @@ With **Cloudflare → Automatic**, FamilyFi gives your phones a permanent addres
 **Not for you if:**
 
 - you don't have a domain on Cloudflare. Try **Quick tunnel** first (nothing to set up, but its address changes when FamilyFi restarts), or use [Tailscale](Remote-access-Tailscale).
-- you want to run the tunnel yourself, or put it behind Cloudflare Access. That is **Cloudflare → Advanced**, with its own page: [Remote-access-Cloudflare-Tunnel](Remote-access-Cloudflare-Tunnel).
+- you want to run the tunnel yourself, or put it behind Cloudflare Access. That is **Cloudflare → Advanced**, with its own page: [Cloudflare (Advanced)](Remote-access-Cloudflare-Tunnel).
 - you already run your own reverse proxy or VPN. See [My domain](Remote-access-home-network).
 
 ## What you need
@@ -48,7 +48,7 @@ Cloudflare provides the HTTPS certificate for your address, so phones trust it w
 ## Check it works
 
 1. On **Pair Device**, the **Remote access** status says **On**.
-2. On your phone, turn Wi-Fi off and open `https://familyfi.example.com` in the browser. You should see a short note: *"This is a FamilyFi remote-access address. Open the FamilyFi app on a paired phone to use it."* That means the tunnel reaches FamilyFi. The FamilyFi website is never shown there.
+2. On your phone, turn Wi-Fi off and open `https://familyfi.example.com` in the browser. You should see a short note: *"This is a FamilyFi remote-access address. Open the FamilyFi app on a paired phone to use it."* That means the tunnel reaches FamilyFi.
 3. Still on mobile data, open the FamilyFi app on a paired phone. Your household should load.
 
 ## Troubleshooting
@@ -71,7 +71,7 @@ Usually you chose a different domain in Cloudflare from the one your hostname is
 **"Another route already uses https://familyfi.example.com. Remove it first, or choose another hostname."**
 You already saved that address under another Remote access choice, such as **Cloudflare → Advanced** or **My domain**. Use a different hostname for Automatic.
 
-**The Automatic option is greyed out, or it says "This server doesn't have cloudflared."**
+**The Automatic option is grayed out, or it says "This server doesn't have cloudflared."**
 FamilyFi isn't running from the official Docker image. Install it as shown in [Install](Install). Remote access can't be changed on the [live demo](https://demo.getfamilyfi.com).
 
 **The status says "Not connected" with "The tunnel stopped. Retrying."**
@@ -115,4 +115,4 @@ Only one Remote access choice is on at a time. Choosing another one turns Automa
 
 ---
 
-**All remote access options:** [Quick tunnel](Remote-access-Quick-tunnel) · [Cloudflare (Automatic)](Remote-access-Cloudflare-Automatic) · [Cloudflare Tunnel you run (Advanced)](Remote-access-Cloudflare-Tunnel) · [Tailscale](Remote-access-Tailscale) · [My domain](Remote-access-home-network) · back to [Phone and Watch app](Phone-and-Watch-app)
+**All remote access options:** [Quick tunnel](Remote-access-Quick-tunnel) · [Cloudflare (Automatic)](Remote-access-Cloudflare-Automatic) · [Cloudflare (Advanced)](Remote-access-Cloudflare-Tunnel) · [Tailscale](Remote-access-Tailscale) · [My domain](Remote-access-home-network) · back to [Phone and Watch app](Phone-and-Watch-app)

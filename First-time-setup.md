@@ -1,6 +1,6 @@
 # First-time setup
 
-The first time you open FamilyFi, it takes you through six short steps. You can change everything you choose here later, in **Settings** and **Rules**.
+The first time you open FamilyFi, it takes you through five short steps, then shows a summary. You can change everything you choose here later, in **Settings** and **Rules**.
 
 > Until you connect a gateway, anyone on your home network who opens FamilyFi sees setup and the admin password, so finish it soon after installing.
 
@@ -22,17 +22,17 @@ Moving from another FamilyFi install? Open **Restore from an export** on this st
 
 ## 3. Pick networks to watch
 
-Choose the networks (VLANs) your family's devices use, such as your main and kids' networks. Rules and schedules apply to devices on these networks, and new devices that join them show as **Unassigned** on **Devices** until you assign them. Everything else, like a separate network for servers or cameras, is left alone.
+Choose the networks (VLANs) your family's devices use, such as your main network and one for the people in your family. Rules and schedules apply to devices on these networks, and new devices that join them show as **Unassigned** on **Devices** until you assign them. Everything else, like a separate network for servers or cameras, is left alone.
 
 ## 4. Add your household
 
-Type each person's name, select **Add**, and choose **Adult**, **Teen** or **Child**. Teens and children get rules; they never sign in. You can give an adult their own login and make them an administrator later in **Settings**. Only administrators use FamilyFi. Things like the TV or game consoles come later, on the **Things** page.
+Type each person's name, select **Add**, and choose **Adult**, **Teen** or **Child**. People set as **Teen** or **Child** get rules. They never sign in. You can give an adult their own login and make them an administrator later in **Settings**. Only administrators use FamilyFi. Things like the TV or game consoles come later, on the **Things** page.
 
 ## 5. Suggested schedules
 
-FamilyFi suggests rules for teens and children, such as bedtime and school nights. Turn on the ones that fit. You can change the times later on **Rules**. If you added no teens or children, there's nothing to turn on here.
+FamilyFi suggests rules for people set as **Teen** or **Child**, such as bedtime and school nights. Turn on the ones that fit. You can change the times later on **Rules**. If you added nobody as **Teen** or **Child**, there's nothing to turn on here.
 
-## 6. Household ready
+## Household ready
 
 A summary shows your gateway, how many networks FamilyFi watches, your household and the schedules you turned on. Select **Open FamilyFi** to go to **Family**.
 

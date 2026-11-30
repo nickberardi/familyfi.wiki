@@ -37,13 +37,13 @@ The code works once and expires after five minutes. Once the phone is paired, Fa
 On your home Wi-Fi, FamilyFi blocks their phone the way it blocks any other device. Away from home, on mobile data or someone else's Wi-Fi, it can't, unless you turn on Screen Time in FamilyFi Me:
 
 1. On their phone, tap **Set up Screen Time** on FamilyFi Me's home screen.
-2. Approve it with **your own** Apple Account. Apple allows this only for a child in your Family Sharing group.
+2. If their Apple Account is set up as a child in your Family Sharing group, approve it with **your own** Apple Account. Otherwise they approve it on their phone with Face ID or their passcode.
 
 Then, during a pause, an always-on internet rule, or an internet rule's times, the apps on their phone are blocked too, wherever they are. FamilyFi Me itself stays open, so they can still ask you for more time. Category, app and website rules still apply only on your home network.
 
 FamilyFi Me plans these times on the phone from their rules, up to a week ahead, and plans again each time it reads from FamilyFi, which it does while it's open. A pause or a change you make while they're out reaches the phone the next time they open FamilyFi Me with remote access on.
 
-While Screen Time is on, only you can remove FamilyFi Me: they see **ask a parent** in place of **Remove**.
+When you approved Screen Time with your own Apple Account, only you can remove FamilyFi Me: they see **ask a parent** in place of **Remove**.
 
 ## Answering an ask
 
@@ -91,4 +91,4 @@ FamilyFi Me talks only to your own FamilyFi at home. It doesn't collect their lo
 
 **"You've asked a lot this hour."** Six asks an hour about the same group is the limit. They can ask again later.
 
-**Android.** FamilyFi Me is for iPhone and iPad for now.
+**FamilyFi Me isn't on Android yet.** It's for iPhone and iPad for now.

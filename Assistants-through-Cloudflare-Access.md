@@ -1,6 +1,6 @@
 # AI assistants through Cloudflare Access
 
-You can let an [AI assistant](AI-assistants), such as Claude or ChatGPT, reach FamilyFi through your [own Cloudflare Tunnel](Remote-access-Cloudflare-Tunnel) at an address protected with Cloudflare Access.
+You can let an [AI assistant](AI-assistants), such as Claude or ChatGPT, reach FamilyFi through your own Cloudflare Tunnel, set up as in [Cloudflare (Advanced)](Remote-access-Cloudflare-Tunnel), at an address protected with Cloudflare Access.
 
 With Access on, Cloudflare lets in only requests that carry your phones' service token. An assistant runs on its maker's servers and never has that token, so Cloudflare turns it away. **Cloudflare Access** under **Remote access for AI assistants** on **Pair Agent** gives assistants their own address, with its own Access application:
 
@@ -18,7 +18,7 @@ This needs FamilyFi 2.2 or later.
 
 ## What you need
 
-- [Your own Cloudflare Tunnel](Remote-access-Cloudflare-Tunnel), pointed at FamilyFi's remote access port, `http://app:7002`. Your phones may use it with [Cloudflare Access](Remote-access-Cloudflare-Tunnel#optional-add-cloudflare-access) already on.
+- Your own Cloudflare Tunnel, set up as in [Cloudflare (Advanced)](Remote-access-Cloudflare-Tunnel), pointed at FamilyFi's remote access port, `http://app:7002`. Your phones may use it with [Cloudflare Access](Remote-access-Cloudflare-Tunnel#optional-add-cloudflare-access) already on.
 - A second spare name on the same domain, such as `mcp.example.com`. It must not already have a DNS record.
 - An [AI assistant](AI-assistants) whose plan lets you add a custom connector (a remote MCP server).
 - About 15 minutes.
@@ -67,7 +67,7 @@ Both names go through the same tunnel to the same FamilyFi port. Each has its ow
 
 ## Set it up
 
-Keep everything you set up in [your own Cloudflare Tunnel](Remote-access-Cloudflare-Tunnel): the tunnel, the `cloudflared` container, and the phones' route, service token and Access application. Don't create another tunnel or container, and don't change the phones' route or Access application. Assistants need two more things in Cloudflare, a second name and its own Access application, and three values in FamilyFi.
+Keep everything you set up in [Cloudflare (Advanced)](Remote-access-Cloudflare-Tunnel): the tunnel, the `cloudflared` container, and the phones' route, service token and Access application. Don't create another tunnel or container, and don't change the phones' route or Access application. Assistants need two more things in Cloudflare, a second name and its own Access application, and three values in FamilyFi.
 
 ### 1. Add a second name to the same tunnel
 
@@ -177,7 +177,7 @@ Changing the **Team domain** also revokes the agents linked through the old one,
 
 **Pair Agent says "AI assistants can't get through Cloudflare Access".** **Same as devices** is chosen and your phones' address is behind Cloudflare Access. Choose **Cloudflare Access** and follow step 4.
 
-**Use this address is greyed out.** All three fields are needed.
+**Use this address is grayed out.** All three fields are needed.
 
 **"The assistant address must be an https address with no path" or "…a hostname of its own, not one a Remote access route uses".** Enter `https://` and the assistant name only, such as `https://mcp.example.com`, and not the phones' address.
 
@@ -216,8 +216,8 @@ Changing the **Team domain** also revokes the agents linked through the old one,
 - At the assistant address, FamilyFi answers only the MCP address. The FamilyFi website, its sign-in page and the phones' API aren't reachable there.
 - Assistants can't use **Full access**. They never see your password or the phones' service token. What keeps them connected is stored encrypted with your `FAMILYFI_ENCRYPTION_KEY`.
 - Revoking the agent cuts the assistant off on its next request.
-- Remote access settings, for devices and for AI assistants, are locked in the public demo.
+- Remote access, for devices and for AI assistants, can't be changed on the [live demo](https://demo.getfamilyfi.com).
 
 ---
 
-**See also:** [AI assistants](AI-assistants) · [Cloudflare Tunnel you run (Advanced)](Remote-access-Cloudflare-Tunnel) · [Phone and Watch app: AI agents](Phone-and-Watch-app#ai-agents) · [Troubleshooting and FAQ](Troubleshooting-and-FAQ)
+**See also:** [AI assistants](AI-assistants) · [Cloudflare (Advanced)](Remote-access-Cloudflare-Tunnel) · [Phone and Watch app: AI agents](Phone-and-Watch-app#ai-agents) · [Troubleshooting and FAQ](Troubleshooting-and-FAQ)

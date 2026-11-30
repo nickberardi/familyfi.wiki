@@ -116,7 +116,7 @@ The card now says **Devices reach home at https://familyfi.tail1234.ts.net · Ta
 ## Check it works
 
 1. On a phone with Tailscale connected, turn Wi-Fi off so it uses mobile data.
-2. Open `https://familyfi.tail1234.ts.net` (your address) in the phone's browser. You should see a short page that starts *This is a FamilyFi remote-access address.* The FamilyFi website never opens here.
+2. Open `https://familyfi.tail1234.ts.net` (your address) in the phone's browser. You should see a short page that starts *This is a FamilyFi remote-access address.*
 3. For a second check, open `https://familyfi.tail1234.ts.net/api/v1/health`. A short JSON reply means FamilyFi is answering.
 4. Open the FamilyFi app. It should show your household.
 
@@ -153,7 +153,7 @@ The phone's Tailscale app was probably off. FamilyFi's address only works while 
 **Apple Watch can't reach home on its own.**
 Tailscale has no Apple Watch app, so a Watch away from its iPhone may not reach a `.ts.net` address. If your Watch needs to reach home by itself, consider **Cloudflare** instead.
 
-**"Pair a device" is greyed out.**
+**"Pair a device" is grayed out.**
 No route is published. Finish [Turn it on in FamilyFi](#turn-it-on-in-familyfi) first.
 
 ## Switching away or turning it off
@@ -174,9 +174,9 @@ FamilyFi's built-in updater only updates FamilyFi. To update the Tailscale conta
 - Tailscale points only at the remote access port, which passes the app's own requests (`/api/v1/…`) and nothing else. The FamilyFi website and its sign-in page stay on your home network.
 - Cookies are removed, and nobody can sign in with a password through it. Only a phone you paired can get in, and pairing needs a five-minute, single-use code from **Pair Device**.
 - The port answers nothing until you publish this route, and stops answering when you switch to another.
-- The public demo doesn't let you change remote access.
+- Remote access can't be changed on the [live demo](https://demo.getfamilyfi.com).
 
 
 ---
 
-**All remote access options:** [Quick tunnel](Remote-access-Quick-tunnel) · [Cloudflare (Automatic)](Remote-access-Cloudflare-Automatic) · [Cloudflare Tunnel you run (Advanced)](Remote-access-Cloudflare-Tunnel) · [Tailscale](Remote-access-Tailscale) · [My domain](Remote-access-home-network) · back to [Phone and Watch app](Phone-and-Watch-app)
+**All remote access options:** [Quick tunnel](Remote-access-Quick-tunnel) · [Cloudflare (Automatic)](Remote-access-Cloudflare-Automatic) · [Cloudflare (Advanced)](Remote-access-Cloudflare-Tunnel) · [Tailscale](Remote-access-Tailscale) · [My domain](Remote-access-home-network) · back to [Phone and Watch app](Phone-and-Watch-app)
