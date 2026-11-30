@@ -19,7 +19,7 @@ With **Cloudflare → Advanced**, you run a Cloudflare Tunnel yourself, in a sma
 
 1. In the [Cloudflare dashboard](https://dash.cloudflare.com/?to=/:account/tunnels), go to **Networking → Tunnels** and select **Create a tunnel**.
 2. Give it a name, such as `familyfi`, and select **Create Tunnel**.
-3. When Cloudflare asks where you'll run it, choose **Docker**. It shows a command ending in `--token eyJ…`. Copy only the long token after `--token`. Don't run the command. You'll run the tunnel with Docker Compose instead.
+3. Cloudflare then asks for your operating system and shows a command to install and run `cloudflared`. The command carries the tunnel's token: the long string after `--token`, starting with `eyJ`. Pick any choice, copy only that token, and don't run the command. You'll run the tunnel with Docker Compose instead.
 
 ### 2. Add the cloudflared container
 
@@ -66,7 +66,7 @@ In the folder where you installed FamilyFi (the one with `docker-compose.yml` an
    http://app:7002
    ```
 
-5. Select **Add route**. Cloudflare creates the DNS record for you.
+5. Select **Add route**. If your domain's DNS is on Cloudflare (the usual setup), Cloudflare creates the DNS record for you.
 
 > `http://app:7002` is FamilyFi's **remote access port**. It only lets through what the phone app needs. Never use port 7001: that is the FamilyFi website, and it would put your admin sign-in page on the internet. `app` is the FamilyFi container's name inside Docker Compose; don't use `localhost`, which means the cloudflared container itself.
 
@@ -80,17 +80,17 @@ Cloudflare provides the HTTPS certificate, so there's nothing else to set up. Fa
 4. Leave **Protect with Cloudflare Access** unticked for now.
 5. Select **Use this address**.
 
-The card now shows your address with "No Cloudflare Access: the tunnel alone guards this address", and the status at the top says **On**. Then [pair your phones](Phone-and-Watch-app#pair-your-phone-tablet-or-mac).
+The card now shows your address with "No Cloudflare Access: the tunnel alone guards this address", and the status at the top says **Published**, with "Nothing has come in through this address yet." It changes to **Reached just now** once a phone comes in through the address, or once **Check** on the card reaches it. Then [pair your phones](Phone-and-Watch-app#pair-your-phone-tablet-or-mac).
 
 Only one route is published at a time. Choosing Advanced turns off whatever was on before, such as a quick tunnel. Phones already paired learn the new address the next time they reach FamilyFi.
 
 ## Check it works
 
 1. On a phone with Wi-Fi turned off, open `https://familyfi.example.com` in the browser. You should see a short note: "This is a FamilyFi remote-access address." That means the tunnel reaches FamilyFi. You should **not** see the FamilyFi sign-in page.
-2. On **Pair Device**, the line under the picker says "Phones reach home at https://familyfi.example.com · Cloudflare Tunnel".
+2. On **Pair Device**, the line under the picker says "Devices reach home at https://familyfi.example.com · Cloudflare Tunnel".
 3. Pair a device, turn off its Wi-Fi, and open the FamilyFi app. Your household should load.
 
-FamilyFi can't see inside your Cloudflare account, so **On** only means the route is published. Cloudflare's **Healthy** status tells you the tunnel itself is up.
+FamilyFi can't see inside your Cloudflare account. **Published** only means FamilyFi is ready to answer the address; **Reached** means a request really came through it. A **Check** from inside your home can fail while the address works from outside, so **Not reached** after a Check isn't always a problem: try a phone with Wi-Fi off. Cloudflare's **Healthy** status tells you the tunnel itself is up.
 
 ## Optional: add Cloudflare Access
 
@@ -111,7 +111,7 @@ The order matters. Phones must have the token **before** Cloudflare starts askin
 3. Paste the **Client ID** and **Client Secret** exactly as Cloudflare shows them.
 4. Select **Use this address**.
 
-The card now shows a **Cloudflare Access** badge, the token's number (**Token 1**), and how many phones have it, for example "1 of 2 active phones have the token. Waiting for Emma's iPhone. Cloudflare turns them away until then."
+The card now shows a **Cloudflare Access** badge, the token's number (**Token 1**), and how many phones have it, for example "1 of 2 active phones have the token. Waiting for Emma's iPhone. Create the Access application in Cloudflare after that; if it already exists, Cloudflare turns them away until then."
 
 Paired phones and Watches pick up the token the next time they reach FamilyFi. Opening the app on each one is enough. Phones you pair from now on get it in the pairing code. Wait until the card says **Every active phone has the token.** (or **No active phones yet.**) before the next step. A device counts as active if it was used in the last 30 days and isn't revoked.
 
@@ -145,7 +145,7 @@ Instead of rotating, you can also create a second service token, add it to the s
 
 A phone that wasn't used during the whole grace period still has the old secret, so Cloudflare turns it away. Select **Re-pair** for it on **Pair Device** and scan the new code. Nothing else about the phone changes.
 
-**Token about to expire?** You don't need to replace it. In **Service Tokens**, select **Refresh** to extend it by a year, or **Edit** to pick a new duration. The secret stays the same, so there's nothing to change in FamilyFi.
+**Token about to expire?** You don't need to replace it. In **Service Tokens**, select **Refresh** to restart its duration from today, or **Edit** to pick a new duration. The secret stays the same, so there's nothing to change in FamilyFi.
 
 ### Turn Access off
 
@@ -161,7 +161,7 @@ The other way round, Cloudflare turns every phone away until it reaches FamilyFi
 **The address shows FamilyFi's sign-in page.** The route points at port 7001. Change the **Service URL** to `http://app:7002` right away.
 
 **Cloudflare shows a "Bad gateway" (502) error page.** The tunnel is running but FamilyFi isn't answering it:
-- Remote access isn't set to your Advanced address. The remote access port answers nothing until **Pair Device** publishes it. Check that the status says **On** and the address is listed under "Phones reach home at".
+- Remote access isn't set to your Advanced address. The remote access port answers nothing until **Pair Device** publishes it. Check that the status isn't **Off** and the address is listed under "Devices reach home at".
 - The **Service URL** is wrong. It must be `http://app:7002`, not `https://`, not `localhost`, not 7001.
 - FamilyFi is stopped or starting. Run `docker compose ps` and check that `app` is running.
 
@@ -171,7 +171,7 @@ The other way round, Cloudflare turns every phone away until it reaches FamilyFi
 
 **"Endpoint must be an absolute HTTPS origin."** The address must start with `https://` and have nothing after the name, not even a `/path`.
 
-**"A route with this address already exists."** You set up the same name with **Cloudflare → Automatic** before. Choose **Cloudflare → Automatic** and select **Forget domain**, which also deletes its tunnel and DNS record in Cloudflare after one more sign-in. Then add the Advanced address again. Also, Cloudflare won't add a route for a name that already has a DNS record; delete the old record first.
+**"A route with this address already exists."** You set up the same name with **Cloudflare → Automatic** before. Choose **Cloudflare → Automatic** and select **Forget domain**, which also deletes its tunnel and DNS record in Cloudflare after one more sign-in. Then add the Advanced address again. Also, if the name already has a DNS record in Cloudflare, delete the old record first, or pick another name.
 
 **Use this address is greyed out.** **Protect with Cloudflare Access** is ticked, but only one of Client ID and Client Secret is filled in. Paste both, or (when editing) leave both blank to keep the current token.
 
