@@ -5,8 +5,24 @@ FamilyFi runs as a few Docker containers on a computer in your home: the app, it
 ## What you need
 
 - **A UniFi console** running UniFi Network 10.4.57 or later, such as a Cloud Gateway, Dream Machine or Dream Router.
-- **A computer on your home network that runs Docker**, and stays on: a mini PC, a NAS with Docker, a Raspberry Pi 4 or 5, or a home server. Intel/AMD and 64-bit ARM both work. Don't install FamilyFi on the UniFi gateway itself.
+- **A computer on your home network that runs Docker**, and stays on: a mini PC, a NAS with Docker, a Raspberry Pi 4 or 5, or a home server. Intel/AMD and 64-bit ARM both work ([on a Raspberry Pi](#on-a-raspberry-pi), there are a few steps first). Don't install FamilyFi on the UniFi gateway itself.
 - **About 10 minutes.**
+
+## On a Raspberry Pi
+
+Do these three things before you install FamilyFi.
+
+1. **Use a 64-bit Raspberry Pi OS.** FamilyFi is built only for 64-bit computers, so it won't start on the 32-bit system. To check a Pi you already set up, run `dpkg --print-architecture`. It should say `arm64`.
+2. **Install Docker.** Docker's own script installs Docker and Docker Compose. Then add yourself to the `docker` group, sign out and sign back in, so you can run `docker` without `sudo`:
+
+   ```bash
+   curl -fsSL https://get.docker.com -o get-docker.sh
+   sudo sh get-docker.sh
+   sudo usermod -aG docker $USER
+   ```
+
+   Docker's full guide is [Install Docker Engine on Debian](https://docs.docker.com/engine/install/debian/), which is the one for 64-bit Raspberry Pi OS.
+3. **Give the Pi a fixed address.** In UniFi Network, open the Pi in your list of client devices and turn on **Fixed IP Address** in its settings. This is also called a DHCP reservation. It keeps the address you open FamilyFi at, and the one your phones reach it at, the same after the Pi or the gateway restarts. If UniFi moves the setting, look for a fixed IP on the device's settings page.
 
 ## Install with Docker Compose
 
