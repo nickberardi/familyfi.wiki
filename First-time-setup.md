@@ -34,12 +34,17 @@ FamilyFi suggests rules for people set as **Teen** or **Child**, such as bedtime
 
 ## Household ready
 
-A summary shows your gateway, how many networks FamilyFi watches, your household and the schedules you turned on. Select **Open FamilyFi** to go to **Family**.
+A summary shows your gateway, how many networks FamilyFi watches, your household and the schedules you turned on. Select **Open FamilyFi** to go to **Setup**, which lists what's left.
 
-## Next steps
+## Setup
 
-1. **Check the time zone.** On **Settings → Gateway**, make sure **Timezone** matches your UniFi console's, so a 9 PM bedtime starts at 9 PM.
-2. **Assign devices.** Open **Devices** and put each phone, tablet and computer in the right group. See [Family, Things and devices](Family-Things-and-devices).
-3. **Open Checkup.** Turn on the recommended protection once your devices are assigned. See [Checkup](Checkup).
-4. **Add personal logins** for the adults who will manage FamilyFi, on **Settings → Household**, so nobody has to share the admin password.
-5. **Pair your phone** to use the app. See [Phone and Watch app](Phone-and-Watch-app).
+FamilyFi opens on **Setup** until the household is fully set up. It sits above **Family**, in the sidebar on the web and as the first tab in the app, and lists each step that's left with a button that takes you there:
+
+1. **Use your gateway's time zone**, when FamilyFi's doesn't match your UniFi console's, so a 9 PM bedtime starts at 9 PM.
+2. **Put devices in groups.** Put each phone, tablet and computer in the right group. See [Family, Things and devices](Family-Things-and-devices).
+3. **Turn off private Wi-Fi addresses** on your family's phones, tablets and watches, so they keep their rules. See [private Wi-Fi addresses](Family-Things-and-devices#private-wi-fi-addresses).
+4. **Turn on recommended protection** in [Checkup](Checkup) once your devices are assigned.
+5. **Add your own login** on **Settings → Household**, so you sign in as yourself instead of with the recovery admin.
+6. **Pair the FamilyFi app** on your phone, tablet or Mac. See [Phone and Watch app](Phone-and-Watch-app).
+
+A step ticks itself off once it's done and stays done. You can skip the last four. When every step is done or skipped, Setup goes away and FamilyFi opens on **Family**. If a later update adds a step, Setup comes back with just that step.
