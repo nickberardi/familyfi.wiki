@@ -14,9 +14,9 @@ FamilyFi needs an API key from UniFi to add and remove its own rules.
 
 1. In **UniFi Network**, open **Settings → Control Plane → Integrations** and create an API key.
 2. In FamilyFi, enter your gateway's address in **Gateway host** (for example `192.168.1.1`) and paste the key into **API key**.
-3. Only fill in **Site ID** if your console manages more than one site.
+3. Select **Test connection**.
 
-Select **Test connection**. FamilyFi checks it and shows **Connected to UniFi Network** with its version and site when it works. It accepts your console's self-signed certificate. The key is stored encrypted, and FamilyFi never creates or changes keys in UniFi.
+FamilyFi shows **Connected to UniFi Network** with its version and site when it works. If your console manages more than one site, FamilyFi lists them under **Site**; choose the one your home uses and it tests again. If the test fails, the message says what to fix; [The gateway connection test fails](Troubleshooting-and-FAQ#the-gateway-connection-test-fails) has more help. It accepts your console's self-signed certificate. The key is stored encrypted, and FamilyFi never creates or changes keys in UniFi.
 
 Moving from another FamilyFi install? Open **Restore from an export** on this step instead (see [Updates and backups](Updates-and-backups)).
 

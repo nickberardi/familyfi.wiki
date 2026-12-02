@@ -4,7 +4,7 @@ FamilyFi runs as a few Docker containers on a computer in your home: the app, it
 
 ## What you need
 
-- **A UniFi console** running UniFi Network, such as a Cloud Gateway, Dream Machine or Dream Router.
+- **A UniFi console** running UniFi Network 10.4.57 or later, such as a Cloud Gateway, Dream Machine or Dream Router.
 - **A computer on your home network that runs Docker**, and stays on: a mini PC, a NAS with Docker, a Raspberry Pi 4 or 5, or a home server. Intel/AMD and 64-bit ARM both work. Don't install FamilyFi on the UniFi gateway itself.
 - **About 10 minutes.**
 

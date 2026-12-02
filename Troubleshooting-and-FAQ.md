@@ -8,6 +8,18 @@
 
 ## Troubleshooting
 
+### The gateway connection test fails
+
+When **Test connection** (in setup, or on **Settings → Gateway**) doesn't work, FamilyFi says why under it. What each message means:
+
+- **"UniFi didn’t accept that API key."** The key was copied only in part, or it was deleted in UniFi. Copy it again, or create a new one in UniFi Network under **Settings → Control Plane → Integrations**.
+- **"FamilyFi can’t reach a gateway at …"** Nothing answered at that address. Check the address is your gateway's, and that the computer running FamilyFi is on your home network.
+- **"Your gateway runs UniFi Network … FamilyFi needs UniFi Network 10.4.57 or later."** Update UniFi Network on your console, then test again.
+- **"The device at … isn’t answering as a UniFi gateway."** The address belongs to another device, or the console doesn't run UniFi Network 10.4.57 or later. Check the address, and the version.
+- **"FamilyFi doesn’t trust your gateway’s certificate."** Your gateway uses its own certificate. On **Settings → Gateway**, select **Edit connection**, turn on **Allow self-signed TLS (local consoles)** and test again.
+- **"Your gateway has more than one site."** FamilyFi lists the sites under **Site**. Choose the one your home uses. To switch sites later, open **Settings → Gateway**, select **Edit connection**, choose the site, then paste your API key and select **Save and test**.
+- **"UniFi Network couldn’t finish the test"** or **"FamilyFi couldn’t finish the test"**. Wait a minute and test again. If it keeps happening, restart the console, then [ask for help](#something-else) with the message.
+
 ### "Sync needs attention"
 
 FamilyFi couldn't finish applying your rules to the gateway. The card shows the reason, and **Sync** shows what failed. The usual causes:
