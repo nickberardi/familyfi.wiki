@@ -13,6 +13,7 @@
 When **Test connection** (in setup, or on **Settings → Gateway**) doesn't work, FamilyFi says why under it. What each message means:
 
 - **"UniFi didn’t accept that API key."** The key was copied only in part, or it was deleted in UniFi. Copy it again, or create a new one in UniFi Network under **Settings → Control Plane → Integrations**.
+- **"UniFi’s cloud can’t find a console with that ID."** You connect through UniFi's cloud, and the **Console ID** doesn't match a console that key can see. Copy the console ID again from UniFi Site Manager.
 - **"FamilyFi can’t reach a gateway at …"** Nothing answered at that address. Check the address is your gateway's, and that the computer running FamilyFi is on your home network.
 - **"Your gateway runs UniFi Network … FamilyFi needs UniFi Network 10.4.57 or later."** Update UniFi Network on your console, then test again.
 - **"The device at … isn’t answering as a UniFi gateway."** The address belongs to another device, or the console doesn't run UniFi Network 10.4.57 or later. Check the address, and the version.
