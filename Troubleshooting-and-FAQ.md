@@ -72,13 +72,13 @@ Open **Settings → Maintenance**. If the card says **needs the updater**, the `
 
 ### "Pair a device" or "Pair FamilyFi Me" is grayed out
 
-Remote access is **Off**, or still starting. Choose one of the options under **Pair Device → Remote access**, and wait until it says **On** (or **Published**, for an address you run). See [Phone and Watch app](Phone-and-Watch-app).
+FamilyFi has no address to pair over yet. Save an **In-home access** address in **Settings → Household** to pair on your home Wi-Fi, or choose one of the options under **Pair Device → Remote access** and wait until it says **On** (or **Published**, for an address you run). See [Phone and Watch app](Phone-and-Watch-app).
 
 ### The app can't reach home
 
 Check that **Pair Device → Remote access** isn't **Off** or **Not connected**, and shows the address you expect. Each option's page has its own troubleshooting section.
 
-If you use a **Quick tunnel**, its address changes whenever FamilyFi restarts or updates, and a phone that only knew the old address can't find the new one. **Revoke** the phone under **Paired devices**, then **Re-pair** it with a new code. For an address that doesn't change, use Cloudflare, Tailscale or My domain. See [Quick tunnel](Remote-access-Quick-tunnel).
+If you use a **Quick tunnel**, its address changes whenever FamilyFi restarts or updates. The app finds the new one through FamilyFi's lookup service, as long as **Finding home** is on in **Settings → Household**. See [Quick tunnel](Remote-access-Quick-tunnel).
 
 ## FAQ
 
@@ -92,7 +92,7 @@ Your gateway keeps enforcing the last rules it was given, and schedules keep sta
 
 ### Does my data leave the house?
 
-Only what you turn on. FamilyFi talks to your UniFi console on your network, and checks GitHub for new versions. If you use [category reports](Category-reports), it looks up test websites through the DNS you chose. If you turn on remote access, your phone connects to your own FamilyFi through the route you chose. If you turn on alerts, each one goes through FamilyFi's push relay to Apple or Google, locked so only your device can read it. An [AI assistant](AI-assistants) you connect reads what its access allows. Nothing else about your household is sent anywhere.
+Only what you turn on. FamilyFi talks to your UniFi console on your network, and checks GitHub for new versions. If you use [category reports](Category-reports), it looks up test websites through the DNS you chose. If you turn on remote access, your phone connects to your own FamilyFi through the route you chose, and FamilyFi's lookup service keeps a copy of that route's address, signed by your FamilyFi, so your devices can find home if it changes. Addresses on your home network and Cloudflare Access tokens never leave home. You can turn this off under **Finding home** in **Settings → Household**. If you turn on alerts, each one goes through FamilyFi's push relay to Apple or Google, locked so only your device can read it. An [AI assistant](AI-assistants) you connect reads what its access allows. Nothing else about your household is sent anywhere.
 
 ### Can I manage more than one household or site?
 

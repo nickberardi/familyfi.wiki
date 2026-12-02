@@ -9,7 +9,7 @@ With **Cloudflare → Automatic**, FamilyFi gives your phones a permanent addres
 
 **Not for you if:**
 
-- you don't have a domain on Cloudflare. Try **Quick tunnel** first (nothing to set up, but its address changes when FamilyFi restarts), or use [Tailscale](Remote-access-Tailscale).
+- you don't have a domain on Cloudflare. Use [Quick tunnel](Remote-access-Quick-tunnel), where most families start, or [Tailscale](Remote-access-Tailscale) if your family already uses it.
 - you want to run the tunnel yourself, or put it behind Cloudflare Access. That is **Cloudflare → Advanced**, with its own page: [Cloudflare (Advanced)](Remote-access-Cloudflare-Tunnel).
 - you already run your own reverse proxy or VPN. See [My domain](Remote-access-home-network).
 

@@ -10,20 +10,28 @@ The people in your family use a separate app on their own phones, [FamilyFi Me](
 
 - **Get the app.** **Get the FamilyFi app** at the top of **Pair Device** links to it: the App Store for iPhone, iPad, Mac (Apple silicon) and Apple Watch, and the Google Play beta for Android and Wear OS.
 - **Make your own login.** A phone signs in as one of the household's administrators, never as the built-in **admin** account. If you haven't yet, add a login for yourself on **Settings → Household** and make it **Admin**.
-- **Turn on remote access** (below). A phone pairs over the address it uses away from home, so **Pair a device** waits until remote access is on.
+- **Pair at home.** Be on your home Wi-Fi when you pair. Turn on remote access (below) so the app reaches home when you're out.
 
 ## Choose how your phone reaches home
 
-Your phone needs a way to reach FamilyFi when you're away from home. Pick one under **Pair Device → Remote access**. You can switch at any time, and paired phones pick up the change the next time they reach FamilyFi.
+At home, you don't need remote access. On your home Wi-Fi, devices pair and work with **Remote access** set to **Off**. Turn on remote access so they reach home from anywhere else.
 
-| Choice | Good for | What you set up |
-| --- | --- | --- |
-| [**Quick tunnel**](Remote-access-Quick-tunnel) | Trying the app today | Nothing. The address changes whenever FamilyFi restarts, so it's not meant to stay on. |
-| [**Cloudflare → Automatic**](Remote-access-Cloudflare-Automatic) | Most households with a domain on Cloudflare | Sign in to Cloudflare from FamilyFi once; FamilyFi creates and runs the tunnel. |
-| [**Tailscale**](Remote-access-Tailscale) | Households already using Tailscale | A small container next to FamilyFi; phones join your tailnet. |
-| [**Cloudflare → Advanced**](Remote-access-Cloudflare-Tunnel) | Running your own tunnel, optionally behind Cloudflare Access | A `cloudflared` container you manage. |
-| [**My domain**](Remote-access-home-network) | Your own reverse proxy or VPN | A reverse proxy with an HTTPS certificate, and usually a port forward. |
-| **Off** | Using only the website | Nothing. Phones can't reach home and can't pair. |
+**Start with Quick tunnel.** It takes a minute and needs no account, domain or router change. Its address changes whenever FamilyFi restarts, and your devices find the new one through FamilyFi's lookup service without pairing again.
+
+If you have a domain on Cloudflare, use **Cloudflare → Automatic** instead. You sign in to Cloudflare once, and the address never changes.
+
+The other choices are for families who already run Tailscale, their own Cloudflare Tunnel or their own reverse proxy. Pick one under **Pair Device → Remote access**.
+
+| Choice | Pick it if | What you do | On each phone |
+| --- | --- | --- | --- |
+| [**Quick tunnel**](Remote-access-Quick-tunnel) | You don't have a domain on Cloudflare. Most families start here. | Choose it. Nothing else. | Nothing |
+| [**Cloudflare → Automatic**](Remote-access-Cloudflare-Automatic) | You have a domain on Cloudflare. | Sign in to Cloudflare from FamilyFi once, about five minutes. | Nothing |
+| [**Tailscale**](Remote-access-Tailscale) | Your family already uses Tailscale. | Add a Tailscale container next to FamilyFi. | The Tailscale app, on every phone, your child's too |
+| [**Cloudflare → Advanced**](Remote-access-Cloudflare-Tunnel) | You run your own Cloudflare Tunnel, or want Cloudflare Access in front of it. | Run and look after a `cloudflared` container. | Nothing |
+| [**My domain**](Remote-access-home-network) | You already run a reverse proxy or VPN at home. | Point your proxy at FamilyFi and look after its certificate. | Your VPN app, if you use one |
+| **Off** | You only use the app at home. | Nothing. | Works on home Wi-Fi only |
+
+You can switch at any time. Paired devices pick up the change the next time they reach FamilyFi.
 
 Each option has its own page with setup steps, checks and troubleshooting.
 

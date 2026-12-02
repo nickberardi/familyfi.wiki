@@ -2,9 +2,9 @@
 
 A **Quick tunnel** is the fastest way to let the FamilyFi app reach home. FamilyFi starts a free Cloudflare quick tunnel itself and gets a random address like `https://some-random-words.trycloudflare.com`. You need no Cloudflare account, domain or certificate, and no change to your router. The address changes every time FamilyFi restarts, and Cloudflare offers quick tunnels for trying things out, with no promise they stay up.
 
-**Pick this if** you want to try the phone app today, or you need remote access for a short while.
+**Pick this if** you don't have a domain on Cloudflare. It's the quickest way to reach home, and it keeps working after FamilyFi restarts.
 
-**Not for you if** you want phones to keep working for weeks without attention. FamilyFi restarts when the computer reboots, when Docker restarts, and when you install an update, and each restart gives the tunnel a new address. For a permanent address, use [Cloudflare (Automatic)](Remote-access-Cloudflare-Automatic), [Tailscale](Remote-access-Tailscale), [Cloudflare (Advanced)](Remote-access-Cloudflare-Tunnel) or [My domain](Remote-access-home-network).
+**Not for you if** you have a domain on Cloudflare. [Cloudflare (Automatic)](Remote-access-Cloudflare-Automatic) gives you an address that never changes, and Cloudflare promises nothing about how long a quick tunnel stays up. If you already run Tailscale or your own proxy, see [Tailscale](Remote-access-Tailscale), [Cloudflare (Advanced)](Remote-access-Cloudflare-Tunnel) or [My domain](Remote-access-home-network).
 
 ## What you need
 
@@ -44,11 +44,11 @@ Two copies of FamilyFi are using the same database, for example an old container
 **The status stays on Starting… and no address appears.**
 Cloudflare hasn't given the tunnel an address yet. Quick tunnels have no uptime promise and are sometimes slow or unavailable. Wait a minute. If it doesn't come up, choose **Off** and then **Quick tunnel** again, or switch to a permanent option.
 
-**Pair a device isn't offered, and the page says "Turn on remote access, then pair a device."**
-The tunnel isn't on yet. FamilyFi hands out a pairing code only once the address works. Wait for **On**.
+**Pair a device isn't offered, and the page says "Save an In-home access address in Settings › Household, or turn on remote access, then pair a device."**
+The tunnel isn't on yet, and FamilyFi has no address on your home network to pair over. Wait for **On**, or save an **In-home access** address in **Settings → Household** and pair on your home Wi-Fi.
 
 **After a restart or an update, the app says "Can't reach FamilyFi".**
-The restart gave the tunnel a new address, and the phone knows only the old one, which no longer answers. FamilyFi starts a new quick tunnel after a restart, and **Pair Device** shows its address. A paired phone learns a new address the next time it reaches FamilyFi, but with a quick tunnel alone it has no other way in. To get it working again, **Revoke** the phone under **Paired devices**, then open **Show revoked**, select **Re-pair** and scan the new code. To stop this happening, switch to a permanent option.
+The restart gave the tunnel a new address. The app finds it through FamilyFi's lookup service, or the next time the phone is on your home Wi-Fi. If it still can't, check that **Finding home** is on in **Settings → Household**. If it's off, turn it on, or **Revoke** the phone under **Paired devices**, then open **Show revoked**, select **Re-pair** and scan the new code.
 
 **Opening the tunnel address in a browser doesn't show the FamilyFi website.**
 That's expected: the tunnel carries only the app's requests.
@@ -61,7 +61,7 @@ Cloudflare limits each quick tunnel to 200 requests at once. A household rarely 
 Choose another option under **Remote access**, or **Off**. Only one route is published at a time, so switching turns the quick tunnel off in the same step.
 
 - If phones paired through the quick tunnel, FamilyFi asks first. They pick up the new address the next time they reach FamilyFi, and can't use the old one once you switch. Switch while the phones can still reach FamilyFi, and open the app on each one afterwards so it learns the new address.
-- **Off** publishes nothing: phones can't reach home or pair.
+- **Off** publishes nothing: devices reach home and pair only on your home Wi-Fi.
 - Nothing is left in Cloudflare to clean up. FamilyFi keeps one quick tunnel entry, so choosing **Quick tunnel** again later uses the same entry, with a new address.
 
 ## How it's protected

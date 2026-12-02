@@ -19,7 +19,7 @@ They can't change any rules, and they can't see anyone else's group or your hous
 ## Before you start
 
 - **FamilyFi 2.0 or later** at home. See [Updates and backups](Updates-and-backups).
-- **Remote access on.** Like your own phone, FamilyFi Me pairs only once **Pair Device → Remote access** is on, so their phone can reach home when they're out. See [Phone and Watch app](Phone-and-Watch-app#choose-how-your-phone-reaches-home).
+- **Pair at home.** Like your own phone, their phone pairs on your home Wi-Fi. Turn on **Pair Device → Remote access** so it reaches home when they're out. See [Phone and Watch app](Phone-and-Watch-app#choose-how-your-phone-reaches-home).
 - **A family member for them.** FamilyFi Me pairs to a group under **Family**. Add one first if you haven't.
 - **FamilyFi Me installed** on their iPhone or iPad, from the App Store.
 
@@ -85,7 +85,7 @@ FamilyFi Me talks only to your own FamilyFi at home. It doesn't collect their lo
 
 ## Troubleshooting
 
-**It shows their day at home but not when they're out.** Check that **Pair Device → Remote access** isn't **Off**. FamilyFi Me picks up a change to remote access the next time it reaches FamilyFi at home. With a **Quick tunnel**, the address changes when FamilyFi restarts; revoke the phone and pair FamilyFi Me again, or switch to a lasting option.
+**It shows their day at home but not when they're out.** Check that **Pair Device → Remote access** isn't **Off**. FamilyFi Me picks up a change to remote access the next time it reaches FamilyFi at home. With a **Quick tunnel**, the address changes when FamilyFi restarts, and FamilyFi Me finds the new one through FamilyFi's lookup service while **Finding home** is on in **Settings → Household**.
 
 **"Notifications are off" on FamilyFi Me.** The **Ask** button on a blocked app leaves an **Ask for more time** notification that opens FamilyFi Me. Turn notifications on for FamilyFi Me in the phone's Settings. Until then they can still ask from FamilyFi Me itself.
 
