@@ -2,6 +2,8 @@
 
 FamilyFi Me is the app for the iPhone or iPad of someone in your family. It shows them their own rules and their day, and lets them ask you for more time without coming to find you. You answer from FamilyFi on the web or in the FamilyFi app.
 
+FamilyFi Me is for iPhone and iPad for now. It isn't on Android yet.
+
 It works with FamilyFi 2.0 or later. The person gets no account or password: you pair their phone to their family group with a code, the same way you pair your own phone.
 
 ## What they see
