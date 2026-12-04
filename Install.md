@@ -47,6 +47,7 @@ Then open **http://&lt;your-host&gt;:7001** in a browser, using that computer's 
 | --- | --- |
 | **7001** | The FamilyFi website. Keep it on your home network; never forward it from your router. |
 | **7002** | The remote access port, used only by the phone app when you set up remote access yourself. It answers nothing until you turn that on. See [Phone and Watch app](Phone-and-Watch-app). |
+| **7003** | The home port. Phones and FamilyFi Me use it on your home Wi-Fi to pair and to reach FamilyFi, with no remote access needed. It answers nothing until **In-home access** has an address. Keep it at 7003. |
 
 If 7001 is already taken, add `FAMILYFI_PORT=8080` (or any free port) to `.env` and run `docker compose up -d` again.
 

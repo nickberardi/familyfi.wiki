@@ -23,6 +23,16 @@ docker compose up -d
 
 FamilyFi updates its database on start, and your gateway keeps its policies in the meantime.
 
+### Updating from 2.0
+
+Everything you've set up comes across to 2.2: groups, rules, pauses, devices, logins, and every paired phone, Watch, FamilyFi Me phone and agent. Nobody needs to pair again.
+
+- **Add port 7003.** Installing the update from FamilyFi keeps your old Compose file, which doesn't publish the new home port. Phones use it to pair at home and to find FamilyFi on your home Wi-Fi. Take the new `docker-compose.yml`, or add `- "7003:7003"` under the app's `ports:`, then run `docker compose up -d`. Until you do, phones keep reaching home the way they do now.
+- **A phone that can't reach home re-pairs once.** If a phone stopped reaching FamilyFi before the update, for example after a Quick tunnel's address changed, pair it again one time. From then on, phones find a new address on their own.
+- **Setup shows once.** FamilyFi opens on a Setup page that lists what's left to set up. Skip any step you don't want and FamilyFi opens on **Family** again.
+- **The lookup service is on.** **Settings → Household → Let devices find this home through FamilyFi's lookup service** lets phones find a new Remote access address without pairing again. Turn it off there if you'd rather not.
+- **AI assistants can come in through Remote access.** **Remote access for AI assistants** on **Pair Agent** starts on **Same as devices**. An assistant still needs a Connect an agent code made at home. Turn it **Off** there if you won't use it.
+
 ### Choosing which releases you get
 
 FamilyFi follows **latest** unless you say otherwise: releases that are ready for everyone. To choose, add `FAMILYFI_UPDATE_TAG` to the `.env` file next to `docker-compose.yml`, then run `docker compose up -d`:

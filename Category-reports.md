@@ -2,7 +2,7 @@
 
 Many households already filter at the DNS level, for example with a family DNS service or a Pi-hole. **Categories** shows how much of each kind of site that filter already blocks, so you can see where FamilyFi's own rules are still needed.
 
-Category reports only report. They never block or unblock anything, and FamilyFi never adds a gateway policy for one. To block a category, make a [rule](Rules-schedules-pause-and-allow).
+Category reports report what your DNS blocks. To block a category, make a [rule](Rules-schedules-pause-and-allow). The one thing on this page that changes your gateway is the **Block** column, below.
 
 ![The Categories page](images/categories.png)
 
@@ -28,6 +28,12 @@ Checks run from the FamilyFi computer. A device on another network may get a dif
 ## When it checks
 
 Under **Check schedule**, pick the days and the **Check time**. **Check all now** checks every category at once, and **Check now** on a category's page checks just that one. Turning checking **Off** clears earlier results; **Check now** still works.
+
+## Block websites a category misses
+
+Video, Social, Gaming, VPN and Messaging are categories a rule can block, so their websites have a **Block** column. Websites marked **Gateway** are already in your gateway's own category. For a website it misses, switch **Block** on, and every rule that blocks that category blocks the website too, at the same times and for the same devices. Video's peacocktv.com starts switched on.
+
+You can **Add a domain** to one of these categories and switch it on the same way. FamilyFi says **Saved** and the rules pick it up at the next sync. On the gateway, each of those rules gets one more policy, named with " (websites)", while the category has a website switched on.
 
 ## Your own categories
 
