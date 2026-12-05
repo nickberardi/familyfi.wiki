@@ -36,3 +36,37 @@ What Checkup looks for:
 - **Smart-home Wi-Fi.** A Wi-Fi network with Things on it that many plugs, bulbs and cameras can't join.
 - **A new FamilyFi release is ready.** **Update** opens **Settings → Maintenance**. See [Updates and backups](Updates-and-backups).
 - **FamilyFi can't follow your update setting.** The `FAMILYFI_UPDATE_TAG` in your `.env` isn't one FamilyFi knows. See [choosing which releases you get](Updates-and-backups#choosing-which-releases-you-get).
+- **Devices can't reach FamilyFi through In-home access.** Nothing answers on port 7003 on the computer FamilyFi runs on. See [port 7003 isn't open](#port-7003-isnt-open).
+
+## Port 7003 isn't open
+
+Port 7003 is FamilyFi's home port. Phones, tablets, TVs and FamilyFi Me reach FamilyFi through it on your home Wi-Fi. While your child is paused or an internet rule blocks them, FamilyFi Me can reach FamilyFi only through this port. If it's closed, your child sees "Can't reach FamilyFi right now" and can't ask you for more time. A TV with FamilyFi Me can't reach FamilyFi at all, and devices can't pair through In-home access.
+
+It's usually closed because FamilyFi was installed before 2.2. Installing an update from FamilyFi swaps in the new version but keeps your old Docker setup, and only the newer `docker-compose.yml` opens port 7003.
+
+To open it:
+
+1. On the computer FamilyFi runs on, open `docker-compose.yml` in the folder you installed FamilyFi in.
+2. Find the `app` service's `ports:`. In a setup from before 2.2 it looks like this:
+
+   ```yaml
+       ports:
+         - "${FAMILYFI_PORT:-7001}:7001"
+         - "${FAMILYFI_REMOTE_ACCESS_PORT:-7002}:${FAMILYFI_REMOTE_ACCESS_PORT:-7002}"
+   ```
+
+3. Add this line under the other two, lined up with them:
+
+   ```yaml
+         - "7003:7003"
+   ```
+
+4. Save the file. In that folder, run:
+
+   ```sh
+   docker compose up -d
+   ```
+
+5. In FamilyFi, open **Checkup** and select **Check now**. The problem goes away once the port answers.
+
+If you run FamilyFi some other way, such as a NAS app or Portainer, publish port 7003 to 7003 the same way you published 7001.
