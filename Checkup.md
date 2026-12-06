@@ -44,22 +44,31 @@ Port 7003 is FamilyFi's home port. Phones, tablets, TVs and FamilyFi Me reach Fa
 
 It's usually closed because FamilyFi was installed before 2.2. Installing an update from FamilyFi swaps in the new version but keeps your old Docker setup, and only the newer `docker-compose.yml` opens port 7003.
 
-To open it:
+To open it, add the home port to `docker-compose.yml` the way the current file has it, so it follows `FAMILYFI_HOME_PORT` like the other two ports:
 
 1. On the computer FamilyFi runs on, open `docker-compose.yml` in the folder you installed FamilyFi in.
-2. Find the `app` service's `ports:`. In a setup from before 2.2 it looks like this:
+2. In the `app` service's `environment:`, under the `FAMILYFI_REMOTE_ACCESS_PORT` line, add this line, lined up with it:
+
+   ```yaml
+         FAMILYFI_HOME_PORT: ${FAMILYFI_HOME_PORT:-7003}
+   ```
+
+3. In the same service's `ports:`, add this line under the other two, lined up with them:
+
+   ```yaml
+         - "${FAMILYFI_HOME_PORT:-7003}:${FAMILYFI_HOME_PORT:-7003}"
+   ```
+
+   The `ports:` then look like this:
 
    ```yaml
        ports:
          - "${FAMILYFI_PORT:-7001}:7001"
          - "${FAMILYFI_REMOTE_ACCESS_PORT:-7002}:${FAMILYFI_REMOTE_ACCESS_PORT:-7002}"
+         - "${FAMILYFI_HOME_PORT:-7003}:${FAMILYFI_HOME_PORT:-7003}"
    ```
 
-3. Add this line under the other two, lined up with them:
-
-   ```yaml
-         - "7003:7003"
-   ```
+   The port is 7003 unless you set another, such as `FAMILYFI_HOME_PORT=8003`, in the `.env` file next to `docker-compose.yml`. Both lines read it, so FamilyFi and Docker always agree on the port.
 
 4. Save the file. In that folder, run:
 
@@ -69,4 +78,4 @@ To open it:
 
 5. In FamilyFi, open **Checkup** and select **Check now**. The problem goes away once the port answers.
 
-If you run FamilyFi some other way, such as a NAS app or Portainer, publish port 7003 to 7003 the same way you published 7001.
+If you run FamilyFi some other way, such as a NAS app or Portainer, publish the home port (7003, or your `FAMILYFI_HOME_PORT`) to the same port the way you published 7001.
