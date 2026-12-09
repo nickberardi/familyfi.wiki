@@ -95,10 +95,10 @@ Then turn on Managed OAuth (marked Beta in Cloudflare's docs). Cloudflare offers
 1. Find the new application under **Zero Trust → Access controls → Applications**, select the three dots next to it, then **Edit**.
 2. On the **Advanced settings** tab, turn on **Managed OAuth**:
    - Leave **Allow localhost clients** and **Allow loopback clients** off. Assistants sign in from their own websites.
-   - If you fill in **Allowed redirect URIs**, add the sign-in return address of each assistant you use. If an assistant's sign-in later stops on a Cloudflare error about its redirect address, add the address that error shows. Today they are:
-     - Claude: `https://claude.ai/api/mcp/auth_callback`
+   - Under **Allowed redirect URIs**, add the sign-in return address of each assistant you use. Cloudflare lets an assistant register only if its return address is on this list, so an empty list turns every assistant away. Today they are:
+     - Claude: `https://claude.ai/api/mcp/auth_callback` and `https://claude.com/api/mcp/auth_callback`. Add both: Claude says the first may change to the second.
      - ChatGPT: `https://chatgpt.com/connector_platform_oauth_redirect`
-     - Others, including Grok and Grok Bot, may not publish theirs. Leave **Allowed redirect URIs** empty, or add the address Cloudflare's error names the first time you connect.
+     - Others, including Grok and Grok Bot, may not publish theirs. Ask their maker for it, then add it here.
    - **Grant session duration** is how long the assistant stays signed in to Cloudflare before you sign in again. Cloudflare suggests one to two weeks for agents.
    - Leave **Access token lifetime** at Cloudflare's default (15 minutes). The assistant renews it on its own.
 3. Select **Save**.
@@ -183,13 +183,15 @@ Changing the **Team domain** also revokes the agents linked through the old one,
 
 **The AUD tag is refused.** Copy the **Application Audience (AUD) Tag** again, from the assistant's application, not the phones'. It's exactly 64 characters, letters a–f and digits.
 
+**Claude says it "couldn't register with FamilyFi's sign-in service".** Cloudflare turned away Claude's return address. Add both Claude addresses to **Allowed redirect URIs** (step 2), save, then remove the connector in Claude and add it again. Other assistants show a similar message for the same reason.
+
 **Adding the connector fails, or no Cloudflare sign-in opens.** Check that **Managed OAuth** is on for the assistant's application, and that you saved it. Without Managed OAuth, Cloudflare shows the assistant a login web page it can't use.
 
 **Grok Bot's sign-in page closed, or it says to reconnect.** Grok Bot gives you about 10 minutes to finish signing in. In **Connect apps**, select **Reconnect** on FamilyFi and sign in again.
 
 **Cloudflare's sign-in says you don't have access.** The email you signed in with isn't in the application's **Allow** policy. Add it in Cloudflare.
 
-**Cloudflare shows an error about the redirect address.** Add the address it names to **Allowed redirect URIs** (step 2), or leave that list empty.
+**Cloudflare shows an error about the redirect address.** Add the address it names to **Allowed redirect URIs** (step 2).
 
 **The assistant says FamilyFi refused it with "cloudflare_access_invalid" (403).** Cloudflare let the request through, but FamilyFi couldn't check it. The message says why:
 - *"…for another Cloudflare Access application"*: the **AUD tag** in FamilyFi is from a different application, often the phones'. Copy the assistant application's tag.
