@@ -63,6 +63,7 @@ The FamilyFi app can tell you when something needs you: a new device waiting in 
 
 1. In FamilyFi, open **Settings → Household** and turn on **Send alerts to the FamilyFi app**. It's off until you turn it on.
 2. In the app on each phone, open **More → Alerts**, turn on **Alerts on this device**, and choose what to hear about under **Send alerts about**.
+3. Under **Sound**, **Play a sound for asks** plays a short sound when your child asks for more time. On silent, the alert still shows, without the sound.
 
 Tapping an alert opens what it is about: **Unassigned** for a new device, the group's page for an ask, **Checkup** for a changed rule or a problem. Alerts go from your FamilyFi through FamilyFi's push relay to Apple or Google. Each is encrypted with a key only that phone and your FamilyFi hold, so the relay, Apple and Google can't read it. The relay keeps nothing. **What leaves your home** on the Alerts card says the same. The demo doesn't send alerts.
 

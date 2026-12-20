@@ -11,7 +11,7 @@ It works with FamilyFi 2.0 or later. The person gets no account or password: you
 <img src="images/familyfi-me-today.jpg" alt="FamilyFi Me during Bedtime, with Ask for more time" width="300">
 
 - **What's on now.** Whether they're blocked, by which rule or pause, until when, and who paused them. **See my day** shows what comes next today.
-- **Ask for more time.** During a rule's times, they pick **30m**, **1h** or **Other…** (15 minutes to 4 hours, in 15-minute steps) and ask. While they're paused, they ask to be unpaused. They see your answer in the app.
+- **Ask for more time.** During a rule's times, they pick **30m**, **1h** or **Other…** (15 minutes to 4 hours, in 15-minute steps) and ask. While they're paused, they ask to be unpaused. They see your answer in the app. With alerts on in **About → Alerts**, FamilyFi Me tells them when you answer, with a happy sound for a yes and a soft one for not this time.
 - **A heads-up before a block.** A few minutes before a block starts or ends, FamilyFi Me tells them, so they can finish what they're doing or ask for more time.
 - **Things you share.** Any of your Things with **Show in FamilyFi Me** turned on, such as the TV or a game console: whether it's blocked, and a way to ask you to unblock it or for more time on it.
 - **About** (the ⓘ button) tells them, in their own words, what the app does and that only you can change their rules.
